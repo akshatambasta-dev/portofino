@@ -51,6 +51,13 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
     speed: 4.5
   });
 
+  // Start sphere framed cleanly below hero wordmark on initial mount
+  useEffect(() => {
+    if (groupRef.current && sceneState === 'intro') {
+      groupRef.current.position.y = -0.7;
+    }
+  }, []);
+
   // Global pointer listener to trigger ripple shockwave across the 3D core
   useEffect(() => {
     const handlePointerDown = (e: MouseEvent | TouchEvent) => {
@@ -115,7 +122,7 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
       dispersions[i * 3 + 2] = u * mag;
     }
 
-    // 1. Sphere target (Fibonacci sphere distribution)
+    // 1. Sphere target (Full uniform Fibonacci sphere distribution)
     const sphere = new Float32Array(count * 3);
     const goldenRatio = (1 + Math.sqrt(5)) / 2;
 
@@ -123,8 +130,8 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
       const theta = (2 * Math.PI * i) / goldenRatio;
       const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
 
-      const isInner = i < count * 0.2;
-      const r = isInner ? 0.6 + Math.random() * 0.5 : 1.8 + (Math.random() - 0.5) * 0.2;
+      const isInner = i % 5 === 0;
+      const r = isInner ? 0.4 + Math.random() * 0.3 : 0.94 + (Math.random() - 0.5) * 0.08;
 
       const x = r * Math.sin(phi) * Math.cos(theta);
       const y = r * Math.sin(phi) * Math.sin(theta);
@@ -428,20 +435,24 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
       const scrollTiltX = scrollStore.progress * 0.32;
       const targetRotX = pointer.y * 0.22 + hubBiasX + scrollTiltX + scrollVelClamped * 0.4;
       const targetRotY = pointer.x * 0.32 + time * 0.045 + hubBiasY + scrollStore.progress * 1.1;
+      const introBaseY = sceneState === 'intro' ? -0.7 : 0;
       groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, 0.05);
       groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, 0.05);
       groupRef.current.position.y = THREE.MathUtils.lerp(
         groupRef.current.position.y,
-        -scrollVelClamped * 0.45,
+        introBaseY - scrollVelClamped * 0.45,
         0.08
       );
+    } else if (groupRef.current && reducedMotion) {
+      groupRef.current.position.y = sceneState === 'intro' ? -0.7 : 0;
     }
 
     // Subtle breathing pulse on the inner wireframe core
     if (wireCoreRef.current && !reducedMotion) {
       wireCoreRef.current.rotation.y += delta * 0.15;
       wireCoreRef.current.rotation.x = Math.sin(time * 0.3) * 0.1;
-      const s = 1.0 + Math.sin(time * 0.8) * 0.04;
+      const baseCoreScale = sceneState === 'intro' ? 0.54 : 1.0;
+      const s = baseCoreScale * (1.0 + Math.sin(time * 0.8) * 0.04);
       wireCoreRef.current.scale.set(s, s, s);
     }
 
