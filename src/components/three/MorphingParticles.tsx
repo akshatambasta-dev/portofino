@@ -198,6 +198,7 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
         uBaseShape: { value: 0 },
         uActiveCount: { value: 0 },
         uLightTheme: { value: 0 },
+        uConvergence: { value: 0 },
         uOpacity: { value: 1 },
         uScrollMix: { value: 0 },
         uScrollPrevShape: { value: 0 },
@@ -273,6 +274,7 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
     cameraTargetY: sceneState === 'intro' ? 0.72 : 0,
     cameraDistMult: sceneState === 'intro' ? 1.32 : 1.0,
     lightMix: isLightTheme ? 1 : 0,
+    convergence: 0,
   });
 
   useEffect(() => {
@@ -497,6 +499,10 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
     st.cameraTargetY = THREE.MathUtils.lerp(st.cameraTargetY, targetCamY, 0.06);
     st.cameraDistMult = THREE.MathUtils.lerp(st.cameraDistMult, targetDistMult, 0.06);
     st.lightMix = THREE.MathUtils.lerp(st.lightMix, isLightTheme ? 1 : 0, 0.08);
+    const targetConv = sceneState === 'channel' ? 1 : scrollStore.convergence;
+    st.convergence = THREE.MathUtils.lerp(st.convergence, targetConv, Math.min(dt * 8.0, 1));
+    if (st.convergence < 0.002 && targetConv === 0) st.convergence = 0;
+    else if (st.convergence > 0.998 && targetConv === 1) st.convergence = 1;
 
     const dpr = gl.getPixelRatio();
     const widthPx = Math.max(1, size.width * dpr);
@@ -532,11 +538,14 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
     material.uniforms.uBaseShape.value = baseShape(time, segments);
     material.uniforms.uActiveCount.value = segments.length;
     material.uniforms.uLightTheme.value = st.lightMix;
-    const targetOpacity = sceneState === 'channel' ? 0 : 1;
-    const opacityRate = sceneState === 'channel' ? Math.min(dt * 7.5, 1) : Math.min(dt * 5.0, 1);
+    material.uniforms.uConvergence.value = st.convergence;
+
+    const convFadeOut = 1 - THREE.MathUtils.smoothstep(st.convergence, 0.56, 0.90);
+    const targetOpacity = sceneState === 'channel' ? 0 : convFadeOut;
+    const opacityRate = targetOpacity < material.uniforms.uOpacity.value ? Math.min(dt * 7.5, 1) : Math.min(dt * 5.0, 1);
     let nextOpacity = THREE.MathUtils.lerp(material.uniforms.uOpacity.value, targetOpacity, opacityRate);
-    if (nextOpacity < 0.008 && targetOpacity === 0) nextOpacity = 0;
-    else if (nextOpacity > 0.992 && targetOpacity === 1) nextOpacity = 1;
+    if (nextOpacity < 0.008 && targetOpacity <= 0.008) nextOpacity = 0;
+    else if (nextOpacity > 0.992 && targetOpacity >= 0.992) nextOpacity = 1;
     material.uniforms.uOpacity.value = nextOpacity;
     if (meshRef.current) {
       meshRef.current.visible = nextOpacity > 0.005;

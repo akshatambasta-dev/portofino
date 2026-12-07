@@ -8,6 +8,8 @@ export interface LenisScrollState {
   progress: number;
   velocity: number;
   direction: number;
+  /** 0.0 inside Credentials (#proof) -> 1.0 once converged into Contact (#channel) */
+  convergence: number;
 }
 
 export const scrollStore: LenisScrollState = {
@@ -16,4 +18,5 @@ export const scrollStore: LenisScrollState = {
   progress: 0,
   velocity: 0,
   direction: 1,
+  convergence: 0,
 };

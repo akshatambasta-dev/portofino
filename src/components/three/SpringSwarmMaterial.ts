@@ -28,6 +28,7 @@ uniform float uEnergy;
 uniform int uBaseShape;
 uniform int uActiveCount;
 uniform float uLightTheme;
+uniform float uConvergence;
 
 // Scroll-state morphing (0 = Spring Choreography intro, 1 = Portfolio scroll shapes)
 uniform float uScrollMix;
@@ -57,6 +58,7 @@ out vec2 vLocal;
 out vec2 vShape;
 out vec3 vColor;
 out float vLight;
+out float vLiquid;
 
 const float TAU = 6.28318530718;
 const float LOOP = 18.0;
@@ -360,6 +362,53 @@ void main() {
     worldPos.y -= clamp(uScrollVelocity * 0.004, -0.25, 0.25) * uScrollMix;
   }
 
+  // Coalescence Phase (#proof -> #channel): particles spiral into sleek liquid streams and droplets
+  float conv = clamp(uConvergence, 0.0, 1.0);
+  float liqMix = smoothstep(0.04, 0.56, conv);
+  float coreMix = smoothstep(0.42, 0.94, conv);
+  float liqPhase = liqMix;
+  if (conv > 0.001) {
+    int dropIdx = int(floor(seed.z * 5.0)) % 5;
+    float dIdx = float(dropIdx);
+    vec3 dropCenter = vec3(
+      sin(t * 0.7 + dIdx * 2.1),
+      cos(t * 0.5 + dIdx * 1.3) * 0.6,
+      sin(t * 0.6 + dIdx * 0.7 + 1.0)
+    ) * 0.55;
+    // Concentrate particles along curved liquid droplet shells + spiraling ribbons
+    float dropR = 0.34 + 0.09 * (seed.w - 0.5) + 0.06 * sin(dIdx * 3.0 + t);
+    float theta = seed.x * TAU + t * 0.85 + conv * 4.6;
+    float phi = acos(clamp(2.0 * seed.y - 1.0, -1.0, 1.0));
+    vec3 blobOffset = vec3(sin(phi) * cos(theta), cos(phi), sin(phi) * sin(theta)) * dropR;
+    vec3 blobPos = dropCenter + blobOffset;
+
+    float swirlAngle = (1.0 - conv) * 1.6 + conv * 5.2 + length(worldPos.xy) * 1.45;
+    vec3 swirledPos = rotateY(rotateX(worldPos, conv * 0.45), swirlAngle * liqMix);
+    float fluidWave = noise3d(swirledPos * 1.7 + vec3(0.0, t * 0.45, conv * 2.5));
+    swirledPos += vec3(
+      fluidWave * 0.24,
+      sin(t * 1.15 + seed.x * 8.0) * 0.16,
+      fluidWave * 0.22
+    ) * liqMix * (1.0 - coreMix);
+
+    vec3 gathered = mix(swirledPos, blobPos, liqMix);
+    vec3 finalCore = dropCenter * 0.78 + blobOffset * 0.72;
+    vec3 nextPos = mix(gathered, finalCore, coreMix);
+    // Add tangential vortex flow so velocity streaks elongate particles into silky liquid ribbons
+    vec3 vortexTangent = normalize(vec3(-nextPos.z, 0.35 * sin(t + dIdx), nextPos.x) + vec3(1e-4));
+    velocity += ((nextPos - worldPos) * (1.25 * liqMix + 1.5 * coreMix) + vortexTangent * (2.4 * liqMix * (1.0 - 0.4 * coreMix)));
+    worldPos = nextPos;
+
+    // Luminous crimson glass body with glossy champagne highlight ribbons
+    float rim = pow(clamp(0.5 + 0.5 * sin(phi * 2.0 + theta * 2.0 + t * 0.9), 0.0, 1.0), 3.0);
+    vec3 liquidWine = mix(
+      vec3(0.52, 0.08, 0.14),
+      vec3(0.98, 0.90, 0.84),
+      rim * 0.75
+    );
+    baseColor = mix(baseColor, liquidWine, smoothstep(0.12, 0.72, conv));
+  }
+
   // 3. Project & apply velocity streak + pointer Gaussian field + click spring bursts
   float speed = length(velocity) / max(uSpringPeak * 1.6, 1e-3);
   vec3 head = projectPoint(worldPos);
@@ -405,13 +454,15 @@ void main() {
 
   // 4. Expand capsule quad around streak axis (sprites.wgsl)
   float perspective = clamp(4.7 / max(head.z, 0.1), 0.6, 1.8);
-  float pSize = (head.z > 0.05) ? uSize * uPixelRatio * perspective * (0.75 + 0.5 * extra) : 0.0;
+  float liquidScale = 1.0 + 0.42 * liqPhase * (1.0 - 0.4 * coreMix);
+  float pSize = (head.z > 0.05) ? uSize * uPixelRatio * perspective * (0.75 + 0.5 * extra) * liquidScale : 0.0;
   if (pSize <= 0.0) {
     gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
     vLocal = vec2(0.0);
     vShape = vec2(0.0);
     vColor = vec3(0.0);
     vLight = uLightTheme;
+    vLiquid = 0.0;
     return;
   }
 
@@ -430,15 +481,18 @@ void main() {
   gl_Position = vec4(pixel / halfRes, 0.0, 1.0);
   vLocal = local;
   vShape = vec2(halfLength, sparkRadius);
-  vLight = uLightTheme;
+  float effectiveLight = uLightTheme * (1.0 - smoothstep(0.18, 0.52, conv));
+  vLight = effectiveLight;
+  vLiquid = liqPhase;
 
   float coverage = min(pSize, 1.0);
-  // Palette shading: dark mode glows Burgundy Wine -> Soft Cream; light mode renders crisp Burgundy Wine & Deep Black
-  vec3 darkShade = baseColor * (1.0 + speed * 0.7) + vec3(0.97, 0.90, 0.80) * (overshoot * 2.8 + heat * 0.95);
+  // Palette shading: compensate additive over-accumulation while preserving glossy liquid streaks
+  float densityDamp = mix(1.0, 0.20, smoothstep(0.18, 0.82, conv));
+  vec3 darkShade = (baseColor * (1.0 + speed * 0.45) + vec3(0.97, 0.90, 0.80) * (overshoot * 1.8 + heat * 0.75)) * densityDamp;
   vec3 lightShade = mix(vec3(0.357, 0.059, 0.094), vec3(0.14, 0.10, 0.11), clamp(speed + seed.z * 0.4, 0.0, 1.0));
-  vec3 shade = mix(darkShade * uEnergy * (0.75 + 0.55 * seed.z), lightShade * (0.9 + heat * 0.35), uLightTheme);
+  vec3 shade = mix(darkShade * uEnergy * (0.75 + 0.55 * seed.z), lightShade * (0.9 + heat * 0.35), effectiveLight);
   float streakAtten = sparkRadius / (sparkRadius + halfLength);
-  vColor = mix(shade * coverage * streakAtten, shade * coverage, uLightTheme);
+  vColor = mix(shade * coverage * streakAtten, shade * coverage, effectiveLight);
 }
 `;
 
@@ -449,6 +503,7 @@ in vec2 vLocal;
 in vec2 vShape;
 in vec3 vColor;
 in float vLight;
+in float vLiquid;
 
 uniform float uOpacity;
 
@@ -463,14 +518,16 @@ void main() {
   float along = clamp(vLocal.x, -halfLength, halfLength);
   float gap = length(vec2(vLocal.x - along, vLocal.y));
   float falloff = gap / (radius + 0.5);
-  float core = exp(-falloff * falloff * 2.2);
+  float coreCurve = mix(2.2, 1.55, vLiquid);
+  float core = exp(-falloff * falloff * coreCurve);
   if (core < 0.004) {
     discard;
   }
   float toward = halfLength > 0.1 ? (along / halfLength) * 0.5 + 0.5 : 1.0;
   float ramp = 0.3 + 0.7 * toward * toward;
   float streakAtten = radius / (radius + halfLength);
-  float alpha = (vLight > 0.5 ? core * 0.45 * streakAtten : core) * uOpacity;
-  fragColor = vec4(vColor * ramp * uOpacity, alpha);
+  float liquidGloss = 1.0 + vLiquid * 0.22 * smoothstep(0.35, 0.9, core);
+  float alpha = (vLight > 0.5 ? core * 0.45 * streakAtten : core * mix(1.0, 0.45, vLiquid)) * uOpacity;
+  fragColor = vec4(vColor * ramp * liquidGloss * uOpacity, alpha);
 }
 `;

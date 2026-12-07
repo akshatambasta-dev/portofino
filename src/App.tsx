@@ -10,6 +10,7 @@ import { WhySystemsSection } from './components/sections/WhySystemsSection';
 import { HorizontalShowcaseSection } from './components/sections/HorizontalShowcaseSection';
 import { ZoomWipeSection } from './components/sections/ZoomWipeSection';
 import { DiagonalDeckSection } from './components/sections/DiagonalDeckSection';
+import { GlassCoalescenceSection } from './components/sections/GlassCoalescenceSection';
 import { LenisFooter } from './components/sections/LenisFooter';
 import { ProjectModal } from './components/projects/ProjectModal';
 import { projects } from './data/projects';
@@ -21,45 +22,111 @@ const SECTION_IDS = [
   'thinking',
   'systems',
   'proof',
+  'convergence',
   'channel',
 ] as const;
 
 interface LenisBridgeProps {
   onSectionChange: (section: string) => void;
+  onLightThemeChange: (isLight: boolean) => void;
+  onConvergenceActiveChange: (active: boolean) => void;
   modalOpen: boolean;
 }
 
 /**
  * Syncs Lenis scroll telemetry to scrollStore, updates the persistent 4px
- * top progress bar at 60fps, tracks the active chapter, and intercepts #hash links.
+ * top progress bar at 60fps, tracks the active chapter, coordinates
+ * light <-> dark transitions and particle coalescence progress, and intercepts #hash links.
  */
-const LenisBridge: React.FC<LenisBridgeProps> = ({ onSectionChange, modalOpen }) => {
+const LenisBridge: React.FC<LenisBridgeProps> = ({
+  onSectionChange,
+  onLightThemeChange,
+  onConvergenceActiveChange,
+  modalOpen,
+}) => {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const lastSectionRef = useRef<string>('intro');
+  const lastLightRef = useRef<boolean>(false);
+  const lastConvActiveRef = useRef<boolean>(false);
+
+  const syncScrollTelemetry = useCallback(
+    (scrollY: number, limit: number, progress: number, velocity: number, direction: number) => {
+      scrollStore.scroll = scrollY;
+      scrollStore.limit = limit || 1;
+      scrollStore.progress = progress;
+      scrollStore.velocity = velocity;
+      scrollStore.direction = direction;
+
+      const convEl = document.getElementById('convergence');
+      let convergence = 0;
+      if (convEl) {
+        const start = Math.max(0, convEl.offsetTop - window.innerHeight * 0.2);
+        const end = Math.max(
+          start + 1,
+          convEl.offsetTop + convEl.offsetHeight - window.innerHeight * 0.88
+        );
+        convergence = Math.min(1, Math.max(0, (scrollY - start) / (end - start)));
+      }
+      scrollStore.convergence = convergence;
+
+      const convActive = convergence > 0.08;
+      if (convActive !== lastConvActiveRef.current) {
+        lastConvActiveRef.current = convActive;
+        onConvergenceActiveChange(convActive);
+      }
+
+      const zoomEl = document.getElementById('zoom-wipe');
+      let zoomPassed = false;
+      if (zoomEl) {
+        const zoomTravel = Math.max(1, zoomEl.offsetHeight - window.innerHeight);
+        const zoomFrac = (scrollY - zoomEl.offsetTop) / zoomTravel;
+        zoomPassed = zoomFrac >= 0.84;
+      }
+
+      const shouldBeLight = zoomPassed && convergence < 0.5;
+      if (shouldBeLight !== lastLightRef.current) {
+        lastLightRef.current = shouldBeLight;
+        onLightThemeChange(shouldBeLight);
+      }
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${progress})`;
+      }
+
+      const scrollPos = scrollY + window.innerHeight * 0.42;
+      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(SECTION_IDS[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          if (lastSectionRef.current !== SECTION_IDS[i]) {
+            lastSectionRef.current = SECTION_IDS[i];
+            onSectionChange(SECTION_IDS[i]);
+          }
+          break;
+        }
+      }
+    },
+    [onConvergenceActiveChange, onLightThemeChange, onSectionChange]
+  );
 
   const lenis = useLenis((instance) => {
-    scrollStore.scroll = instance.scroll;
-    scrollStore.limit = instance.limit || 1;
-    scrollStore.progress = instance.progress;
-    scrollStore.velocity = instance.velocity;
-    scrollStore.direction = instance.direction;
-
-    if (progressBarRef.current) {
-      progressBarRef.current.style.transform = `scaleX(${instance.progress})`;
-    }
-
-    const scrollPos = instance.scroll + window.innerHeight * 0.42;
-    for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
-      const el = document.getElementById(SECTION_IDS[i]);
-      if (el && el.offsetTop <= scrollPos) {
-        if (lastSectionRef.current !== SECTION_IDS[i]) {
-          lastSectionRef.current = SECTION_IDS[i];
-          onSectionChange(SECTION_IDS[i]);
-        }
-        break;
-      }
-    }
+    syncScrollTelemetry(
+      instance.scroll,
+      instance.limit,
+      instance.progress,
+      instance.velocity,
+      instance.direction
+    );
   });
+
+  useEffect(() => {
+    const onNativeScroll = () => {
+      const limit = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollY = window.scrollY;
+      syncScrollTelemetry(scrollY, limit, scrollY / limit, 0, scrollStore.direction);
+    };
+    window.addEventListener('scroll', onNativeScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onNativeScroll);
+  }, [syncScrollTelemetry]);
 
   useEffect(() => {
     if (!lenis) return;
@@ -108,6 +175,7 @@ export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('intro');
   const [activeHubIndex, setActiveHubIndex] = useState<number>(0);
   const [isLightTheme, setIsLightTheme] = useState<boolean>(false);
+  const [convergenceActive, setConvergenceActive] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(() => {
     if (typeof window === 'undefined') return null;
     const id = new URLSearchParams(window.location.search).get('project');
@@ -155,7 +223,7 @@ export const App: React.FC = () => {
     activeSection === 'intro' ? 'intro' :
     activeSection === 'thinking' ? 'thinking' :
     activeSection === 'systems' ? 'systems' :
-    activeSection === 'proof' ? 'proof' :
+    activeSection === 'proof' || activeSection === 'convergence' ? 'proof' :
     'channel'
   );
 
@@ -171,6 +239,8 @@ export const App: React.FC = () => {
     >
       <LenisBridge
         onSectionChange={setActiveSection}
+        onLightThemeChange={setIsLightTheme}
+        onConvergenceActiveChange={setConvergenceActive}
         modalOpen={!!selectedProject || isLoading}
       />
 
@@ -201,6 +271,7 @@ export const App: React.FC = () => {
           force2D={force2D}
           activeHubIndex={activeHubIndex}
           isLightTheme={isLightTheme}
+          convergenceActive={convergenceActive}
           deferSphereCompile={isLoading}
         />
 
@@ -233,13 +304,16 @@ export const App: React.FC = () => {
           />
 
           {/* Act 04: Two-Phase Scale Zoom + Center-Out Theme Wipe */}
-          <ZoomWipeSection
-            reducedMotion={reducedMotion}
-            onLightThemeTrigger={setIsLightTheme}
-          />
+          <ZoomWipeSection reducedMotion={reducedMotion} />
 
           {/* Act 05: Light Theme Editorial + 7-Card Diagonal Frosted Cascade */}
           <DiagonalDeckSection reducedMotion={reducedMotion} />
+
+          {/* Act 05B: Scroll Convergence Bridge (Particles -> Liquid -> Glass + Cream -> Black Gradient) */}
+          <GlassCoalescenceSection
+            reducedMotion={reducedMotion}
+            isLightTheme={isLightTheme}
+          />
         </main>
 
         {/* Act 06: Footer + Contact Modal */}

@@ -37,6 +37,7 @@ export const ZoomWipeSection: React.FC<ZoomWipeSectionProps> = ({
 
   return (
     <section
+      id="zoom-wipe"
       ref={containerRef}
       className="relative h-[480vh] z-10 text-[#F8F1E7]"
       aria-label="Enter System Transition"

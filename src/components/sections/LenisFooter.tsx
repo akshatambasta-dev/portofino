@@ -49,15 +49,17 @@ export const LenisFooter: React.FC = () => {
   return (
     <footer
       id="channel"
-      className="relative min-h-screen w-full flex flex-col justify-between pt-20 pb-6 px-4 sm:px-8 max-w-[1440px] mx-auto z-10 text-[#0B0B0B]"
+      className="relative min-h-screen w-full flex flex-col justify-between pt-20 pb-6 px-4 sm:px-8 max-w-[1440px] mx-auto z-10 text-[#F8F1E7]"
       aria-label="Contact and Footer"
     >
       {/* Top-left Giant Headline */}
       <div className="pt-4">
-        <h2 className="font-anton text-[13vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-[#0B0B0B]">
+        <h2 className="font-anton text-[13vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-[#F8F1E7]">
           OPEN TO
           <br />
-          <span className="text-[#5B0F18]">NEW PROJECTS</span>
+          <span className="inline-block bg-[#5B0F18] text-[#F8F1E7] px-3 py-1 mt-1">
+            NEW PROJECTS
+          </span>
         </h2>
       </div>
 
@@ -67,9 +69,9 @@ export const LenisFooter: React.FC = () => {
         <div className="order-2 lg:order-1">
           <button
             onClick={() => setContactOpen(true)}
-            className="lenis-pill-btn lenis-pill-btn-light group flex items-center gap-3 bg-[#5B0F18] text-[#F8F1E7] rounded-[12px] p-1.5 pr-6 transition-colors shadow-lg"
+            className="lenis-pill-btn group flex items-center gap-3 bg-[#5B0F18] text-[#F8F1E7] hover:text-[#0B0B0B] rounded-[12px] p-1.5 pr-6 border border-[#F8F1E7]/15 transition-colors shadow-lg"
           >
-            <span className="w-10 h-10 rounded-[8px] bg-[#F8F1E7] text-[#0B0B0B] flex items-center justify-center shrink-0">
+            <span className="w-10 h-10 rounded-[8px] bg-[#0B0B0B] text-[#F8F1E7] flex items-center justify-center shrink-0 transition-transform group-hover:scale-95">
               <Mail className="w-4 h-4" />
             </span>
             <span className="font-mono text-xs font-bold tracking-wider uppercase">
@@ -80,25 +82,25 @@ export const LenisFooter: React.FC = () => {
 
         {/* Bottom-right Giant Display */}
         <div className="order-1 lg:order-2 text-left lg:text-right space-y-3">
-          <h2 className="font-anton text-[12vw] sm:text-[10vw] lg:text-[118px] leading-[0.86] text-[#0B0B0B]">
+          <h2 className="font-anton text-[12vw] sm:text-[10vw] lg:text-[118px] leading-[0.86] text-[#F8F1E7]">
             INTERNSHIPS,
             <br />
             RESEARCH &amp; WORK
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#0B0B0B]/70">
+          <p className="font-sans text-sm sm:text-base text-[#F8F1E7]/75">
             Available for internships, research, and engineering projects.
           </p>
         </div>
       </div>
 
       {/* Bottom Links Bar */}
-      <div className="pt-6 border-t border-[#0B0B0B]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] font-bold tracking-wider uppercase text-[#0B0B0B]">
+      <div className="pt-6 border-t border-[#F8F1E7]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] font-bold tracking-wider uppercase text-[#F8F1E7]">
         <div className="flex flex-wrap items-center gap-5 sm:gap-8">
           <a
             href={profile.socials.linkedin.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#5B0F18] transition-colors"
+            className="hover:opacity-75 underline decoration-[#5B0F18] decoration-2 underline-offset-4 transition-opacity"
           >
             LINKEDIN
           </a>
@@ -106,22 +108,22 @@ export const LenisFooter: React.FC = () => {
             href={profile.socials.github.url || '#'}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#5B0F18] transition-colors uppercase"
+            className="hover:opacity-75 underline decoration-[#5B0F18] decoration-2 underline-offset-4 transition-opacity uppercase"
           >
             GITHUB
           </a>
           <a
             href={`mailto:${profile.socials.email.address}`}
-            className="hover:text-[#5B0F18] transition-colors uppercase"
+            className="hover:opacity-75 underline decoration-[#5B0F18] decoration-2 underline-offset-4 transition-opacity uppercase"
           >
             EMAIL
           </a>
-          <span className="text-[#0B0B0B]/55">SAII PUNE · {profile.coordinates}</span>
+          <span className="text-[#F8F1E7]/55">SAII PUNE · {profile.coordinates}</span>
         </div>
 
         <button
           onClick={scrollToTop}
-          className="hover:text-[#5B0F18] transition-colors uppercase"
+          className="hover:opacity-75 underline decoration-[#5B0F18] decoration-2 underline-offset-4 transition-opacity uppercase"
         >
           BACK TO TOP ↑
         </button>
