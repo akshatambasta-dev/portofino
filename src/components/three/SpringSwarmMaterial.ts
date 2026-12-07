@@ -450,9 +450,14 @@ in vec2 vShape;
 in vec3 vColor;
 in float vLight;
 
+uniform float uOpacity;
+
 out vec4 fragColor;
 
 void main() {
+  if (uOpacity <= 0.005) {
+    discard;
+  }
   float halfLength = vShape.x;
   float radius = vShape.y;
   float along = clamp(vLocal.x, -halfLength, halfLength);
@@ -465,7 +470,7 @@ void main() {
   float toward = halfLength > 0.1 ? (along / halfLength) * 0.5 + 0.5 : 1.0;
   float ramp = 0.3 + 0.7 * toward * toward;
   float streakAtten = radius / (radius + halfLength);
-  float alpha = vLight > 0.5 ? core * 0.45 * streakAtten : core;
-  fragColor = vec4(vColor * ramp, alpha);
+  float alpha = (vLight > 0.5 ? core * 0.45 * streakAtten : core) * uOpacity;
+  fragColor = vec4(vColor * ramp * uOpacity, alpha);
 }
 `;

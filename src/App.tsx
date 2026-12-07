@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ReactLenis, useLenis } from 'lenis/react';
 import { PersistentCanvas } from './components/three/PersistentCanvas';
 import type { SceneState } from './components/three/MorphingParticles';
@@ -131,6 +131,10 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  const handleLoadingComplete = useCallback(() => {
+    setIsLoading(false);
+  }, []);
+
   const openProjectModal = (project: ProjectCaseStudy) => {
     setSelectedProject(project);
     const url = new URL(window.location.href);
@@ -173,7 +177,7 @@ export const App: React.FC = () => {
       {isLoading && (
         <GlassSculptureLoader
           reducedMotion={reducedMotion}
-          onComplete={() => setIsLoading(false)}
+          onComplete={handleLoadingComplete}
         />
       )}
 
@@ -197,6 +201,7 @@ export const App: React.FC = () => {
           force2D={force2D}
           activeHubIndex={activeHubIndex}
           isLightTheme={isLightTheme}
+          deferSphereCompile={isLoading}
         />
 
         {/* Custom Cursor */}

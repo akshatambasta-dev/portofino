@@ -198,6 +198,7 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
         uBaseShape: { value: 0 },
         uActiveCount: { value: 0 },
         uLightTheme: { value: 0 },
+        uOpacity: { value: 1 },
         uScrollMix: { value: 0 },
         uScrollPrevShape: { value: 0 },
         uScrollNextShape: { value: 3 },
@@ -531,6 +532,15 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
     material.uniforms.uBaseShape.value = baseShape(time, segments);
     material.uniforms.uActiveCount.value = segments.length;
     material.uniforms.uLightTheme.value = st.lightMix;
+    const targetOpacity = sceneState === 'channel' ? 0 : 1;
+    const opacityRate = sceneState === 'channel' ? Math.min(dt * 7.5, 1) : Math.min(dt * 5.0, 1);
+    let nextOpacity = THREE.MathUtils.lerp(material.uniforms.uOpacity.value, targetOpacity, opacityRate);
+    if (nextOpacity < 0.008 && targetOpacity === 0) nextOpacity = 0;
+    else if (nextOpacity > 0.992 && targetOpacity === 1) nextOpacity = 1;
+    material.uniforms.uOpacity.value = nextOpacity;
+    if (meshRef.current) {
+      meshRef.current.visible = nextOpacity > 0.005;
+    }
     material.uniforms.uStreak.value = reducedMotion ? 0 : 0.018 * (1 - 0.7 * st.lightMix);
 
     material.uniforms.uScrollMix.value = st.mix;

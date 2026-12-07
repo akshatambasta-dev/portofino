@@ -4,6 +4,7 @@ import { MorphingParticles } from './MorphingParticles';
 import { AtelierCelestialField } from './AtelierCelestialField';
 import type { SceneState } from './MorphingParticles';
 import { CanvasFallback } from './CanvasFallback';
+import { GlassSphereCanvas } from './GlassSphereCanvas';
 
 interface PersistentCanvasProps {
   sceneState: SceneState;
@@ -11,6 +12,7 @@ interface PersistentCanvasProps {
   force2D?: boolean;
   activeHubIndex?: number;
   isLightTheme?: boolean;
+  deferSphereCompile?: boolean;
 }
 
 class WebGLErrorBoundary extends React.Component<
@@ -42,6 +44,7 @@ export const PersistentCanvas: React.FC<PersistentCanvasProps> = ({
   force2D = false,
   activeHubIndex = 0,
   isLightTheme = false,
+  deferSphereCompile = false,
 }) => {
   const [webGLSupported, setWebGLSupported] = useState(true);
 
@@ -103,6 +106,12 @@ export const PersistentCanvas: React.FC<PersistentCanvasProps> = ({
           </Canvas>
         </Suspense>
       </WebGLErrorBoundary>
+      {/* Glass Gyroid Sphere replaces the particle planet at the end of the site (channel) */}
+      <GlassSphereCanvas
+        active={sceneState === 'channel'}
+        preload={!deferSphereCompile && sceneState !== 'intro'}
+        reducedMotion={reducedMotion}
+      />
     </div>
   );
 };
