@@ -4,6 +4,7 @@ import { PersistentCanvas } from './components/three/PersistentCanvas';
 import type { SceneState } from './components/three/MorphingParticles';
 import { CustomCursor } from './components/layout/CustomCursor';
 import { Navbar } from './components/layout/Navbar';
+import { GlassSculptureLoader } from './components/loading/GlassSculptureLoader';
 import { HeroLanding } from './components/sections/HeroLanding';
 import { WhySystemsSection } from './components/sections/WhySystemsSection';
 import { HorizontalShowcaseSection } from './components/sections/HorizontalShowcaseSection';
@@ -101,6 +102,7 @@ const LenisBridge: React.FC<LenisBridgeProps> = ({ onSectionChange, modalOpen })
 };
 
 export const App: React.FC = () => {
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
   const [force2D, setForce2D] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>('intro');
@@ -165,8 +167,15 @@ export const App: React.FC = () => {
     >
       <LenisBridge
         onSectionChange={setActiveSection}
-        modalOpen={!!selectedProject}
+        modalOpen={!!selectedProject || isLoading}
       />
+
+      {isLoading && (
+        <GlassSculptureLoader
+          reducedMotion={reducedMotion}
+          onComplete={() => setIsLoading(false)}
+        />
+      )}
 
       <div
         className={`min-h-screen relative transition-colors duration-500 ${
@@ -203,8 +212,8 @@ export const App: React.FC = () => {
 
         {/* Lenis-Structured 6-Act Landing Page */}
         <main id="main-content" tabIndex={-1} className="outline-none relative z-10">
-          {/* Act 01: Preloader Curtain + Staggered AKSHAT Wordmark Hero */}
-          <HeroLanding reducedMotion={reducedMotion} />
+          {/* Act 01: Staggered AKSHAT Wordmark Hero */}
+          <HeroLanding reducedMotion={reducedMotion} introReady={!isLoading} />
 
           {/* Act 02: Sticky Split Editorial ("HOW I THINK & BUILD?") */}
           <WhySystemsSection

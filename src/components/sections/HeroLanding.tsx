@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Layers } from 'lucide-react';
 import { useLenis } from 'lenis/react';
 
 interface HeroLandingProps {
   reducedMotion?: boolean;
+  introReady?: boolean;
 }
 
 const wordmarkLetters = [
@@ -16,8 +17,10 @@ const wordmarkLetters = [
   { char: 'T', stagger: 1 },
 ];
 
-export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false }) => {
-  const [curtainDone, setCurtainDone] = useState(reducedMotion);
+export const HeroLanding: React.FC<HeroLandingProps> = ({
+  reducedMotion = false,
+  introReady = true,
+}) => {
   const [activeShape, setActiveShape] = useState<number>(0);
   const lenis = useLenis();
 
@@ -25,12 +28,6 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
     setActiveShape(index);
     window.dispatchEvent(new CustomEvent('spring-shape-jump', { detail: { index } }));
   };
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const timer = setTimeout(() => setCurtainDone(true), 1250);
-    return () => clearTimeout(timer);
-  }, [reducedMotion]);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -48,17 +45,6 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
       className="relative min-h-screen w-full flex flex-col justify-between pt-[64px] pb-6 sm:pb-8 px-4 sm:px-8 max-w-[1440px] mx-auto z-10 overflow-hidden"
       aria-label="Hero Landing"
     >
-      {/* Lenis Preloader Curtain Wipe (Burgundy Wine sliding upward) */}
-      {!reducedMotion && !curtainDone && (
-        <motion.div
-          initial={{ y: '0%' }}
-          animate={{ y: '-100%' }}
-          transition={{ duration: 1.05, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-50 bg-[#5B0F18] pointer-events-none"
-          aria-hidden="true"
-        />
-      )}
-
       {/* Upper Wordmark & Extended Subheading */}
       <div className="relative pt-2 sm:pt-4">
         {/* Giant Full-Width Staggered Wordmark */}
@@ -72,10 +58,14 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
                     ? false
                     : { y: item.stagger === 1 ? '48%' : '-8%', opacity: 0.9 }
                 }
-                animate={{ y: '0%', opacity: 1 }}
+                animate={
+                  introReady
+                    ? { y: '0%', opacity: 1 }
+                    : { y: item.stagger === 1 ? '48%' : '-8%', opacity: 0.9 }
+                }
                 transition={{
-                  duration: 1.35,
-                  delay: 0.1 + idx * 0.05,
+                  duration: 1.2,
+                  delay: idx * 0.045,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className="font-anton text-center block text-[21vw] sm:text-[18.5vw] xl:text-[245px] tracking-[-0.02em] leading-[0.82]"
@@ -90,8 +80,8 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
         <div className="mt-3 sm:mt-4 flex flex-col items-end gap-2.5 overflow-hidden">
           <motion.h2
             initial={reducedMotion ? false : { y: '180%' }}
-            animate={{ y: '0%' }}
-            transition={{ duration: 1.45, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
+            animate={introReady ? { y: '0%' } : { y: '180%' }}
+            transition={{ duration: 1.25, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="font-extended font-extrabold text-xl sm:text-3xl lg:text-[42px] tracking-[-0.03em] text-[#F8F1E7] text-right leading-none"
           >
             AI &amp; SOFTWARE ENGINEERING
@@ -99,8 +89,8 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
 
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-wrap items-center justify-end gap-1.5 font-mono text-[10px]"
           >
             {(['WAVE', 'SPHERE', 'KNOT'] as const).map((label, idx) => (
@@ -120,7 +110,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
         </div>
       </div>
 
-      {/* Bottom Bar (exact Lenis bottom grid: Scroll prompt + 2-line caption + 2 pink pill CTAs) */}
+      {/* Bottom Bar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-12">
         {/* Bottom-left: Scroll prompt + masked 2-line intro */}
         <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-6 gap-4 items-end">
@@ -128,8 +118,8 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
             <motion.button
               onClick={() => scrollTo('thinking')}
               initial={reducedMotion ? false : { y: '180%' }}
-              animate={{ y: '0%' }}
-              transition={{ duration: 1.25, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
+              animate={introReady ? { y: '0%' } : { y: '180%' }}
+              transition={{ duration: 1.1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
               className="font-anton text-lg sm:text-xl leading-[0.95] text-[#F8F1E7] text-left hover:text-[#5B0F18] transition-colors"
             >
               SCROLL
@@ -142,8 +132,8 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
             <span className="block overflow-hidden">
               <motion.span
                 initial={reducedMotion ? false : { y: '180%' }}
-                animate={{ y: '0%' }}
-                transition={{ duration: 1.3, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
+                animate={introReady ? { y: '0%' } : { y: '180%' }}
+                transition={{ duration: 1.15, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="block"
               >
                 Artificial Intelligence, Software, and IoT
@@ -152,8 +142,8 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
             <span className="block overflow-hidden">
               <motion.span
                 initial={reducedMotion ? false : { y: '180%' }}
-                animate={{ y: '0%' }}
-                transition={{ duration: 1.3, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                animate={introReady ? { y: '0%' } : { y: '180%' }}
+                transition={{ duration: 1.15, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
                 className="block text-[#F8F1E7]/75 underline decoration-[#5B0F18] decoration-2 underline-offset-4"
               >
                 B.Sc. AI Student at SAII, Pune
@@ -167,8 +157,8 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
           <motion.button
             onClick={() => scrollTo('systems')}
             initial={reducedMotion ? false : { y: '100%', opacity: 0.35 }}
-            animate={{ y: '0%', opacity: 1 }}
-            transition={{ duration: 1.35, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            animate={introReady ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0.35 }}
+            transition={{ duration: 1.15, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="lenis-pill-btn group flex items-center gap-3 bg-[#5B0F18] text-[#F8F1E7] hover:text-[#0B0B0B] rounded-[12px] p-1.5 pr-4 border border-[#F8F1E7]/15 transition-colors"
           >
             <span className="w-9 h-9 rounded-[8px] bg-[#0B0B0B] text-[#F8F1E7] flex items-center justify-center shrink-0 transition-transform group-hover:scale-95">
@@ -182,8 +172,8 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
           <motion.button
             onClick={() => scrollTo('channel')}
             initial={reducedMotion ? false : { y: '100%', opacity: 0.35 }}
-            animate={{ y: '0%', opacity: 1 }}
-            transition={{ duration: 1.35, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            animate={introReady ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0.35 }}
+            transition={{ duration: 1.15, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="lenis-pill-btn group flex items-center gap-3 bg-[#5B0F18] text-[#F8F1E7] hover:text-[#0B0B0B] rounded-[12px] p-1.5 pr-4 border border-[#F8F1E7]/15 transition-colors"
           >
             <span className="w-9 h-9 rounded-[8px] bg-[#0B0B0B] text-[#F8F1E7] flex items-center justify-center shrink-0 transition-transform group-hover:scale-95">
