@@ -24,7 +24,12 @@ export const LenisFooter: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setDispatchStatus('transmitting');
-    setTimeout(() => setDispatchStatus('sent'), 850);
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${formState.name.trim()}`);
+    const body = encodeURIComponent(
+      `Name / Organization: ${formState.name.trim()}\nReply Email: ${formState.email.trim()}\n\n${formState.message.trim()}`
+    );
+    window.location.href = `mailto:${profile.socials.email.address}?subject=${subject}&body=${body}`;
+    setTimeout(() => setDispatchStatus('sent'), 450);
   };
 
   const copyToClipboard = (text: string, type: string) => {
@@ -68,18 +73,21 @@ export const LenisFooter: React.FC = () => {
               <Mail className="w-4 h-4" />
             </span>
             <span className="font-mono text-xs font-bold tracking-wider uppercase">
-              SEND A MESSAGE
+              CONTACT ME
             </span>
           </button>
         </div>
 
         {/* Bottom-right Giant Display */}
-        <div className="order-1 lg:order-2 text-left lg:text-right">
+        <div className="order-1 lg:order-2 text-left lg:text-right space-y-3">
           <h2 className="font-anton text-[12vw] sm:text-[10vw] lg:text-[118px] leading-[0.86] text-[#0B0B0B]">
             INTERNSHIPS,
             <br />
             RESEARCH &amp; WORK
           </h2>
+          <p className="font-sans text-sm sm:text-base text-[#0B0B0B]/70">
+            Available for internships, research, and engineering projects.
+          </p>
         </div>
       </div>
 
@@ -215,53 +223,76 @@ export const LenisFooter: React.FC = () => {
                 <div className="py-10 text-center space-y-3">
                   <CheckCircle2 className="w-10 h-10 text-[#5B0F18] mx-auto" />
                   <h3 className="font-extended font-bold text-lg text-[#F8F1E7]">
-                    MESSAGE RECORDED
+                    EMAIL CLIENT OPENED
                   </h3>
-                  <p className="text-xs text-[#F8F1E7]/65 max-w-sm mx-auto">
-                    Your inquiry was captured in this session. You can also connect directly on LinkedIn above.
+                  <p className="text-xs text-[#F8F1E7]/70 max-w-sm mx-auto">
+                    Your default email app should open with your message pre-filled to {profile.socials.email.address}. You can also copy the email address or connect via LinkedIn above.
                   </p>
                   <button
                     onClick={() => setDispatchStatus('idle')}
                     className="mt-2 px-4 py-2 rounded-lg border border-[#F8F1E7]/20 font-mono text-xs hover:border-[#5B0F18] transition-colors"
                   >
-                    SEND ANOTHER
+                    COMPOSE ANOTHER
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input
-                      type="text"
+                    <div>
+                      <label htmlFor="contact-name" className="block text-[11px] text-[#F8F1E7]/75 mb-1.5">
+                        Name or organization
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        autoComplete="name"
+                        required
+                        placeholder="Jane Doe, Acme Labs"
+                        value={formState.name}
+                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                        className="w-full bg-[#0B0B0B] border border-[#F8F1E7]/20 focus:border-[#5B0F18] rounded-lg p-3 text-base text-[#F8F1E7] placeholder:text-[#F8F1E7]/35 outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-email" className="block text-[11px] text-[#F8F1E7]/75 mb-1.5">
+                        Email address
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        required
+                        placeholder="name@company.com"
+                        value={formState.email}
+                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                        className="w-full bg-[#0B0B0B] border border-[#F8F1E7]/20 focus:border-[#5B0F18] rounded-lg p-3 text-base text-[#F8F1E7] placeholder:text-[#F8F1E7]/35 outline-none"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="contact-message" className="block text-[11px] text-[#F8F1E7]/75 mb-1.5">
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows={4}
                       required
-                      placeholder="Name or organization"
-                      value={formState.name}
-                      onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      className="w-full bg-[#0B0B0B] border border-[#F8F1E7]/15 focus:border-[#5B0F18] rounded-lg p-3 text-[#F8F1E7] placeholder:text-[#F8F1E7]/35 outline-none"
-                    />
-                    <input
-                      type="email"
-                      required
-                      placeholder="name@company.com"
-                      value={formState.email}
-                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      className="w-full bg-[#0B0B0B] border border-[#F8F1E7]/15 focus:border-[#5B0F18] rounded-lg p-3 text-[#F8F1E7] placeholder:text-[#F8F1E7]/35 outline-none"
+                      placeholder="Project details, internship inquiry, or collaboration..."
+                      value={formState.message}
+                      onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                      className="w-full bg-[#0B0B0B] border border-[#F8F1E7]/20 focus:border-[#5B0F18] rounded-lg p-3 text-base text-[#F8F1E7] placeholder:text-[#F8F1E7]/35 outline-none resize-none font-sans"
                     />
                   </div>
-                  <textarea
-                    rows={4}
-                    required
-                    placeholder="Project details, internship inquiry, or collaboration..."
-                    value={formState.message}
-                    onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    className="w-full bg-[#0B0B0B] border border-[#F8F1E7]/15 focus:border-[#5B0F18] rounded-lg p-3 text-[#F8F1E7] placeholder:text-[#F8F1E7]/35 outline-none resize-none font-sans"
-                  />
                   <button
                     type="submit"
                     disabled={dispatchStatus === 'transmitting'}
                     className="w-full py-3.5 rounded-xl bg-[#5B0F18] hover:bg-[#F8F1E7] text-[#F8F1E7] hover:text-[#0B0B0B] font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>{dispatchStatus === 'transmitting' ? 'SENDING...' : 'SEND MESSAGE'}</span>
+                    <span>{dispatchStatus === 'transmitting' ? 'OPENING EMAIL...' : 'OPEN IN EMAIL'}</span>
                   </button>
                 </form>
               )}

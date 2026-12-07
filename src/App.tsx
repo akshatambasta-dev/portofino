@@ -11,6 +11,7 @@ import { ZoomWipeSection } from './components/sections/ZoomWipeSection';
 import { DiagonalDeckSection } from './components/sections/DiagonalDeckSection';
 import { LenisFooter } from './components/sections/LenisFooter';
 import { ProjectModal } from './components/projects/ProjectModal';
+import { projects } from './data/projects';
 import type { ProjectCaseStudy } from './data/projects';
 import { scrollStore } from './lib/scrollStore';
 
@@ -105,7 +106,11 @@ export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('intro');
   const [activeHubIndex, setActiveHubIndex] = useState<number>(0);
   const [isLightTheme, setIsLightTheme] = useState<boolean>(false);
-  const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const id = new URLSearchParams(window.location.search).get('project');
+    return id ? projects.find((p) => p.id === id) ?? null : null;
+  });
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -113,6 +118,32 @@ export const App: React.FC = () => {
       setReducedMotion(true);
     }
   }, []);
+
+  // Sync modal state with ?project=<id> so Browser Back closes it and URLs are shareable
+  useEffect(() => {
+    const handlePopState = () => {
+      const id = new URLSearchParams(window.location.search).get('project');
+      setSelectedProject(id ? projects.find((p) => p.id === id) ?? null : null);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const openProjectModal = (project: ProjectCaseStudy) => {
+    setSelectedProject(project);
+    const url = new URL(window.location.href);
+    url.searchParams.set('project', project.id);
+    window.history.pushState({ project: project.id }, '', url.toString());
+  };
+
+  const closeProjectModal = () => {
+    setSelectedProject(null);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('project')) {
+      url.searchParams.delete('project');
+      window.history.pushState({}, '', url.toString());
+    }
+  };
 
   const currentSceneState: SceneState = (
     activeSection === 'intro' ? 'intro' :
@@ -184,10 +215,10 @@ export const App: React.FC = () => {
           {/* Act 03: Intro Grid + Pinned Horizontal Project Showcase Track */}
           <HorizontalShowcaseSection
             reducedMotion={reducedMotion}
-            onOpenCaseStudy={(p) => setSelectedProject(p)}
+            onOpenCaseStudy={openProjectModal}
           />
 
-          {/* Act 04: Two-Phase Scale Zoom ("ENTER AKSHAT") + Center-Out Theme Wipe */}
+          {/* Act 04: Two-Phase Scale Zoom + Center-Out Theme Wipe */}
           <ZoomWipeSection
             reducedMotion={reducedMotion}
             onLightThemeTrigger={setIsLightTheme}
@@ -197,13 +228,13 @@ export const App: React.FC = () => {
           <DiagonalDeckSection reducedMotion={reducedMotion} />
         </main>
 
-        {/* Act 06: Lenis-Style Footer + Contact Modal */}
+        {/* Act 06: Footer + Contact Modal */}
         <LenisFooter />
 
         {/* Deep Case Study Inspection Modal */}
         <ProjectModal
           project={selectedProject}
-          onClose={() => setSelectedProject(null)}
+          onClose={closeProjectModal}
         />
       </div>
     </ReactLenis>

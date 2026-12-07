@@ -11,22 +11,22 @@ const pillars = [
   {
     domainIndex: 0,
     title: 'APPLIED AI & DATA',
-    body: 'Turning raw physical sensor readings into structured, reliable data. From empirical regional electricity grid emission models to appliance-level load disaggregation concepts.',
+    body: 'Working with real-world measurements—modeling state-wise Indian electricity grid emission factors in Python and exploring appliance-level load disaggregation.',
   },
   {
     domainIndex: 1,
-    title: 'END-TO-END ARCHITECTURE',
-    body: 'Building complete software pipelines—from C/C++ firmware on ESP32 and Arduino microcontrollers to Python/Flask APIs and SQLite time-series storage.',
+    title: 'HARDWARE TO BACKEND',
+    body: 'Writing C/C++ firmware for ESP32 and Arduino microcontrollers, reading AC power meters over UART, and persisting readings in Python Flask APIs with SQLite.',
   },
   {
     domainIndex: 1,
-    title: 'RELIABLE INTERFACES',
-    body: 'Designing offline-resilient local-network state engines, live energy dashboards, and file-to-database ingestion tools that work predictably under real constraints.',
+    title: 'LOCAL NETWORKS & TOOLS',
+    body: 'Building offline-resilient multi-terminal Flask applications for local area networks and tabular file-to-SQL schema parsers.',
   },
   {
     domainIndex: 2,
-    title: 'FIELD-TESTED PROTOTYPES',
-    body: 'Validated through hands-on hardware builds, robotics instruction at Atal Tinkering Lab, KVS National Science Exhibitions, and 1st Place at IEEE Maharashtra Section EIG Pitch 2026.',
+    title: 'TESTED & PRESENTED',
+    body: 'Validated through hardware builds, over a year teaching robotics at Atal Tinkering Lab, KVS National Science Exhibitions, and 1st Place at IEEE Maharashtra Section EIG 2026.',
   },
 ];
 
@@ -60,7 +60,7 @@ export const WhySystemsSection: React.FC<WhySystemsSectionProps> = ({
         <aside className="lg:col-span-5 lg:col-start-7 flex flex-col gap-24 lg:gap-64 lg:pt-56">
           <ScrollBlock reducedMotion={reducedMotion} travel={48}>
             <p className="text-base sm:text-lg text-[#F8F1E7]/85 font-light leading-relaxed max-w-md">
-              Software shouldn&apos;t live isolated from physical reality. As a B.Sc. Artificial Intelligence student at SAII Pune, I build where code meets voltage, sensors, and human coordination.
+              I focus on projects where software interacts with physical hardware—reading AC power sensors, automating irrigation loops, and structuring tabular data.
             </p>
           </ScrollBlock>
 

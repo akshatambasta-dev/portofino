@@ -103,9 +103,6 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
             transition={{ duration: 0.9, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-wrap items-center justify-end gap-1.5 font-mono text-[10px]"
           >
-            <span className="text-[#F8F1E7]/45 mr-1.5 hidden sm:inline">
-              HOVER TO PART · CLICK TO BURST
-            </span>
             {(['WAVE', 'SPHERE', 'KNOT'] as const).map((label, idx) => (
               <button
                 key={label}
@@ -141,7 +138,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
             </motion.button>
           </div>
 
-          <h1 className="sm:col-span-4 font-mono text-[11px] sm:text-xs uppercase tracking-wider leading-relaxed text-[#F8F1E7]/90">
+          <h1 className="sm:col-span-4 font-mono text-[11px] sm:text-xs tracking-wider leading-relaxed text-[#F8F1E7]/90">
             <span className="block overflow-hidden">
               <motion.span
                 initial={reducedMotion ? false : { y: '180%' }}
@@ -149,7 +146,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
                 transition={{ duration: 1.3, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
                 className="block"
               >
-                ARTIFICIAL INTELLIGENCE · SOFTWARE · IOT
+                Artificial Intelligence, Software, and IoT
               </motion.span>
             </span>
             <span className="block overflow-hidden">
@@ -159,7 +156,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
                 transition={{ duration: 1.3, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="block text-[#F8F1E7]/75 underline decoration-[#5B0F18] decoration-2 underline-offset-4"
               >
-                B.SC. AI STUDENT · SAII PUNE
+                B.Sc. AI Student at SAII, Pune
               </motion.span>
             </span>
           </h1>

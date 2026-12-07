@@ -18,92 +18,85 @@ const PreviewVisual: React.FC<{ project: ProjectCaseStudy }> = ({ project }) => 
       return (
         <div className="w-full h-full bg-[#0B0B0B] pt-11 px-5 pb-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
           <div className="flex items-center justify-between text-[#F8F1E7]/60">
-            <span>PZEM-004T // UART 9600</span>
-            <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">LIVE TELEMETRY</span>
+            <span>PZEM-004T / UART</span>
+            <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">PROTOTYPE</span>
           </div>
           <div className="grid grid-cols-2 gap-2.5 my-2">
             <div className="p-2.5 rounded bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/10">
-              <div className="text-[9px] text-[#F8F1E7]/45">RMS VOLTAGE</div>
-              <div className="text-lg font-bold text-[#F8F1E7]">231.4 V</div>
+              <div className="text-[9px] text-[#F8F1E7]/45">EDGE NODE</div>
+              <div className="text-sm font-bold text-[#F8F1E7]">ESP32 + CT</div>
             </div>
             <div className="p-2.5 rounded bg-[#5B0F18]/25 border border-[#5B0F18]">
-              <div className="text-[9px] text-[#F8F1E7]/60">ACTIVE POWER</div>
-              <div className="text-lg font-bold text-[#F8F1E7]">1,115 W</div>
+              <div className="text-[9px] text-[#F8F1E7]/60">METRICS</div>
+              <div className="text-sm font-bold text-[#F8F1E7]">V / A / W / kWh</div>
             </div>
           </div>
-          <svg className="w-full h-12 text-[#F8F1E7]" viewBox="0 0 300 50" fill="none">
-            <path
-              d="M 0 25 Q 25 4, 50 25 T 100 25 T 150 25 T 200 25 T 250 25 T 300 25"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            />
-            <line x1="0" y1="25" x2="300" y2="25" stroke="rgba(248,241,231,0.14)" strokeDasharray="3 3" />
-          </svg>
+          <div className="text-[10px] text-[#F8F1E7]/55">PYTHON FLASK API · SQLITE TIME-SERIES</div>
         </div>
       );
     case 'file2base':
       return (
         <div className="w-full h-full bg-[#0B0B0B] pt-11 px-5 pb-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
           <div className="flex items-center justify-between text-[#F8F1E7]/60">
-            <span>CSV → SCHEMA ENGINE</span>
+            <span>CSV / EXCEL PARSER</span>
             <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">SQLITE</span>
           </div>
           <div className="space-y-1.5 text-[10px]">
             <div className="px-2.5 py-1.5 rounded bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/10 text-[#F8F1E7]/70 truncate">
-              "PZEM-004T", "12", "₹1,250", "29-10-24"
+              Loose CSV &amp; spreadsheet rows
             </div>
-            <div className="text-center text-[#F8F1E7]/60 text-[10px]">↓ INFER &amp; NORMALIZE ↓</div>
+            <div className="text-center text-[#F8F1E7]/60 text-[10px]">↓ Type inference &amp; validation ↓</div>
             <div className="px-2.5 py-1.5 rounded bg-[#5B0F18]/35 border border-[#5B0F18] text-[#F8F1E7] flex justify-between">
-              <span>tbl_inventory</span>
-              <span>REAL · DATETIME · PK</span>
+              <span>Relational Tables</span>
+              <span>SQLite / Postgres</span>
             </div>
           </div>
-          <div className="text-[10px] text-[#F8F1E7]/45">PYTHON PARSER · RENDER STAGING</div>
+          <div className="text-[10px] text-[#F8F1E7]/45">PYTHON BACKEND · IN DEVELOPMENT</div>
         </div>
       );
     case 'smart-plant':
       return (
         <div className="w-full h-full bg-[#0B0B0B] pt-11 px-5 pb-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
           <div className="flex items-center justify-between text-[#F8F1E7]/60">
-            <span>ATMEGA328P // CLOSED LOOP</span>
+            <span>ATMEGA328P / CLOSED LOOP</span>
             <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">KVS NATIONAL</span>
           </div>
           <div className="space-y-2">
             <div className="flex justify-between items-center p-2.5 rounded bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/10">
-              <span className="text-[#F8F1E7]/60">SOIL MOISTURE</span>
-              <span className="text-[#F8F1E7] font-bold">38% &lt; 45%</span>
+              <span className="text-[#F8F1E7]/60">SENSING</span>
+              <span className="text-[#F8F1E7] font-bold">Soil + DHT Probe</span>
             </div>
             <div className="flex justify-between items-center p-2.5 rounded bg-[#5B0F18]/35 border border-[#5B0F18]">
-              <span className="text-[#F8F1E7]/85">5V RELAY PUMP</span>
-              <span className="text-[#F8F1E7] font-bold">ENERGIZED</span>
+              <span className="text-[#F8F1E7]/85">ACTUATION</span>
+              <span className="text-[#F8F1E7] font-bold">5V Relay + 12V Pump</span>
             </div>
           </div>
-          <div className="text-[10px] text-[#F8F1E7]/45">CAPACITIVE PROBE · DHT · 12V DC PUMP</div>
+          <div className="text-[10px] text-[#F8F1E7]/45">THRESHOLD HYSTERESIS CONTROL</div>
         </div>
       );
     case 'doomsday':
       return (
         <div className="w-full h-full bg-[#0B0B0B] pt-11 px-5 pb-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
           <div className="flex items-center justify-between text-[#F8F1E7]/60">
-            <span>FLASK LAN HUB</span>
-            <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">4 TERMINALS</span>
+            <span>FLASK LAN SERVER</span>
+            <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">4 STATIONS</span>
           </div>
           <div className="grid grid-cols-2 gap-2 text-[10px]">
             <div className="p-2 rounded bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/10">
-              <div className="text-[#F8F1E7] font-bold">TERM-01</div>
-              <div className="text-[#F8F1E7]/50">CIPHER: SOLVED</div>
+              <div className="text-[#F8F1E7] font-bold">STATION 01</div>
+              <div className="text-[#F8F1E7]/50">Cipher Challenge</div>
             </div>
             <div className="p-2 rounded bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/10">
-              <div className="text-[#F8F1E7] font-bold">TERM-02</div>
-              <div className="text-[#F8F1E7]/50">LOGIC: SOLVED</div>
+              <div className="text-[#F8F1E7] font-bold">STATION 02</div>
+              <div className="text-[#F8F1E7]/50">Logic Matrix</div>
             </div>
             <div className="p-2 rounded bg-[#5B0F18]/35 border border-[#5B0F18]">
-              <div className="text-[#F8F1E7] font-bold">TERM-03</div>
-              <div className="text-[#F8F1E7]">GRID: ACTIVE</div>
+              <div className="text-[#F8F1E7] font-bold">STATION 03</div>
+              <div className="text-[#F8F1E7]">Grid Sequence</div>
             </div>
             <div className="p-2 rounded bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/10">
-              <div className="text-[#F8F1E7] font-bold">TERM-04</div>
-              <div className="text-[#F8F1E7]/50">CORE: LOCKED</div>
+              <div className="text-[#F8F1E7] font-bold">STATION 04</div>
+              <div className="text-[#F8F1E7]/50">Final Override</div>
             </div>
           </div>
           <div className="text-[10px] text-[#F8F1E7]/45">OFFLINE IPV4 · SQLITE EVENT LOG</div>
@@ -118,15 +111,15 @@ const PreviewVisual: React.FC<{ project: ProjectCaseStudy }> = ({ project }) => 
           </div>
           <div className="space-y-2 text-[10px]">
             <div className="flex justify-between p-2.5 rounded bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/10">
-              <span className="text-[#F8F1E7]/60">MAHARASHTRA GRID</span>
-              <span className="text-[#F8F1E7] font-bold">0.82 kg CO2e/kWh</span>
+              <span className="text-[#F8F1E7]/60">ELECTRICITY</span>
+              <span className="text-[#F8F1E7] font-bold">State Grid Factors</span>
             </div>
             <div className="flex justify-between p-2.5 rounded bg-[#5B0F18]/35 border border-[#5B0F18]">
-              <span className="text-[#F8F1E7]/85">LPG FUEL FACTOR</span>
-              <span className="text-[#F8F1E7] font-bold">2.98 kg CO2e/kg</span>
+              <span className="text-[#F8F1E7]/85">FUEL &amp; TRANSIT</span>
+              <span className="text-[#F8F1E7] font-bold">LPG + Vehicle km</span>
             </div>
           </div>
-          <div className="text-[10px] text-[#F8F1E7]/45">REGIONAL STATE COEFFICIENTS · RSBVP</div>
+          <div className="text-[10px] text-[#F8F1E7]/45">REGIONAL CO2E ESTIMATION · RSBVP</div>
         </div>
       );
   }
@@ -224,12 +217,12 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
               <button
                 key={proj.id}
                 onClick={() => onOpenCaseStudy(proj)}
-                className="group shrink-0 w-[460px] text-left focus:outline-none"
+                className="group shrink-0 w-[460px] text-left rounded-[10px]"
               >
                 <div className="relative aspect-[4/3] w-full rounded-[10px] overflow-hidden border border-[#F8F1E7]/15 group-hover:border-[#5B0F18] transition-colors shadow-2xl bg-[#0B0B0B]">
                   <PreviewVisual project={proj} />
                   <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-[4px] bg-[#5B0F18] text-[#F8F1E7] font-mono text-[10px] font-bold uppercase tracking-wider border border-[#F8F1E7]/15">
-                    {proj.statusType === 'award' ? 'FEATURED · AWARD' : proj.code}
+                    {proj.statusType === 'award' ? '1st Place / Award' : proj.code}
                   </span>
                   <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-[#0B0B0B]/85 border border-[#F8F1E7]/20 text-[#F8F1E7] font-mono text-[10px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
                     <span>VIEW DETAILS</span>
