@@ -81,15 +81,12 @@ export const LenisFooter: React.FC = () => {
         </div>
 
         {/* Bottom-right Giant Display */}
-        <div className="order-1 lg:order-2 text-left lg:text-right space-y-3">
+        <div className="order-1 lg:order-2 text-left lg:text-right">
           <h2 className="font-anton text-[12vw] sm:text-[10vw] lg:text-[118px] leading-[0.86] text-[#F8F1E7]">
             INTERNSHIPS,
             <br />
             RESEARCH &amp; WORK
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#F8F1E7]/75">
-            Available for internships, research, and engineering projects.
-          </p>
         </div>
       </div>
 
