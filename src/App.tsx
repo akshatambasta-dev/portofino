@@ -4,14 +4,12 @@ import { PersistentCanvas } from './components/three/PersistentCanvas';
 import type { SceneState } from './components/three/MorphingParticles';
 import { CustomCursor } from './components/layout/CustomCursor';
 import { Navbar } from './components/layout/Navbar';
-import { ChapterProgress } from './components/layout/ChapterProgress';
-import { TheIntroduction } from './components/sections/TheIntroduction';
-import { HowIThink } from './components/sections/HowIThink';
-import { TheSystems } from './components/sections/TheSystems';
-import { TheExperiments } from './components/sections/TheExperiments';
-import { TheProof } from './components/sections/TheProof';
-import { OpenChannel } from './components/sections/OpenChannel';
-import { Footer } from './components/layout/Footer';
+import { HeroLanding } from './components/sections/HeroLanding';
+import { WhySystemsSection } from './components/sections/WhySystemsSection';
+import { HorizontalShowcaseSection } from './components/sections/HorizontalShowcaseSection';
+import { ZoomWipeSection } from './components/sections/ZoomWipeSection';
+import { DiagonalDeckSection } from './components/sections/DiagonalDeckSection';
+import { LenisFooter } from './components/sections/LenisFooter';
 import { ProjectModal } from './components/projects/ProjectModal';
 import type { ProjectCaseStudy } from './data/projects';
 import { scrollStore } from './lib/scrollStore';
@@ -20,7 +18,6 @@ const SECTION_IDS = [
   'intro',
   'thinking',
   'systems',
-  'experiments',
   'proof',
   'channel',
 ] as const;
@@ -31,9 +28,8 @@ interface LenisBridgeProps {
 }
 
 /**
- * Syncs Lenis scroll telemetry to scrollStore, drives the top hairline progress
- * indicator at 60fps without React re-renders, tracks the active chapter, and
- * routes in-page anchor clicks through Lenis.
+ * Syncs Lenis scroll telemetry to scrollStore, updates the persistent 4px
+ * top progress bar at 60fps, tracks the active chapter, and intercepts #hash links.
  */
 const LenisBridge: React.FC<LenisBridgeProps> = ({ onSectionChange, modalOpen }) => {
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -63,7 +59,6 @@ const LenisBridge: React.FC<LenisBridgeProps> = ({ onSectionChange, modalOpen })
     }
   });
 
-  // Pause global Lenis scroll while a case-study modal is open
   useEffect(() => {
     if (!lenis) return;
     if (modalOpen) {
@@ -73,7 +68,6 @@ const LenisBridge: React.FC<LenisBridgeProps> = ({ onSectionChange, modalOpen })
     }
   }, [lenis, modalOpen]);
 
-  // Route all #anchor links through Lenis inertia scroll
   useEffect(() => {
     const handleAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
@@ -84,7 +78,7 @@ const LenisBridge: React.FC<LenisBridgeProps> = ({ onSectionChange, modalOpen })
       if (!el || !lenis) return;
 
       e.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: -24, duration: 1.25 });
+      lenis.scrollTo(el as HTMLElement, { offset: 0, duration: 1.35 });
     };
 
     document.addEventListener('click', handleAnchorClick);
@@ -93,13 +87,13 @@ const LenisBridge: React.FC<LenisBridgeProps> = ({ onSectionChange, modalOpen })
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-[#303030]/30"
+      className="fixed top-0 left-0 right-0 h-[4px] z-[100] pointer-events-none"
       aria-hidden="true"
     >
       <div
         ref={progressBarRef}
-        style={{ transform: 'scaleX(0)', transformOrigin: 'left center' }}
-        className="h-full w-full bg-gradient-to-r from-[#888888] via-[#D4D0C8] to-[#F0EEE8] will-change-transform"
+        style={{ transform: 'scaleX(0)', transformOrigin: '0 50%' }}
+        className="h-full w-full bg-[#ff98a2] will-change-transform"
       />
     </div>
   );
@@ -110,6 +104,7 @@ export const App: React.FC = () => {
   const [force2D, setForce2D] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>('intro');
   const [activeHubIndex, setActiveHubIndex] = useState<number>(0);
+  const [isLightTheme, setIsLightTheme] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
 
   useEffect(() => {
@@ -123,7 +118,6 @@ export const App: React.FC = () => {
     activeSection === 'intro' ? 'intro' :
     activeSection === 'thinking' ? 'thinking' :
     activeSection === 'systems' ? 'systems' :
-    activeSection === 'experiments' ? 'experiments' :
     activeSection === 'proof' ? 'proof' :
     'channel'
   );
@@ -143,75 +137,74 @@ export const App: React.FC = () => {
         modalOpen={!!selectedProject}
       />
 
-      <div className="min-h-screen bg-[#050505] text-[#F0EEE8] relative selection:bg-[#F0EEE8]/20 selection:text-[#F0EEE8]">
+      <div
+        className={`min-h-screen relative transition-colors duration-500 ${
+          isLightTheme ? 'theme-light bg-transparent' : 'theme-dark bg-transparent'
+        }`}
+      >
         {/* Accessible Skip Link */}
         <a
           href="#intro"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-50 px-4 py-2 bg-[#F0EEE8] text-[#050505] font-mono text-xs font-bold rounded shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-[110] px-4 py-2 bg-[#ff98a2] text-black font-mono text-xs font-bold rounded shadow-lg"
         >
           Skip to main content
         </a>
 
-        {/* Persistent Single Morphing 3D Particle Canvas */}
+        {/* Fixed WebGL Particle Core & Radial Glow Backdrop */}
         <PersistentCanvas
           sceneState={currentSceneState}
           reducedMotion={reducedMotion}
           force2D={force2D}
           activeHubIndex={activeHubIndex}
+          isLightTheme={isLightTheme}
         />
 
-        {/* Floating Monochromatic Smooth Cursor Marker */}
-        <CustomCursor reducedMotion={reducedMotion} />
+        {/* Custom Cursor */}
+        <CustomCursor reducedMotion={reducedMotion} isLightTheme={isLightTheme} />
 
-        {/* Main HUD Navigation Bar */}
+        {/* Fixed Blur Header */}
         <Navbar
           force2D={force2D}
           onToggle2D={() => setForce2D((prev) => !prev)}
           activeSection={activeSection}
+          isLightTheme={isLightTheme}
         />
 
-        {/* Desktop Vertical 6-Chapter HUD Tracker */}
-        <ChapterProgress activeSection={activeSection} />
-
-        {/* Main Story Arc: 6 Chapters */}
+        {/* Lenis-Structured 6-Act Landing Page */}
         <main id="main-content" tabIndex={-1} className="outline-none relative z-10">
-          {/* Chapter 01: The Introduction */}
-          <TheIntroduction reducedMotion={reducedMotion} />
+          {/* Act 01: Preloader Curtain + Staggered AKSHAT Wordmark Hero */}
+          <HeroLanding reducedMotion={reducedMotion} />
 
-          {/* Chapter 02: How I Think */}
-          <HowIThink
+          {/* Act 02: Sticky Split Editorial ("HOW I THINK & BUILD?") */}
+          <WhySystemsSection
             reducedMotion={reducedMotion}
-            selectedDomain={activeHubIndex}
             onSelectDomain={setActiveHubIndex}
           />
 
-          {/* Chapter 03: The Systems (VoltVision & File2Base) */}
-          <TheSystems
+          {/* Act 03: Intro Grid + Pinned Horizontal Project Showcase Track */}
+          <HorizontalShowcaseSection
             reducedMotion={reducedMotion}
             onOpenCaseStudy={(p) => setSelectedProject(p)}
           />
 
-          {/* Chapter 04: The Experiments (Smart Plant, DOOMSDAY, Carbon Tracker) */}
-          <TheExperiments
+          {/* Act 04: Two-Phase Scale Zoom ("ENTER AKSHAT") + Center-Out Theme Wipe */}
+          <ZoomWipeSection
             reducedMotion={reducedMotion}
-            onOpenCaseStudy={(p) => setSelectedProject(p)}
+            onLightThemeTrigger={setIsLightTheme}
           />
 
-          {/* Chapter 05: The Proof (Verified Recognition & Experience) */}
-          <TheProof reducedMotion={reducedMotion} />
-
-          {/* Chapter 06: Open Channel (Direct Transmission) */}
-          <OpenChannel reducedMotion={reducedMotion} />
+          {/* Act 05: Light Theme Editorial + 7-Card Diagonal Frosted Cascade */}
+          <DiagonalDeckSection reducedMotion={reducedMotion} />
         </main>
+
+        {/* Act 06: Lenis-Style Footer + Contact Modal */}
+        <LenisFooter />
 
         {/* Deep Case Study Inspection Modal */}
         <ProjectModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
         />
-
-        {/* System Footer */}
-        <Footer />
       </div>
     </ReactLenis>
   );

@@ -10,6 +10,7 @@ interface PersistentCanvasProps {
   reducedMotion?: boolean;
   force2D?: boolean;
   activeHubIndex?: number;
+  isLightTheme?: boolean;
 }
 
 class WebGLErrorBoundary extends React.Component<
@@ -39,7 +40,8 @@ export const PersistentCanvas: React.FC<PersistentCanvasProps> = ({
   sceneState,
   reducedMotion = false,
   force2D = false,
-  activeHubIndex = 0
+  activeHubIndex = 0,
+  isLightTheme = false,
 }) => {
   const [webGLSupported, setWebGLSupported] = useState(true);
 
@@ -63,9 +65,20 @@ export const PersistentCanvas: React.FC<PersistentCanvasProps> = ({
 
   return (
     <div
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+      className={`fixed inset-0 pointer-events-none z-0 overflow-hidden transition-colors duration-700 ${
+        isLightTheme ? 'bg-[#efefef]' : 'bg-black'
+      }`}
       aria-hidden="true"
     >
+      {/* Lenis-style bottom radial pink glow */}
+      <div
+        className="pointer-events-none absolute left-1/2 bottom-0 w-[200vw] h-[75vh] -translate-x-1/2 translate-y-[28vh] transition-opacity duration-700"
+        style={{
+          background: isLightTheme
+            ? 'radial-gradient(ellipse at center, rgba(255,152,162,0.38), rgba(255,152,162,0) 70%)'
+            : 'radial-gradient(ellipse at center, rgba(255,152,162,0.22), rgba(255,152,162,0) 70%)',
+        }}
+      />
       <WebGLErrorBoundary fallback={<CanvasFallback reason="FALLBACK ACTIVE" />}>
         <Suspense fallback={null}>
           <Canvas
@@ -76,7 +89,7 @@ export const PersistentCanvas: React.FC<PersistentCanvasProps> = ({
           >
             <ambientLight intensity={0.4} />
             <directionalLight position={[5, 8, 5]} intensity={1.1} color="#F0EEE8" />
-            <pointLight position={[-6, -4, -4]} intensity={0.6} color="#888888" />
+            <pointLight position={[-6, -4, -4]} intensity={0.6} color="#ff98a2" />
             <AtelierCelestialField
               sceneState={sceneState}
               reducedMotion={reducedMotion}
@@ -85,6 +98,7 @@ export const PersistentCanvas: React.FC<PersistentCanvasProps> = ({
               sceneState={sceneState}
               reducedMotion={reducedMotion}
               activeHubIndex={activeHubIndex}
+              isLightTheme={isLightTheme}
             />
           </Canvas>
         </Suspense>

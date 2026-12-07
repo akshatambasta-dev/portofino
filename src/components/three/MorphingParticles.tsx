@@ -15,6 +15,7 @@ interface MorphingParticlesProps {
   sceneState: SceneState;
   reducedMotion?: boolean;
   activeHubIndex?: number;
+  isLightTheme?: boolean;
 }
 
 const PARTICLE_COUNT = 2800;
@@ -24,7 +25,8 @@ const SATURN_COUNT = 420;
 export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
   sceneState,
   reducedMotion = false,
-  activeHubIndex = 0
+  activeHubIndex = 0,
+  isLightTheme = false,
 }) => {
   const pointsRef = useRef<THREE.Points>(null);
   const groupRef = useRef<THREE.Group>(null);
@@ -466,10 +468,10 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
       <mesh ref={wireCoreRef}>
         <icosahedronGeometry args={[0.95, 1]} />
         <meshBasicMaterial
-          color="#303030"
+          color={isLightTheme ? '#222222' : '#303030'}
           wireframe
           transparent
-          opacity={sceneState === 'systems' ? 0.08 : 0.28}
+          opacity={sceneState === 'systems' ? 0.08 : isLightTheme ? 0.22 : 0.28}
         />
       </mesh>
 
@@ -487,9 +489,10 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
         </bufferGeometry>
         <pointsMaterial
           size={0.026}
+          color={isLightTheme ? '#555555' : '#ffffff'}
           vertexColors
           transparent
-          opacity={0.9}
+          opacity={isLightTheme ? 0.85 : 0.9}
           sizeAttenuation
         />
       </points>
@@ -497,7 +500,7 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
       {/* Connective Constellation Filaments */}
       <lineSegments ref={linesRef} geometry={lineGeo}>
         <lineBasicMaterial
-          color="#D4D0C8"
+          color={isLightTheme ? '#222222' : '#ff98a2'}
           transparent
           opacity={0.18}
           depthWrite={false}

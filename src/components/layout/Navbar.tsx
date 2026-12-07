@@ -1,162 +1,167 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Activity } from 'lucide-react';
+import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { useLenis } from 'lenis/react';
 
 interface NavbarProps {
   force2D: boolean;
   onToggle2D: () => void;
   activeSection: string;
+  isLightTheme: boolean;
 }
 
-const navItems = [
-  { id: 'intro', label: 'INTRO', roman: 'I', code: '01' },
-  { id: 'thinking', label: 'THINKING', roman: 'II', code: '02' },
-  { id: 'systems', label: 'SYSTEMS', roman: 'III', code: '03' },
-  { id: 'experiments', label: 'EXPERIMENTS', roman: 'IV', code: '04' },
-  { id: 'proof', label: 'PROOF', roman: 'V', code: '05' },
-  { id: 'channel', label: 'CHANNEL', roman: 'VI', code: '06' },
+const leftNav = [
+  { id: 'thinking', label: 'THINKING' },
+  { id: 'systems', label: 'SYSTEMS' },
+  { id: 'experiments', label: 'EXPERIMENTS' },
+];
+
+const rightNav = [
+  { id: 'proof', label: 'PROOF' },
+  { id: 'channel', label: 'CHANNEL' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
   force2D,
   onToggle2D,
-  activeSection
+  activeSection,
+  isLightTheme,
 }) => {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const lenis = useLenis(({ scroll }) => {
-    setScrolled(scroll > 35);
-  });
-
-  useEffect(() => {
-    setScrolled(window.scrollY > 35);
-  }, []);
+  const lenis = useLenis();
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      if (lenis) {
-        lenis.scrollTo(element, { offset: -24, duration: 1.25 });
-      } else {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (lenis) {
+      lenis.scrollTo(el, { offset: 0, duration: 1.35 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#050505]/92 backdrop-blur-md border-b border-[#303030]/60 py-3'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
-        {/* Brand Node */}
-        <a
-          href="#intro"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection('intro');
-          }}
-          className="group flex items-center gap-2.5 text-left select-none"
-        >
-          <div className="w-7 h-7 rounded bg-[#111111] border border-[#303030] flex items-center justify-center text-[#F0EEE8] group-hover:border-[#606060] transition-all">
-            <span className="font-mono text-[11px] font-bold">AA</span>
-          </div>
-          <div>
-            <div className="font-display font-medium text-xs sm:text-sm tracking-wider text-[#F0EEE8]">
-              AKSHAT AMBASTA
-            </div>
-            <div className="font-mono text-[9px] text-[#A9A9A9] tracking-widest flex items-center gap-1.5">
-              <span className="w-1 h-1 rounded-full bg-[#F0EEE8]" />
-              <span>SIGNAL / SYSTEM</span>
-            </div>
-          </div>
-        </a>
+    <header className="fixed top-0 left-0 right-0 z-40 h-[56px]">
+      {/* Gradient-masked backdrop blur layer (exact lenis.dev header technique) */}
+      <div
+        className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[56px] backdrop-blur-[10px] transition-colors duration-500"
+        style={{
+          maskImage: 'linear-gradient(to top, transparent, #000 55%)',
+          WebkitMaskImage: 'linear-gradient(to top, transparent, #000 55%)',
+          backgroundColor: isLightTheme
+            ? 'rgba(239, 239, 239, 0.55)'
+            : 'rgba(0, 0, 0, 0.5)',
+        }}
+      />
 
-        {/* Desktop 6-Chapter Navigation */}
-        <nav className="hidden lg:flex items-center gap-1 bg-[#111111]/80 border border-[#303030] rounded-full px-3 py-1 backdrop-blur-sm" aria-label="Main Portfolio Chapters">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`px-3 py-1 rounded-full font-mono text-[11px] transition-all flex items-center gap-1.5 ${
-                  isActive
-                    ? 'bg-[#171717] text-[#F0EEE8] font-bold border border-[#505050] shadow-sm'
-                    : 'text-[#A9A9A9] hover:text-[#F0EEE8] hover:bg-white/[0.04]'
-                }`}
-              >
-                <span className="text-[9px] opacity-70 font-semibold">{item.roman}</span>
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
+      <div
+        className={`relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 h-full grid grid-cols-3 items-center font-mono text-[11px] font-medium tracking-[0.06em] transition-colors duration-500 ease-out-expo ${
+          isLightTheme ? 'text-[#0b0b0b]' : 'text-white'
+        }`}
+      >
+        {/* Left Navigation Group */}
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary sections">
+          {leftNav.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              className={`uppercase transition-opacity hover:opacity-100 ${
+                activeSection === item.id ? 'opacity-100 text-[#ff98a2]' : 'opacity-80'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
         </nav>
 
-        {/* System Controls */}
-        <div className="hidden sm:flex items-center gap-2">
-          {/* 2D / 3D Toggle */}
+        {/* Mobile Left Label */}
+        <div className="lg:hidden flex items-center">
           <button
             onClick={onToggle2D}
-            title={force2D ? "Switch to 3D Particle Canvas" : "Switch to 2D Schematic"}
-            className={`px-2.5 py-1 rounded border font-mono text-[10px] transition-all flex items-center gap-1.5 ${
-              force2D
-                ? 'bg-[#171717] border-[#606060] text-[#F0EEE8]'
-                : 'bg-[#111111] border-[#303030] text-[#A9A9A9] hover:text-[#F0EEE8] hover:border-[#404040]'
+            className={`px-2 py-0.5 rounded border text-[10px] transition-colors ${
+              isLightTheme
+                ? 'border-black/25 text-black/80 hover:border-black'
+                : 'border-white/25 text-white/80 hover:border-white'
+            }`}
+            aria-label="Toggle 2D or 3D Canvas"
+          >
+            {force2D ? '2D' : '3D'}
+          </button>
+        </div>
+
+        {/* Center Monogram Square (matches Lenis centered pink L icon) */}
+        <div className="flex justify-center">
+          <button
+            onClick={() => scrollToSection('intro')}
+            aria-label="Scroll to top"
+            className="w-7 h-7 rounded-[6px] bg-[#ff98a2] text-black flex items-center justify-center font-anton text-sm tracking-tight hover:scale-105 transition-transform shadow-sm"
+          >
+            AA
+          </button>
+        </div>
+
+        {/* Right Navigation Group */}
+        <div className="hidden lg:flex items-center justify-end gap-7">
+          {rightNav.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              className={`uppercase transition-opacity hover:opacity-100 ${
+                activeSection === item.id ? 'opacity-100 text-[#ff98a2]' : 'opacity-80'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+          <button
+            onClick={onToggle2D}
+            title={force2D ? 'Switch to 3D Canvas' : 'Switch to 2D Schematic'}
+            className={`px-2 py-0.5 rounded border text-[10px] tracking-wider transition-colors ${
+              isLightTheme
+                ? 'border-black/25 text-black/75 hover:border-black hover:text-black'
+                : 'border-white/20 text-white/75 hover:border-white hover:text-white'
             }`}
           >
-            <Activity className="w-3 h-3" />
-            <span>{force2D ? 'MODE: 2D' : 'MODE: 3D'}</span>
+            {force2D ? '2D' : '3D'}
           </button>
         </div>
 
         {/* Mobile Menu Trigger */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex lg:hidden justify-end">
           <button
-            onClick={onToggle2D}
-            className="px-2 py-1 rounded bg-[#111111] border border-[#303030] text-[#F0EEE8] font-mono text-xs"
-            aria-label="Toggle 2D/3D Mode"
-          >
-            {force2D ? '2D' : '3D'}
-          </button>
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 rounded bg-[#111111] border border-[#303030] text-[#F0EEE8]"
-            aria-label="Toggle Mobile Menu"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="p-1.5 rounded border border-current/25"
+            aria-label="Toggle menu"
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#050505]/98 border-b border-[#303030] px-6 py-5 backdrop-blur-xl animate-in fade-in duration-150">
-          <div className="grid grid-cols-2 gap-2">
-            {navItems.map((item) => (
+        <div
+          className={`lg:hidden border-b px-5 py-4 backdrop-blur-xl transition-colors ${
+            isLightTheme
+              ? 'bg-[#efefef]/95 border-black/15 text-[#0b0b0b]'
+              : 'bg-black/95 border-white/15 text-white'
+          }`}
+        >
+          <div className="grid grid-cols-2 gap-2 font-mono text-xs">
+            {[...leftNav, ...rightNav].map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`text-left px-3 py-2 rounded font-mono text-xs flex items-center justify-between ${
+                className={`text-left px-3 py-2 rounded border transition-colors ${
                   activeSection === item.id
-                    ? 'bg-[#171717] text-[#F0EEE8] border border-[#505050]'
-                    : 'text-[#A9A9A9] hover:text-[#F0EEE8] hover:bg-white/[0.04]'
+                    ? 'border-[#ff98a2] text-[#ff98a2]'
+                    : 'border-current/15 opacity-80 hover:opacity-100'
                 }`}
               >
-                <span>{item.label}</span>
-                <span className="text-[10px] opacity-70 font-semibold">{item.roman}</span>
+                {item.label}
               </button>
             ))}
-          </div>
-
-          <div className="mt-4 pt-4 border-t border-[#303030] flex items-center justify-between text-xs font-mono text-[#A9A9A9]">
-            <span className="text-[10px] text-[#A9A9A9] tracking-wider">AKSHAT AMBASTA</span>
-            <span className="text-[10px] text-[#A9A9A9]">SAII PUNE</span>
           </div>
         </div>
       )}

@@ -3,9 +3,13 @@ import { motion, useSpring } from 'motion/react';
 
 interface CustomCursorProps {
   reducedMotion: boolean;
+  isLightTheme?: boolean;
 }
 
-export const CustomCursor: React.FC<CustomCursorProps> = ({ reducedMotion }) => {
+export const CustomCursor: React.FC<CustomCursorProps> = ({
+  reducedMotion,
+  isLightTheme = false,
+}) => {
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
@@ -56,26 +60,31 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({ reducedMotion }) => 
     <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden" aria-hidden="true">
       {/* Outer Target Halo */}
       <motion.div
-        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#505050]/50 transition-colors pointer-events-none"
+        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full border transition-colors pointer-events-none"
         style={{
           x: cursorX,
           y: cursorY,
           width: hovered ? 38 : 22,
           height: hovered ? 38 : 22,
-          backgroundColor: hovered ? 'rgba(240, 238, 232, 0.04)' : 'transparent',
-          borderColor: hovered ? '#F0EEE8' : '#404040',
+          backgroundColor: hovered ? 'rgba(255, 152, 162, 0.1)' : 'transparent',
+          borderColor: hovered
+            ? '#ff98a2'
+            : isLightTheme
+            ? 'rgba(11, 11, 11, 0.35)'
+            : 'rgba(255, 255, 255, 0.35)',
         }}
         transition={{ type: 'spring', damping: 25, stiffness: 350 }}
       />
 
       {/* Center Precise Dot */}
       <motion.div
-        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F0EEE8] pointer-events-none shadow-[0_0_6px_rgba(255,255,255,0.6)]"
+        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
         style={{
           x: cursorX,
           y: cursorY,
-          width: hovered ? 4 : 3,
-          height: hovered ? 4 : 3,
+          width: hovered ? 5 : 4,
+          height: hovered ? 5 : 4,
+          backgroundColor: hovered ? '#ff98a2' : isLightTheme ? '#0b0b0b' : '#ffffff',
         }}
       />
     </div>
