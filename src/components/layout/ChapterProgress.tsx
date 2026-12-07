@@ -18,15 +18,19 @@ export const ChapterProgress: React.FC<ChapterProgressProps> = ({ activeSection 
   const [lastPulse, setLastPulse] = useState(false);
 
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const handlePulse = () => {
       setPulseCount((prev) => prev + 1);
       setLastPulse(true);
-      const timer = setTimeout(() => setLastPulse(false), 900);
-      return () => clearTimeout(timer);
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => setLastPulse(false), 900);
     };
 
     window.addEventListener('atelier-pulse', handlePulse);
-    return () => window.removeEventListener('atelier-pulse', handlePulse);
+    return () => {
+      window.removeEventListener('atelier-pulse', handlePulse);
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   return (

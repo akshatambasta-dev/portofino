@@ -1,7 +1,7 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { milestones } from '../../data/milestones';
 import { Award, Users, Calendar, ArrowUpRight, GraduationCap } from 'lucide-react';
+import { ScrollBlock, SectionDividerBlock } from '../motion/ScrollPrimitives';
 
 interface TheProofProps {
   reducedMotion?: boolean;
@@ -14,43 +14,28 @@ export const TheProof: React.FC<TheProofProps> = ({ reducedMotion = false }) => 
       className="relative min-h-screen py-28 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto w-full z-10"
       aria-label="Chapter 05: The Proof"
     >
-      {/* Chapter Metadata Header */}
-      <div className="flex items-center justify-between text-[11px] font-mono text-[#A9A9A9] border-b border-[#303030]/60 pb-4 mb-16">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#F0EEE8]" />
-          <span className="tracking-widest uppercase">CHAPTER 05 // THE PROOF</span>
-        </div>
-        <span>INSTITUTIONAL RECORD &amp; HONORS</span>
-      </div>
+      {/* Block 01: Scrubbed Chapter Divider */}
+      <SectionDividerBlock
+        chapter="CHAPTER 05"
+        title="THE PROOF"
+        subtitle="INSTITUTIONAL RECORD & HONORS"
+        reducedMotion={reducedMotion}
+      />
 
-      {/* Main Section Headline */}
-      <div className="max-w-3xl mb-16">
-        <motion.h2
-          initial={reducedMotion ? false : { opacity: 0, y: 22, filter: 'blur(4px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl sm:text-5xl lg:text-6xl font-editorial font-normal text-[#F0EEE8] leading-tight mb-4"
-        >
+      {/* Block 02: Section Headline */}
+      <ScrollBlock reducedMotion={reducedMotion} travel={40} className="max-w-3xl mb-16">
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-editorial font-normal text-[#F0EEE8] leading-tight mb-4">
           Verified evidence and leadership record.
-        </motion.h2>
-        <motion.p
-          initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-base sm:text-lg text-[#A9A9A9] leading-relaxed font-sans font-light"
-        >
+        </h2>
+        <p className="text-base sm:text-lg text-[#A9A9A9] leading-relaxed font-sans font-light">
           A track record of competitive validation, practical STEM lab instruction, and institutional student representation.
-        </motion.p>
-      </div>
+        </p>
+      </ScrollBlock>
 
-      {/* Academic Anchor Banner */}
-      <motion.div
-        initial={reducedMotion ? false : { opacity: 0, y: 24, scale: 0.99 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      {/* Block 03: Academic Anchor Banner */}
+      <ScrollBlock
+        reducedMotion={reducedMotion}
+        travel={36}
         className="p-6 sm:p-8 rounded-2xl bg-[#111111]/90 border border-[#303030] mb-8 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6"
       >
         <div className="flex items-start gap-4">
@@ -76,22 +61,20 @@ export const TheProof: React.FC<TheProofProps> = ({ reducedMotion = false }) => 
             <div className="text-[11px] text-[#888888]">PUNE, MAHARASHTRA</div>
           </div>
         </div>
-      </motion.div>
+      </ScrollBlock>
 
-      {/* Single Vertical Stack: All Milestone Cards Reveal Sequentially as You Scroll */}
+      {/* Block 04+: Individual Scroll-Animated Milestone Blocks */}
       <div className="space-y-6">
-        {milestones.map((milestone) => {
+        {milestones.map((milestone, idx) => {
           const isAward = milestone.type === 'award';
           const isLeadership = milestone.type === 'leadership';
 
           return (
-            <motion.div
+            <ScrollBlock
               key={milestone.id}
-              initial={reducedMotion ? false : { opacity: 0, y: 32, filter: 'blur(4px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="p-6 sm:p-8 rounded-2xl bg-[#111111]/90 border border-[#303030] hover:border-[#606060] transition-all shadow-xl font-mono text-xs"
+              reducedMotion={reducedMotion}
+              travel={36 + (idx % 2) * 10}
+              className="p-6 sm:p-8 rounded-2xl bg-[#111111]/90 border border-[#303030] hover:border-[#606060] transition-colors shadow-xl font-mono text-xs"
             >
               {/* Card Header: Badge & Date */}
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -160,7 +143,7 @@ export const TheProof: React.FC<TheProofProps> = ({ reducedMotion = false }) => 
                   </a>
                 </div>
               )}
-            </motion.div>
+            </ScrollBlock>
           );
         })}
       </div>

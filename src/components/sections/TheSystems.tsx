@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import { projects } from '../../data/projects';
 import type { ProjectCaseStudy } from '../../data/projects';
 import { Award, ArrowRight, Layers, Database, Activity, Table2, FileSpreadsheet, AlertCircle } from 'lucide-react';
+import { ScrollBlock, SectionDividerBlock, ParallaxColumn } from '../motion/ScrollPrimitives';
 
 interface TheSystemsProps {
   reducedMotion?: boolean;
@@ -25,36 +25,27 @@ export const TheSystems: React.FC<TheSystemsProps> = ({
       className="relative min-h-screen py-28 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto w-full z-10"
       aria-label="Chapter 03: The Systems"
     >
-      {/* Chapter Metadata Header */}
-      <div className="flex items-center justify-between text-[11px] font-mono text-[#A9A9A9] border-b border-[#303030]/60 pb-4 mb-16">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#F0EEE8]" />
-          <span className="tracking-widest uppercase">CHAPTER 03 // THE SYSTEMS</span>
-        </div>
-        <span>CORE ENGINEERING CASE STUDIES</span>
-      </div>
+      {/* Block 01: Scrubbed Chapter Divider */}
+      <SectionDividerBlock
+        chapter="CHAPTER 03"
+        title="THE SYSTEMS"
+        subtitle="CORE ENGINEERING CASE STUDIES"
+        reducedMotion={reducedMotion}
+      />
 
-      {/* Main Section Headline */}
-      <div className="max-w-3xl mb-20">
-        <motion.h2
-          initial={reducedMotion ? false : { opacity: 0, y: 22, filter: 'blur(4px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl sm:text-5xl lg:text-6xl font-editorial font-normal text-[#F0EEE8] leading-tight"
-        >
+      {/* Block 02: Section Headline */}
+      <ScrollBlock reducedMotion={reducedMotion} travel={42} className="max-w-3xl mb-20">
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-editorial font-normal text-[#F0EEE8] leading-tight">
           Two architectures built for real-world friction.
-        </motion.h2>
-      </div>
+        </h2>
+      </ScrollBlock>
 
       {/* ======================================================== */}
-      {/* FEATURED SYSTEM A: VOLTVISION                             */}
+      {/* Block 03: FEATURED SYSTEM A — VOLTVISION                 */}
       {/* ======================================================== */}
-      <motion.div
-        initial={reducedMotion ? false : { opacity: 0, y: 32, scale: 0.98 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      <ScrollBlock
+        reducedMotion={reducedMotion}
+        travel={48}
         className="bg-[#111111]/90 border border-[#303030] rounded-2xl p-6 sm:p-10 mb-20 shadow-2xl"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -139,8 +130,12 @@ export const TheSystems: React.FC<TheSystemsProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Telemetry Graphic (Monochromatic) */}
-          <div className="lg:col-span-6 bg-[#0B0B0B] border border-[#303030] rounded-xl p-6 sm:p-8 font-mono text-xs shadow-inner">
+          {/* Right Column: Telemetry Graphic (Monochromatic) with Parallax */}
+          <ParallaxColumn
+            reducedMotion={reducedMotion}
+            offsetY={24}
+            className="lg:col-span-6 bg-[#0B0B0B] border border-[#303030] rounded-xl p-6 sm:p-8 font-mono text-xs shadow-inner"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-[#303030] mb-6">
               <span className="flex items-center gap-2 text-[#F0EEE8] font-semibold">
                 <Activity className="w-3.5 h-3.5 text-[#A9A9A9]" />
@@ -194,19 +189,17 @@ export const TheSystems: React.FC<TheSystemsProps> = ({
               <span>STORAGE: SQLITE TIME-SERIES</span>
               <span>GATEWAY: PYTHON FLASK</span>
             </div>
-          </div>
+          </ParallaxColumn>
 
         </div>
-      </motion.div>
+      </ScrollBlock>
 
       {/* ======================================================== */}
-      {/* FEATURED SYSTEM B: FILE2BASE                              */}
+      {/* Block 04: FEATURED SYSTEM B — FILE2BASE                  */}
       {/* ======================================================== */}
-      <motion.div
-        initial={reducedMotion ? false : { opacity: 0, y: 32, scale: 0.98 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      <ScrollBlock
+        reducedMotion={reducedMotion}
+        travel={48}
         className="bg-[#111111]/90 border border-[#303030] rounded-2xl p-6 sm:p-10 shadow-2xl"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -268,8 +261,12 @@ export const TheSystems: React.FC<TheSystemsProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Interactive Transformation Engine Preview */}
-          <div className="lg:col-span-7 bg-[#0B0B0B] border border-[#303030] rounded-xl p-6 sm:p-8 font-mono text-xs shadow-inner">
+          {/* Right Column: Interactive Transformation Engine Preview with Parallax */}
+          <ParallaxColumn
+            reducedMotion={reducedMotion}
+            offsetY={24}
+            className="lg:col-span-7 bg-[#0B0B0B] border border-[#303030] rounded-xl p-6 sm:p-8 font-mono text-xs shadow-inner"
+          >
             
             {/* Stage Selector Tabs */}
             <div className="flex items-center justify-between pb-3 border-b border-[#303030] mb-6">
@@ -396,10 +393,10 @@ export const TheSystems: React.FC<TheSystemsProps> = ({
               </button>
             </div>
 
-          </div>
+          </ParallaxColumn>
 
         </div>
-      </motion.div>
+      </ScrollBlock>
 
     </section>
   );

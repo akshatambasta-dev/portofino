@@ -1,19 +1,52 @@
-import React from 'react';
-import { ArrowDown, Terminal, Cpu } from 'lucide-react';
-import { motion } from 'motion/react';
+import React, { useRef } from 'react';
+import { ArrowDown, Terminal, Cpu, Binary, Layers } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'motion/react';
 
 interface TheIntroductionProps {
   reducedMotion?: boolean;
 }
 
+const signalBlocks = [
+  {
+    code: '01',
+    label: 'AI & DATA',
+    detail: 'Empirical modeling & telemetry pipelines',
+    icon: <Binary className="w-3.5 h-3.5 text-[#D4D0C8]" />,
+  },
+  {
+    code: '02',
+    label: 'SOFTWARE',
+    detail: 'Flask APIs, SQLite & LAN state sync',
+    icon: <Layers className="w-3.5 h-3.5 text-[#D4D0C8]" />,
+  },
+  {
+    code: '03',
+    label: 'EMBEDDED',
+    detail: 'ESP32, Arduino & PZEM-004T sensing',
+    icon: <Cpu className="w-3.5 h-3.5 text-[#D4D0C8]" />,
+  },
+];
+
 export const TheIntroduction: React.FC<TheIntroductionProps> = ({ reducedMotion = false }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, -72]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.12]);
+  const stripY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+
   return (
     <section
+      ref={sectionRef}
       id="intro"
       className="relative min-h-screen flex flex-col justify-between pt-32 pb-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto w-full z-10"
       aria-label="Chapter 01: The Introduction"
     >
-      {/* Top Metadata Line */}
+      {/* Block 01: Top Metadata Line */}
       <div className="flex items-center justify-between text-[11px] font-mono text-[#A9A9A9] border-b border-[#303030]/60 pb-4">
         <div className="flex items-center gap-2.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#F0EEE8]" />
@@ -26,8 +59,11 @@ export const TheIntroduction: React.FC<TheIntroductionProps> = ({ reducedMotion 
         </div>
       </div>
 
-      {/* Hero Headline & Identity Body */}
-      <div className="my-auto py-12 max-w-4xl">
+      {/* Block 02: Hero Headline & Identity Body (scroll-linked lift on exit) */}
+      <motion.div
+        style={reducedMotion ? undefined : { y: heroY, opacity: heroOpacity }}
+        className="my-auto py-10 max-w-4xl will-change-transform"
+      >
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -54,7 +90,7 @@ export const TheIntroduction: React.FC<TheIntroductionProps> = ({ reducedMotion 
           initial={reducedMotion ? false : { opacity: 0, y: 20, filter: 'blur(2px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="text-lg sm:text-2xl font-light text-[#A9A9A9] max-w-2xl leading-relaxed mb-8 font-sans"
+          className="text-lg sm:text-2xl font-light text-[#A9A9A9] max-w-2xl leading-relaxed mb-6 font-sans"
         >
           AI. Software. Connected systems.
         </motion.p>
@@ -63,7 +99,7 @@ export const TheIntroduction: React.FC<TheIntroductionProps> = ({ reducedMotion 
           initial={reducedMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.26 }}
-          className="text-xs sm:text-sm text-[#A9A9A9]/80 max-w-xl leading-relaxed font-sans mb-10"
+          className="text-xs sm:text-sm text-[#A9A9A9]/80 max-w-xl leading-relaxed font-sans mb-9"
         >
           B.Sc. Artificial Intelligence student at Symbiosis Centre for Applied AI, exploring the practical continuum between machine learning, data engineering, and embedded hardware.
         </motion.p>
@@ -91,9 +127,38 @@ export const TheIntroduction: React.FC<TheIntroductionProps> = ({ reducedMotion 
             <Terminal className="w-3.5 h-3.5 text-[#A9A9A9]" />
           </a>
         </motion.div>
-      </div>
+      </motion.div>
 
-      {/* Bottom Status & Atelier-Style Interactive Cues */}
+      {/* Block 03: Modular Discipline Signal Strip */}
+      <motion.div
+        style={reducedMotion ? undefined : { y: stripY }}
+        className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 will-change-transform"
+      >
+        {signalBlocks.map((block, idx) => (
+          <motion.a
+            key={block.code}
+            href="#thinking"
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.36 + idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="group p-4 rounded-xl bg-[#111111]/85 border border-[#303030] hover:border-[#606060] transition-all flex items-start justify-between gap-3 backdrop-blur-sm"
+          >
+            <div>
+              <div className="font-mono text-[10px] text-[#888888] tracking-wider mb-1">
+                BLOCK {block.code} // {block.label}
+              </div>
+              <div className="font-sans text-xs text-[#D4D0C8] group-hover:text-[#F0EEE8] transition-colors">
+                {block.detail}
+              </div>
+            </div>
+            <div className="p-2 rounded-lg bg-[#171717] border border-[#262626] shrink-0">
+              {block.icon}
+            </div>
+          </motion.a>
+        ))}
+      </motion.div>
+
+      {/* Bottom Status & Interactive Cues */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-6 border-t border-[#303030]/60 gap-4 font-mono text-xs text-[#A9A9A9]">
         <div className="flex flex-wrap items-center gap-3 text-[11px]">
           <span className="flex items-center gap-1.5 text-[#F0EEE8]">

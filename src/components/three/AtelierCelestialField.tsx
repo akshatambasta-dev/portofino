@@ -2,6 +2,7 @@ import React, { useRef, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { SceneState } from './MorphingParticles';
+import { scrollStore } from '../../lib/scrollStore';
 
 interface AtelierCelestialFieldProps {
   sceneState: SceneState;
@@ -126,6 +127,11 @@ export const AtelierCelestialField: React.FC<AtelierCelestialFieldProps> = ({
         colArray[i * 3 + 2] = originalColors[i * 3 + 2] * twinkle + nearBoost * 0.85;
       }
       colorAttr.needsUpdate = true;
+
+      if (!reducedMotion) {
+        const targetStarsY = scrollStore.progress * 2.4;
+        starsRef.current.position.y = THREE.MathUtils.lerp(starsRef.current.position.y, targetStarsY, 0.05);
+      }
     }
 
     // 3. Meteor Streaks (Occasional quiet shooting stars across depth)

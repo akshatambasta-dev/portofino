@@ -1,6 +1,7 @@
 import React, { useRef, useMemo, useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { scrollStore } from '../../lib/scrollStore';
 
 export type SceneState =
   | 'intro'         // Ch 1: Sphere
@@ -421,10 +422,17 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
         }
       }
 
-      const targetRotX = pointer.y * 0.22 + hubBiasX;
-      const targetRotY = pointer.x * 0.32 + time * 0.045 + hubBiasY;
-      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, 0.04);
-      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, 0.04);
+      const scrollVelClamped = THREE.MathUtils.clamp(scrollStore.velocity * 0.008, -0.35, 0.35);
+      const scrollTiltX = scrollStore.progress * 0.32;
+      const targetRotX = pointer.y * 0.22 + hubBiasX + scrollTiltX + scrollVelClamped * 0.4;
+      const targetRotY = pointer.x * 0.32 + time * 0.045 + hubBiasY + scrollStore.progress * 1.1;
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, 0.05);
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, 0.05);
+      groupRef.current.position.y = THREE.MathUtils.lerp(
+        groupRef.current.position.y,
+        -scrollVelClamped * 0.45,
+        0.08
+      );
     }
 
     // Subtle breathing pulse on the inner wireframe core

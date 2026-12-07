@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import { profile } from '../../data/profile';
 import { LinkedInIcon, GitHubIcon } from '../icons/BrandIcons';
 import { Mail, Send, CheckCircle2, Copy } from 'lucide-react';
+import { ScrollBlock, SectionDividerBlock, ParallaxColumn } from '../motion/ScrollPrimitives';
 
 interface OpenChannelProps {
   reducedMotion?: boolean;
@@ -37,46 +37,30 @@ export const OpenChannel: React.FC<OpenChannelProps> = ({ reducedMotion = false 
       className="relative min-h-screen py-28 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto w-full z-10 flex flex-col justify-center"
       aria-label="Chapter 06: Open Channel"
     >
-      {/* Chapter Metadata Header */}
-      <div className="flex items-center justify-between text-[11px] font-mono text-[#A9A9A9] border-b border-[#303030]/60 pb-4 mb-16">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#F0EEE8]" />
-          <span className="tracking-widest uppercase">CHAPTER 06 // OPEN CHANNEL</span>
-        </div>
-        <span>DIRECT TRANSMISSION</span>
-      </div>
+      {/* Block 01: Scrubbed Chapter Divider */}
+      <SectionDividerBlock
+        chapter="CHAPTER 06"
+        title="OPEN CHANNEL"
+        subtitle="DIRECT TRANSMISSION"
+        reducedMotion={reducedMotion}
+      />
 
-      {/* Main Closing Statement */}
-      <div className="max-w-3xl mb-16">
-        <motion.h2
-          initial={reducedMotion ? false : { opacity: 0, y: 22, filter: 'blur(4px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="text-4xl sm:text-6xl lg:text-7xl font-editorial font-normal text-[#F0EEE8] leading-tight mb-4"
-        >
+      {/* Block 02: Closing Statement */}
+      <ScrollBlock reducedMotion={reducedMotion} travel={42} className="max-w-3xl mb-16">
+        <h2 className="text-4xl sm:text-6xl lg:text-7xl font-editorial font-normal text-[#F0EEE8] leading-tight mb-4">
           Have something worth building?
-        </motion.h2>
-        <motion.p
-          initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-base sm:text-lg text-[#A9A9A9] leading-relaxed font-sans font-light"
-        >
+        </h2>
+        <p className="text-base sm:text-lg text-[#A9A9A9] leading-relaxed font-sans font-light">
           Whether discussing hardware-to-cloud architectures, AI and data modeling, robotics workshops, or collaborative engineering initiatives—let's start a conversation.
-        </motion.p>
-      </div>
+        </p>
+      </ScrollBlock>
 
-      {/* Content Grid */}
+      {/* Block 03: Split Direct Channels & Dispatch Form */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        
-        {/* Left Column: Direct Channels & Placeholders */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        {/* Left Sub-Block: Direct Channels */}
+        <ScrollBlock
+          reducedMotion={reducedMotion}
+          travel={36}
           className="lg:col-span-5 space-y-4 font-mono text-xs"
         >
           
@@ -164,14 +148,12 @@ export const OpenChannel: React.FC<OpenChannelProps> = ({ reducedMotion = false 
             </div>
           </div>
 
-        </motion.div>
+        </ScrollBlock>
 
-        {/* Right Column: Direct Dispatch Message Box */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        {/* Right Sub-Block: Direct Dispatch Message Box with Parallax */}
+        <ParallaxColumn
+          reducedMotion={reducedMotion}
+          offsetY={20}
           className="lg:col-span-7 bg-[#111111]/90 border border-[#303030] rounded-xl p-6 sm:p-8 shadow-2xl"
         >
           <div className="flex items-center justify-between pb-4 border-b border-[#303030] mb-6 font-mono text-xs">
@@ -267,7 +249,7 @@ export const OpenChannel: React.FC<OpenChannelProps> = ({ reducedMotion = false 
               </button>
             </form>
           )}
-        </motion.div>
+        </ParallaxColumn>
 
       </div>
     </section>

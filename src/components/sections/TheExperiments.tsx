@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { projects } from '../../data/projects';
 import type { ProjectCaseStudy } from '../../data/projects';
 import { Award, Terminal, Layers, Network, Droplet, Leaf } from 'lucide-react';
+import { ScrollBlock, SectionDividerBlock } from '../motion/ScrollPrimitives';
 
 interface TheExperimentsProps {
   reducedMotion?: boolean;
@@ -25,37 +26,31 @@ export const TheExperiments: React.FC<TheExperimentsProps> = ({
       className="relative min-h-screen py-28 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto w-full z-10"
       aria-label="Chapter 04: The Experiments"
     >
-      {/* Chapter Metadata Header */}
-      <div className="flex items-center justify-between text-[11px] font-mono text-[#A9A9A9] border-b border-[#303030]/60 pb-4 mb-16">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#F0EEE8]" />
-          <span className="tracking-widest uppercase">CHAPTER 04 // THE EXPERIMENTS</span>
-        </div>
-        <span>CONSTELLATION &amp; TEST BENCHES</span>
-      </div>
+      {/* Block 01: Scrubbed Chapter Divider */}
+      <SectionDividerBlock
+        chapter="CHAPTER 04"
+        title="THE EXPERIMENTS"
+        subtitle="CONSTELLATION & TEST BENCHES"
+        reducedMotion={reducedMotion}
+      />
 
-      {/* Main Section Headline */}
-      <div className="max-w-3xl mb-16">
-        <motion.h2
-          initial={reducedMotion ? false : { opacity: 0, y: 22, filter: 'blur(4px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl sm:text-5xl lg:text-6xl font-editorial font-normal text-[#F0EEE8] leading-tight"
-        >
+      {/* Block 02: Section Headline */}
+      <ScrollBlock reducedMotion={reducedMotion} travel={42} className="max-w-3xl mb-16">
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-editorial font-normal text-[#F0EEE8] leading-tight">
           Hardware circuits, local networks &amp; emissions modeling.
-        </motion.h2>
-      </div>
+        </h2>
+      </ScrollBlock>
 
-      {/* Tri-Node Constellation Navigation with Staggered Entrance */}
-      <motion.div
-        initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10 font-mono text-xs"
-        role="tablist"
+      {/* Block 03: Tri-Node Constellation Selector */}
+      <ScrollBlock
+        reducedMotion={reducedMotion}
+        travel={32}
+        className="mb-10"
       >
+        <div
+          className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs"
+          role="tablist"
+        >
         <button
           onClick={() => setActiveTab('plant')}
           className={`p-4 rounded-xl border text-left transition-all flex items-center justify-between ${
@@ -115,9 +110,11 @@ export const TheExperiments: React.FC<TheExperimentsProps> = ({
             PYTHON
           </span>
         </button>
-      </motion.div>
+        </div>
+      </ScrollBlock>
 
-      {/* Selected Experiment Detail Exhibit with Coordinated AnimatePresence */}
+      {/* Block 04: Selected Experiment Detail Exhibit */}
+      <ScrollBlock reducedMotion={reducedMotion} travel={36}>
       <AnimatePresence mode="wait">
         {activeTab === 'plant' && (
           <motion.div
@@ -301,6 +298,7 @@ export const TheExperiments: React.FC<TheExperimentsProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
+      </ScrollBlock>
 
     </section>
   );
