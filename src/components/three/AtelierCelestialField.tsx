@@ -134,8 +134,8 @@ export const AtelierCelestialField: React.FC<AtelierCelestialFieldProps> = ({
       }
     }
 
-    // 3. Meteor Streaks (Occasional quiet shooting stars across depth)
-    if (!reducedMotion) {
+    // 3. Meteor Streaks (Occasional quiet shooting stars across depth, paused in hero)
+    if (!reducedMotion && sceneState !== 'intro') {
       const m = meteorData.current;
       m.timer -= delta;
 

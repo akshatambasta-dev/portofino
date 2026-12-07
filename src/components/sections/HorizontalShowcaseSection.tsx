@@ -16,7 +16,7 @@ const PreviewVisual: React.FC<{ project: ProjectCaseStudy }> = ({ project }) => 
   switch (project.id) {
     case 'voltvision':
       return (
-        <div className="w-full h-full bg-[#0B0B0B] p-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
+        <div className="w-full h-full bg-[#0B0B0B] pt-11 px-5 pb-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
           <div className="flex items-center justify-between text-[#F8F1E7]/60">
             <span>PZEM-004T // UART 9600</span>
             <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">LIVE TELEMETRY</span>
@@ -43,7 +43,7 @@ const PreviewVisual: React.FC<{ project: ProjectCaseStudy }> = ({ project }) => 
       );
     case 'file2base':
       return (
-        <div className="w-full h-full bg-[#0B0B0B] p-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
+        <div className="w-full h-full bg-[#0B0B0B] pt-11 px-5 pb-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
           <div className="flex items-center justify-between text-[#F8F1E7]/60">
             <span>CSV → SCHEMA ENGINE</span>
             <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">SQLITE</span>
@@ -63,7 +63,7 @@ const PreviewVisual: React.FC<{ project: ProjectCaseStudy }> = ({ project }) => 
       );
     case 'smart-plant':
       return (
-        <div className="w-full h-full bg-[#0B0B0B] p-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
+        <div className="w-full h-full bg-[#0B0B0B] pt-11 px-5 pb-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
           <div className="flex items-center justify-between text-[#F8F1E7]/60">
             <span>ATMEGA328P // CLOSED LOOP</span>
             <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">KVS NATIONAL</span>
@@ -83,7 +83,7 @@ const PreviewVisual: React.FC<{ project: ProjectCaseStudy }> = ({ project }) => 
       );
     case 'doomsday':
       return (
-        <div className="w-full h-full bg-[#0B0B0B] p-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
+        <div className="w-full h-full bg-[#0B0B0B] pt-11 px-5 pb-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
           <div className="flex items-center justify-between text-[#F8F1E7]/60">
             <span>FLASK LAN HUB</span>
             <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">4 TERMINALS</span>
@@ -111,7 +111,7 @@ const PreviewVisual: React.FC<{ project: ProjectCaseStudy }> = ({ project }) => 
       );
     default:
       return (
-        <div className="w-full h-full bg-[#0B0B0B] p-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
+        <div className="w-full h-full bg-[#0B0B0B] pt-11 px-5 pb-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
           <div className="flex items-center justify-between text-[#F8F1E7]/60">
             <span>CEA EMISSION MATRIX</span>
             <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">PYTHON MODEL</span>

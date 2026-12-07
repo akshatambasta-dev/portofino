@@ -18,7 +18,13 @@ const wordmarkLetters = [
 
 export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false }) => {
   const [curtainDone, setCurtainDone] = useState(reducedMotion);
+  const [activeShape, setActiveShape] = useState<number>(0);
   const lenis = useLenis();
+
+  const jumpShape = (index: number) => {
+    setActiveShape(index);
+    window.dispatchEvent(new CustomEvent('spring-shape-jump', { detail: { index } }));
+  };
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -80,8 +86,8 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
           </div>
         </div>
 
-        {/* Right-aligned Extended Subheading ("SMOOTH SCROLL" -> "SIGNAL & SYSTEMS") */}
-        <div className="mt-3 sm:mt-4 flex justify-end overflow-hidden">
+        {/* Right-aligned Extended Subheading + Subtle Swarm Shape Controls */}
+        <div className="mt-3 sm:mt-4 flex flex-col items-end gap-2.5 overflow-hidden">
           <motion.h2
             initial={reducedMotion ? false : { y: '180%' }}
             animate={{ y: '0%' }}
@@ -90,6 +96,30 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
           >
             SIGNAL &amp; SYSTEMS
           </motion.h2>
+
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-wrap items-center justify-end gap-1.5 font-mono text-[10px]"
+          >
+            <span className="text-[#F8F1E7]/45 mr-1.5 hidden sm:inline">
+              HOVER TO PART · CLICK TO BURST
+            </span>
+            {(['WAVE', 'SPHERE', 'KNOT'] as const).map((label, idx) => (
+              <button
+                key={label}
+                onClick={() => jumpShape(idx)}
+                className={`px-2 py-0.5 rounded border transition-colors ${
+                  activeShape === idx
+                    ? 'bg-[#5B0F18] border-[#5B0F18] text-[#F8F1E7]'
+                    : 'bg-[#0B0B0B]/70 border-[#F8F1E7]/20 text-[#F8F1E7]/65 hover:border-[#F8F1E7]/50 hover:text-[#F8F1E7]'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </motion.div>
         </div>
       </div>
 
