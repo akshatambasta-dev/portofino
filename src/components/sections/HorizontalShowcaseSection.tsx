@@ -173,7 +173,7 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-20 pb-20 lg:pb-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 lg:col-start-2">
-            {['SYSTEMS', 'IN THE', 'REAL WORLD'].map((line, i) => (
+            {['SELECTED', 'PROJECTS &', 'SYSTEMS'].map((line, i) => (
               <div key={line} className="overflow-hidden">
                 <motion.p
                   initial={reducedMotion ? false : { y: '100%' }}
@@ -200,12 +200,12 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="text-sm sm:text-base text-[#F8F1E7]/80 font-light leading-relaxed"
             >
-              From edge AC power telemetry on <span className="text-[#F8F1E7] font-semibold underline decoration-[#5B0F18] decoration-2 underline-offset-4">VoltVision</span> and spreadsheet-to-SQL pipelines on File2Base, to closed-loop irrigation and distributed LAN systems—click any build below to inspect its full engineering architecture, or jump to{' '}
+              From edge power monitoring in <span className="text-[#F8F1E7] font-semibold underline decoration-[#5B0F18] decoration-2 underline-offset-4">VoltVision</span> and spreadsheet-to-SQL tooling in File2Base, to automated irrigation and local-network applications—select any project below to review its architecture, or view{' '}
               <button
                 onClick={scrollToProof}
                 className="text-[#F8F1E7] font-semibold underline decoration-[#5B0F18] decoration-2 underline-offset-4 hover:text-[#5B0F18]"
               >
-                verified honors
+                credentials &amp; awards
               </button>
               .
             </motion.p>
@@ -232,7 +232,7 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
                     {proj.statusType === 'award' ? 'FEATURED · AWARD' : proj.code}
                   </span>
                   <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-[#0B0B0B]/85 border border-[#F8F1E7]/20 text-[#F8F1E7] font-mono text-[10px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-                    <span>INSPECT SPEC</span>
+                    <span>VIEW DETAILS</span>
                     <ArrowUpRight className="w-3 h-3 text-[#F8F1E7]" />
                   </span>
                 </div>
@@ -251,7 +251,7 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
             {/* Final CTA Slot at end of Horizontal Track */}
             <div className="shrink-0 w-[420px] pl-10 pr-24 space-y-5">
               <p className="font-extended font-bold text-2xl text-[#F8F1E7] leading-tight">
-                Want to see the proof?
+                Academic &amp; competition background
               </p>
               <button
                 onClick={scrollToProof}
@@ -261,11 +261,11 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
                   <ArrowUpRight className="w-4 h-4" />
                 </span>
                 <span className="font-mono text-[11px] font-bold uppercase tracking-wider flex-1 text-center">
-                  EXPLORE THE PROOF
+                  VIEW CREDENTIALS
                 </span>
               </button>
               <p className="text-xs text-[#F8F1E7]/55 font-mono">
-                All 5 prototypes include interactive architecture diagrams in the modal.
+                All 5 projects include architecture diagrams and technical breakdowns.
               </p>
             </div>
           </motion.div>

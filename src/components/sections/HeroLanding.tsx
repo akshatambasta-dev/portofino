@@ -94,7 +94,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
             transition={{ duration: 1.45, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
             className="font-extended font-extrabold text-xl sm:text-3xl lg:text-[42px] tracking-[-0.03em] text-[#F8F1E7] text-right leading-none"
           >
-            SIGNAL &amp; SYSTEMS
+            AI &amp; SOFTWARE ENGINEERING
           </motion.h2>
 
           <motion.div
@@ -137,7 +137,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
             >
               SCROLL
               <br />
-              TO EXPLORE
+              DOWN
             </motion.button>
           </div>
 
@@ -149,7 +149,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
                 transition={{ duration: 1.3, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
                 className="block"
               >
-                AI · SOFTWARE · EMBEDDED HARDWARE
+                ARTIFICIAL INTELLIGENCE · SOFTWARE · IOT
               </motion.span>
             </span>
             <span className="block overflow-hidden">
@@ -159,7 +159,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
                 transition={{ duration: 1.3, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="block text-[#F8F1E7]/75 underline decoration-[#5B0F18] decoration-2 underline-offset-4"
               >
-                BY AKSHAT AMBASTA · SAII PUNE
+                B.SC. AI STUDENT · SAII PUNE
               </motion.span>
             </span>
           </h1>
@@ -178,7 +178,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
               <Layers className="w-4 h-4" />
             </span>
             <span className="font-mono text-[11px] font-bold tracking-wider uppercase flex-1 text-center">
-              EXPLORE SYSTEMS
+              VIEW PROJECTS
             </span>
           </motion.button>
 
@@ -193,7 +193,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </span>
             <span className="font-mono text-[11px] font-bold tracking-wider uppercase flex-1 text-center">
-              OPEN CHANNEL
+              GET IN TOUCH
             </span>
           </motion.button>
         </div>

@@ -50,9 +50,9 @@ export const LenisFooter: React.FC = () => {
       {/* Top-left Giant Headline */}
       <div className="pt-4">
         <h2 className="font-anton text-[13vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-[#0B0B0B]">
-          AKSHAT IS
+          OPEN TO
           <br />
-          <span className="text-[#5B0F18]">OPEN TO BUILD</span>
+          <span className="text-[#5B0F18]">NEW PROJECTS</span>
         </h2>
       </div>
 
@@ -68,7 +68,7 @@ export const LenisFooter: React.FC = () => {
               <Mail className="w-4 h-4" />
             </span>
             <span className="font-mono text-xs font-bold tracking-wider uppercase">
-              TRANSMIT MESSAGE
+              SEND A MESSAGE
             </span>
           </button>
         </div>
@@ -76,9 +76,9 @@ export const LenisFooter: React.FC = () => {
         {/* Bottom-right Giant Display */}
         <div className="order-1 lg:order-2 text-left lg:text-right">
           <h2 className="font-anton text-[12vw] sm:text-[10vw] lg:text-[118px] leading-[0.86] text-[#0B0B0B]">
-            SYSTEMS, AI &amp;
+            INTERNSHIPS,
             <br />
-            COLLABORATIONS
+            RESEARCH &amp; WORK
           </h2>
         </div>
       </div>
@@ -145,7 +145,7 @@ export const LenisFooter: React.FC = () => {
               <div className="flex items-center justify-between pb-4 border-b border-[#F8F1E7]/15 mb-6">
                 <div className="font-mono text-xs uppercase tracking-wider flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#5B0F18]" />
-                  <span>OPEN CHANNEL // DIRECT TRANSMISSION</span>
+                  <span>CONTACT // DIRECT INQUIRY</span>
                 </div>
                 <button
                   onClick={() => setContactOpen(false)}
@@ -208,7 +208,7 @@ export const LenisFooter: React.FC = () => {
                 <div className="py-10 text-center space-y-3">
                   <CheckCircle2 className="w-10 h-10 text-[#5B0F18] mx-auto" />
                   <h3 className="font-extended font-bold text-lg text-[#F8F1E7]">
-                    TRANSMISSION LOGGED
+                    MESSAGE RECORDED
                   </h3>
                   <p className="text-xs text-[#F8F1E7]/65 max-w-sm mx-auto">
                     Your inquiry was captured in this session. You can also connect directly on LinkedIn above.
@@ -226,7 +226,7 @@ export const LenisFooter: React.FC = () => {
                     <input
                       type="text"
                       required
-                      placeholder="Your name or organization"
+                      placeholder="Name or organization"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       className="w-full bg-[#0B0B0B] border border-[#F8F1E7]/15 focus:border-[#5B0F18] rounded-lg p-3 text-[#F8F1E7] placeholder:text-[#F8F1E7]/35 outline-none"
@@ -234,7 +234,7 @@ export const LenisFooter: React.FC = () => {
                     <input
                       type="email"
                       required
-                      placeholder="your.email@domain.com"
+                      placeholder="name@company.com"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                       className="w-full bg-[#0B0B0B] border border-[#F8F1E7]/15 focus:border-[#5B0F18] rounded-lg p-3 text-[#F8F1E7] placeholder:text-[#F8F1E7]/35 outline-none"
@@ -243,7 +243,7 @@ export const LenisFooter: React.FC = () => {
                   <textarea
                     rows={4}
                     required
-                    placeholder="Inquiry regarding IoT hardware, AI prototypes, or collaborations..."
+                    placeholder="Project details, internship inquiry, or collaboration..."
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     className="w-full bg-[#0B0B0B] border border-[#F8F1E7]/15 focus:border-[#5B0F18] rounded-lg p-3 text-[#F8F1E7] placeholder:text-[#F8F1E7]/35 outline-none resize-none font-sans"
@@ -254,7 +254,7 @@ export const LenisFooter: React.FC = () => {
                     className="w-full py-3.5 rounded-xl bg-[#5B0F18] hover:bg-[#F8F1E7] text-[#F8F1E7] hover:text-[#0B0B0B] font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>{dispatchStatus === 'transmitting' ? 'DISPATCHING...' : 'TRANSMIT MESSAGE'}</span>
+                    <span>{dispatchStatus === 'transmitting' ? 'SENDING...' : 'SEND MESSAGE'}</span>
                   </button>
                 </form>
               )}

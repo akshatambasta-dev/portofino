@@ -96,9 +96,9 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
           {/* Top-right Extended Heading */}
           <div className="absolute top-[84px] right-8 text-right z-20 pointer-events-none">
             <p className="font-extended font-extrabold text-3xl xl:text-[44px] leading-[0.95] text-[#0B0B0B]">
-              AKSHAT BRINGS
+              CREDENTIALS
               <br />
-              <span className="text-[#5B0F18]">THE PROOF</span>
+              <span className="text-[#5B0F18]">&amp; AWARDS</span>
             </p>
           </div>
 
@@ -149,7 +149,7 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
       <div className="lg:hidden px-4 sm:px-8 pb-20 space-y-4">
         <div className="mb-6">
           <p className="font-extended font-extrabold text-2xl leading-[0.95] text-[#0B0B0B]">
-            AKSHAT BRINGS <span className="text-[#5B0F18]">THE PROOF</span>
+            CREDENTIALS <span className="text-[#5B0F18]">&amp; AWARDS</span>
           </p>
         </div>
         {deckItems.map((card) => (

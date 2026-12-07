@@ -10,23 +10,23 @@ interface WhySystemsSectionProps {
 const pillars = [
   {
     domainIndex: 0,
-    title: 'INTELLIGENCE & DATA',
-    body: 'Turning noisy physical sensor signals into structured, actionable telemetry. From empirical Indian regional electricity grid emission factors to non-intrusive electrical load disaggregation concepts.',
+    title: 'APPLIED AI & DATA',
+    body: 'Turning raw physical sensor readings into structured, reliable data. From empirical regional electricity grid emission models to appliance-level load disaggregation concepts.',
   },
   {
     domainIndex: 1,
-    title: 'ONE SYSTEM, EVERY LAYER',
-    body: 'Ideas become useful when they become systems. Whether writing C/C++ firmware for ESP32 and Arduino, Flask REST gateways, or SQLite time-series schemas—every layer is built as one continuum.',
+    title: 'END-TO-END ARCHITECTURE',
+    body: 'Building complete software pipelines—from C/C++ firmware on ESP32 and Arduino microcontrollers to Python/Flask APIs and SQLite time-series storage.',
   },
   {
     domainIndex: 1,
-    title: 'DETERMINISTIC INTERFACES',
-    body: 'Architecting offline-resilient LAN escape-room state engines, real-time AC wattage dashboards, and schema ingestion pipelines that stay crisp under real-world constraints.',
+    title: 'RELIABLE INTERFACES',
+    body: 'Designing offline-resilient local-network state engines, live energy dashboards, and file-to-database ingestion tools that work predictably under real constraints.',
   },
   {
     domainIndex: 2,
-    title: 'SHIPPED IN PROTOTYPES',
-    body: 'Tested on physical test benches, robotics workshops at Atal Tinkering Lab, KVS National Science Exhibitions, and validated with 1st Place at IEEE Maharashtra Section EIG Pitch 2026.',
+    title: 'FIELD-TESTED PROTOTYPES',
+    body: 'Validated through hands-on hardware builds, robotics instruction at Atal Tinkering Lab, KVS National Science Exhibitions, and 1st Place at IEEE Maharashtra Section EIG Pitch 2026.',
   },
 ];
 
@@ -50,11 +50,9 @@ export const WhySystemsSection: React.FC<WhySystemsSectionProps> = ({
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="font-anton text-[54px] sm:text-[76px] lg:text-[92px] leading-[0.88] text-[#F8F1E7]"
           >
-            HOW I
+            ENGINEERING
             <br />
-            THINK &amp;
-            <br />
-            BUILD?
+            APPROACH
           </motion.h2>
         </div>
 

@@ -52,22 +52,22 @@ export const ZoomWipeSection: React.FC<ZoomWipeSectionProps> = ({
             style={reducedMotion ? undefined : { y: topLineY }}
             className="font-anton text-[13vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-[#F8F1E7] will-change-transform"
           >
-            SO I BUILD
+            ENGINEERING
             <br />
             <span className="inline-block bg-[#5B0F18] text-[#F8F1E7] px-3 py-1 mt-1">
-              REAL SYSTEMS
+              REAL SOLUTIONS
             </span>
           </motion.h2>
 
-          {/* Center Muted Extended Display ("ENTER AKSHAT") */}
+          {/* Center Muted Extended Display */}
           <motion.div
             style={reducedMotion ? undefined : { opacity: enterOpacity }}
             className="self-center text-center pointer-events-none my-auto"
           >
             <h2 className="font-extended font-extrabold text-2xl sm:text-4xl lg:text-[42px] leading-[0.95] text-[#F8F1E7]/30">
-              ENTER
+              EXPERIENCE
               <br />
-              AKSHAT
+              &amp; RECORD
             </h2>
           </motion.div>
 

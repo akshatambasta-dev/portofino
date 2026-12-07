@@ -10,14 +10,14 @@ interface NavbarProps {
 }
 
 const leftNav = [
-  { id: 'thinking', label: 'THINKING' },
-  { id: 'systems', label: 'SYSTEMS' },
-  { id: 'experiments', label: 'EXPERIMENTS' },
+  { id: 'thinking', label: 'APPROACH' },
+  { id: 'systems', label: 'PROJECTS' },
+  { id: 'experiments', label: 'WORK' },
 ];
 
 const rightNav = [
-  { id: 'proof', label: 'PROOF' },
-  { id: 'channel', label: 'CHANNEL' },
+  { id: 'proof', label: 'CREDENTIALS' },
+  { id: 'channel', label: 'CONTACT' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
