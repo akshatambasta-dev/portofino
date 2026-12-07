@@ -35,6 +35,10 @@ export interface ProjectCaseStudy {
     level: string;
   }[];
   tags: string[];
+  gallery?: {
+    src: string;
+    caption: string;
+  }[];
   links: {
     githubUrl?: string | null;
     demoUrl?: string | null;
@@ -299,6 +303,16 @@ export const projects: ProjectCaseStudy[] = [
       }
     ],
     tags: ["Embedded IoT", "Arduino", "Sensor Integration", "Hardware Prototyping", "Environmental Automation"],
+    gallery: [
+      {
+        src: "/images/smart-plant-suitcase.jpg",
+        caption: "Portable suitcase prototype integrating Arduino Mega, Raspberry Pi 3B, Wi-Fi module, and environmental sensors."
+      },
+      {
+        src: "/images/smart-plant-sensors.jpg",
+        caption: "Live soil moisture and environmental sensor wiring integrated directly with the potted test plant."
+      }
+    ],
     links: {
       githubUrl: null,
       demoUrl: null,

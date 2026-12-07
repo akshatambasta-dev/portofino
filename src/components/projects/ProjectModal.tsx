@@ -119,6 +119,33 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {/* Interactive System Diagram */}
           <SystemDiagram project={project} />
 
+          {/* Hardware Prototype Gallery (when available) */}
+          {project.gallery && project.gallery.length > 0 && (
+            <div className="my-6">
+              <div className="text-xs font-mono text-[#D4D0C8] uppercase tracking-wider mb-3 font-semibold">
+                Hardware Prototype Documentation
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {project.gallery.map((photo) => (
+                  <figure
+                    key={photo.src}
+                    className="bg-[#0B0B0B] border border-[#262626] rounded-lg overflow-hidden"
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.caption}
+                      loading="lazy"
+                      className="w-full h-56 object-cover"
+                    />
+                    <figcaption className="p-3 font-mono text-[11px] text-[#A9A9A9] leading-snug">
+                      {photo.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Tech Specifications */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 font-mono text-xs">
             {project.hardwareSoftware.hardware && (

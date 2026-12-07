@@ -39,6 +39,25 @@ const deckItems = [
   },
 ];
 
+const atlGallery = [
+  {
+    src: '/images/atl-soldering-group.jpg',
+    caption: 'Demonstrating PCB soldering and electronics fundamentals to ATL students.',
+  },
+  {
+    src: '/images/atl-soldering-mentoring.jpg',
+    caption: 'Hands-on student soldering supervision with safety gear.',
+  },
+  {
+    src: '/images/atl-fabrication-drill.jpg',
+    caption: 'Fabricating labeled project components using workshop drill press.',
+  },
+  {
+    src: '/images/atl-robotics-chassis.jpg',
+    caption: 'Guided robotics chassis wiring with Arduino, L298N drivers, and ultrasonic sensors.',
+  },
+];
+
 export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
   reducedMotion = false,
 }) => {
@@ -81,6 +100,34 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
             <p className="text-sm sm:text-base text-[#0B0B0B]/65 font-mono">
               Currently pursuing B.Sc. Artificial Intelligence at Symbiosis Centre for Applied AI (SAII), Pune.
             </p>
+
+            {/* Atal Tinkering Lab Workshop Photo Gallery */}
+            <div className="pt-8 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-wider text-[#0B0B0B]/80">
+                <span className="px-2.5 py-0.5 bg-[#5B0F18] text-[#F8F1E7] font-bold">
+                  ATAL TINKERING LAB // 2023–2025
+                </span>
+                <span>PM SHRI KV JASHPUR · ROBOTICS MENTORSHIP</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {atlGallery.map((item) => (
+                  <figure
+                    key={item.src}
+                    className="bg-[#F8F1E7] border border-[#0B0B0B]/20 overflow-hidden shadow-sm"
+                  >
+                    <img
+                      src={item.src}
+                      alt={item.caption}
+                      loading="lazy"
+                      className="w-full h-44 object-cover"
+                    />
+                    <figcaption className="p-3 font-mono text-[11px] text-[#0B0B0B]/75 leading-snug">
+                      {item.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

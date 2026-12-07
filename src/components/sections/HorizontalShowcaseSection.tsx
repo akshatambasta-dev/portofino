@@ -56,22 +56,22 @@ const PreviewVisual: React.FC<{ project: ProjectCaseStudy }> = ({ project }) => 
       );
     case 'smart-plant':
       return (
-        <div className="w-full h-full bg-[#0B0B0B] pt-11 px-5 pb-5 flex flex-col justify-between font-mono text-[11px] border border-[#F8F1E7]/10 rounded-[8px]">
-          <div className="flex items-center justify-between text-[#F8F1E7]/60">
-            <span>ATMEGA328P / CLOSED LOOP</span>
-            <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[9px] font-bold">KVS NATIONAL</span>
+        <div className="relative w-full h-full bg-[#0B0B0B] overflow-hidden">
+          <img
+            src="/images/smart-plant-suitcase.jpg"
+            alt="Smart Plant Monitoring suitcase hardware prototype"
+            loading="lazy"
+            className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/90 via-[#0B0B0B]/25 to-[#0B0B0B]/40" />
+          <div className="absolute inset-x-4 bottom-4 flex items-center justify-between font-mono text-[10px] text-[#F8F1E7]">
+            <span className="px-2 py-0.5 rounded bg-[#0B0B0B]/80 border border-[#F8F1E7]/20">
+              SUITCASE RIG · ARDUINO + RPi 3B
+            </span>
+            <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] font-bold">
+              KVS NATIONAL
+            </span>
           </div>
-          <div className="space-y-2">
-            <div className="flex justify-between items-center p-2.5 rounded bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/10">
-              <span className="text-[#F8F1E7]/60">SENSING</span>
-              <span className="text-[#F8F1E7] font-bold">Soil + DHT Probe</span>
-            </div>
-            <div className="flex justify-between items-center p-2.5 rounded bg-[#5B0F18]/35 border border-[#5B0F18]">
-              <span className="text-[#F8F1E7]/85">ACTUATION</span>
-              <span className="text-[#F8F1E7] font-bold">5V Relay + 12V Pump</span>
-            </div>
-          </div>
-          <div className="text-[10px] text-[#F8F1E7]/45">THRESHOLD HYSTERESIS CONTROL</div>
         </div>
       );
     case 'doomsday':
