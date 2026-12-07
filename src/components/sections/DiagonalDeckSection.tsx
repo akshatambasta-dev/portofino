@@ -14,31 +14,26 @@ const deckItems = [
   },
   {
     num: '02',
-    title: 'B.SC. ARTIFICIAL INTELLIGENCE',
-    sub: 'SAII, Symbiosis International University, Pune',
-  },
-  {
-    num: '03',
     title: 'HEAD OF STUDENT COUNCIL',
     sub: 'Led 40–50 student representatives (2024–2025)',
   },
   {
-    num: '04',
+    num: '03',
     title: 'ATL ROBOTICS INSTRUCTOR',
     sub: 'Mentored Arduino, 3D printing & soldering (2023–2025)',
   },
   {
-    num: '05',
+    num: '04',
     title: 'KVS NATIONAL EXHIBITION (2024)',
     sub: milestones[3]?.title || 'Selected to represent region at RSBVP',
   },
   {
-    num: '06',
+    num: '05',
     title: '2ND PLACE — KVS REGIONAL (2023)',
     sub: 'Smart Plant Monitoring & Irrigation System',
   },
   {
-    num: '07',
+    num: '06',
     title: 'CARBON EMISSIONS TRACKER',
     sub: 'State-wise CEA grid coefficient modeling (RSBVP)',
   },
