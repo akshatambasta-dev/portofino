@@ -93,7 +93,7 @@ const LenisBridge: React.FC<LenisBridgeProps> = ({ onSectionChange, modalOpen })
       <div
         ref={progressBarRef}
         style={{ transform: 'scaleX(0)', transformOrigin: '0 50%' }}
-        className="h-full w-full bg-[#ff98a2] will-change-transform"
+        className="h-full w-full bg-[#5B0F18] will-change-transform"
       />
     </div>
   );
@@ -145,7 +145,7 @@ export const App: React.FC = () => {
         {/* Accessible Skip Link */}
         <a
           href="#intro"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-[110] px-4 py-2 bg-[#ff98a2] text-black font-mono text-xs font-bold rounded shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-[110] px-4 py-2 bg-[#5B0F18] text-[#F8F1E7] font-mono text-xs font-bold rounded shadow-lg"
         >
           Skip to main content
         </a>

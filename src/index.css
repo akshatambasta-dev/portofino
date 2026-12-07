@@ -2,14 +2,14 @@
 
 @layer base {
   :root {
-    --color-pink: #ff98a2;
-    --color-pink-transparent: rgba(255, 152, 162, 0);
-    --theme-primary: #000000;
-    --theme-primary-transparent: rgba(0, 0, 0, 0);
-    --theme-secondary: #ffffff;
-    --theme-muted: rgba(255, 255, 255, 0.45);
-    --theme-border: rgba(255, 255, 255, 0.16);
-    --header-bg: #000000;
+    --color-accent: #5B0F18;
+    --color-accent-transparent: rgba(91, 15, 24, 0);
+    --theme-primary: #0B0B0B;
+    --theme-primary-transparent: rgba(11, 11, 11, 0);
+    --theme-secondary: #F8F1E7;
+    --theme-muted: rgba(248, 241, 231, 0.5);
+    --theme-border: rgba(248, 241, 231, 0.16);
+    --header-bg: #0B0B0B;
     --header-height: 56px;
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -20,27 +20,27 @@
   }
 
   .theme-dark {
-    --theme-primary: #000000;
-    --theme-primary-transparent: rgba(0, 0, 0, 0);
-    --theme-secondary: #ffffff;
-    --theme-muted: rgba(255, 255, 255, 0.5);
-    --theme-border: rgba(255, 255, 255, 0.16);
-    --header-bg: #000000;
-    color: #ffffff;
+    --theme-primary: #0B0B0B;
+    --theme-primary-transparent: rgba(11, 11, 11, 0);
+    --theme-secondary: #F8F1E7;
+    --theme-muted: rgba(248, 241, 231, 0.52);
+    --theme-border: rgba(248, 241, 231, 0.16);
+    --header-bg: #0B0B0B;
+    color: #F8F1E7;
   }
 
   .theme-light {
-    --theme-primary: #efefef;
-    --theme-primary-transparent: rgba(239, 239, 239, 0);
-    --theme-secondary: #0b0b0b;
-    --theme-muted: rgba(11, 11, 11, 0.48);
+    --theme-primary: #F8F1E7;
+    --theme-primary-transparent: rgba(248, 241, 231, 0);
+    --theme-secondary: #0B0B0B;
+    --theme-muted: rgba(11, 11, 11, 0.52);
     --theme-border: rgba(11, 11, 11, 0.2);
-    --header-bg: #efefef;
-    color: #0b0b0b;
+    --header-bg: #F8F1E7;
+    color: #0B0B0B;
   }
 
   body {
-    background-color: #000000;
+    background-color: #0B0B0B;
     color: var(--theme-secondary);
     font-family: var(--font-sans);
     line-height: 1.5;
@@ -60,11 +60,11 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 152, 162, 0.45);
+    background: rgba(91, 15, 24, 0.65);
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #ff98a2;
+    background: #5B0F18;
   }
 }
 
@@ -96,7 +96,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-color: #ffffff;
+  background-color: #F8F1E7;
   transform: scaleY(0);
   transform-origin: top center;
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
@@ -109,5 +109,5 @@
 }
 
 .lenis-pill-btn-light::after {
-  background-color: #0b0b0b;
+  background-color: #0B0B0B;
 }

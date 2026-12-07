@@ -49,14 +49,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           maskImage: 'linear-gradient(to top, transparent, #000 55%)',
           WebkitMaskImage: 'linear-gradient(to top, transparent, #000 55%)',
           backgroundColor: isLightTheme
-            ? 'rgba(239, 239, 239, 0.55)'
-            : 'rgba(0, 0, 0, 0.5)',
+            ? 'rgba(248, 241, 231, 0.65)'
+            : 'rgba(11, 11, 11, 0.55)',
         }}
       />
 
       <div
         className={`relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 h-full grid grid-cols-3 items-center font-mono text-[11px] font-medium tracking-[0.06em] transition-colors duration-500 ease-out-expo ${
-          isLightTheme ? 'text-[#0b0b0b]' : 'text-white'
+          isLightTheme ? 'text-[#0B0B0B]' : 'text-[#F8F1E7]'
         }`}
       >
         {/* Left Navigation Group */}
@@ -66,7 +66,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               key={item.id}
               onClick={() => scrollToSection(item.id)}
               className={`uppercase transition-opacity hover:opacity-100 ${
-                activeSection === item.id ? 'opacity-100 text-[#ff98a2]' : 'opacity-80'
+                activeSection === item.id
+                  ? isLightTheme
+                    ? 'opacity-100 text-[#5B0F18] font-bold'
+                    : 'opacity-100 text-[#F8F1E7] underline decoration-[#5B0F18] decoration-2 underline-offset-4'
+                  : 'opacity-70'
               }`}
             >
               {item.label}
@@ -80,8 +84,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onToggle2D}
             className={`px-2 py-0.5 rounded border text-[10px] transition-colors ${
               isLightTheme
-                ? 'border-black/25 text-black/80 hover:border-black'
-                : 'border-white/25 text-white/80 hover:border-white'
+                ? 'border-[#0B0B0B]/25 text-[#0B0B0B]/80 hover:border-[#0B0B0B]'
+                : 'border-[#F8F1E7]/25 text-[#F8F1E7]/80 hover:border-[#F8F1E7]'
             }`}
             aria-label="Toggle 2D or 3D Canvas"
           >
@@ -89,12 +93,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </div>
 
-        {/* Center Monogram Square (matches Lenis centered pink L icon) */}
+        {/* Center Monogram Square */}
         <div className="flex justify-center">
           <button
             onClick={() => scrollToSection('intro')}
             aria-label="Scroll to top"
-            className="w-7 h-7 rounded-[6px] bg-[#ff98a2] text-black flex items-center justify-center font-anton text-sm tracking-tight hover:scale-105 transition-transform shadow-sm"
+            className="w-7 h-7 rounded-[6px] bg-[#5B0F18] text-[#F8F1E7] flex items-center justify-center font-anton text-sm tracking-tight hover:scale-105 transition-transform shadow-sm border border-[#F8F1E7]/15"
           >
             AA
           </button>
@@ -107,7 +111,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               key={item.id}
               onClick={() => scrollToSection(item.id)}
               className={`uppercase transition-opacity hover:opacity-100 ${
-                activeSection === item.id ? 'opacity-100 text-[#ff98a2]' : 'opacity-80'
+                activeSection === item.id
+                  ? isLightTheme
+                    ? 'opacity-100 text-[#5B0F18] font-bold'
+                    : 'opacity-100 text-[#F8F1E7] underline decoration-[#5B0F18] decoration-2 underline-offset-4'
+                  : 'opacity-70'
               }`}
             >
               {item.label}
@@ -118,8 +126,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             title={force2D ? 'Switch to 3D Canvas' : 'Switch to 2D Schematic'}
             className={`px-2 py-0.5 rounded border text-[10px] tracking-wider transition-colors ${
               isLightTheme
-                ? 'border-black/25 text-black/75 hover:border-black hover:text-black'
-                : 'border-white/20 text-white/75 hover:border-white hover:text-white'
+                ? 'border-[#0B0B0B]/25 text-[#0B0B0B]/75 hover:border-[#0B0B0B] hover:text-[#0B0B0B]'
+                : 'border-[#F8F1E7]/25 text-[#F8F1E7]/75 hover:border-[#F8F1E7] hover:text-[#F8F1E7]'
             }`}
           >
             {force2D ? '2D' : '3D'}
@@ -144,8 +152,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div
           className={`lg:hidden border-b px-5 py-4 backdrop-blur-xl transition-colors ${
             isLightTheme
-              ? 'bg-[#efefef]/95 border-black/15 text-[#0b0b0b]'
-              : 'bg-black/95 border-white/15 text-white'
+              ? 'bg-[#F8F1E7]/95 border-[#0B0B0B]/15 text-[#0B0B0B]'
+              : 'bg-[#0B0B0B]/95 border-[#F8F1E7]/15 text-[#F8F1E7]'
           }`}
         >
           <div className="grid grid-cols-2 gap-2 font-mono text-xs">
@@ -155,7 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => scrollToSection(item.id)}
                 className={`text-left px-3 py-2 rounded border transition-colors ${
                   activeSection === item.id
-                    ? 'border-[#ff98a2] text-[#ff98a2]'
+                    ? 'border-[#5B0F18] bg-[#5B0F18] text-[#F8F1E7]'
                     : 'border-current/15 opacity-80 hover:opacity-100'
                 }`}
               >

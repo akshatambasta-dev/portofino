@@ -42,25 +42,21 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
       className="relative min-h-screen w-full flex flex-col justify-between pt-[64px] pb-6 sm:pb-8 px-4 sm:px-8 max-w-[1440px] mx-auto z-10 overflow-hidden"
       aria-label="Hero Landing"
     >
-      {/* Lenis Preloader Curtain Wipe (pink top curtain sliding upward to reveal inverted wordmark) */}
+      {/* Lenis Preloader Curtain Wipe (Burgundy Wine sliding upward) */}
       {!reducedMotion && !curtainDone && (
         <motion.div
           initial={{ y: '0%' }}
           animate={{ y: '-100%' }}
           transition={{ duration: 1.05, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-50 bg-[#ff98a2] pointer-events-none"
+          className="fixed inset-0 z-50 bg-[#5B0F18] pointer-events-none"
           aria-hidden="true"
         />
       )}
 
       {/* Upper Wordmark & Extended Subheading */}
       <div className="relative pt-2 sm:pt-4">
-        {/* Giant Full-Width Staggered Wordmark (matches LENIS SVG wordmark wipe) */}
-        <div
-          className={`relative z-50 w-full select-none ${
-            !curtainDone ? 'mix-blend-difference text-[#ff98a2]' : 'text-[#ff98a2]'
-          }`}
-        >
+        {/* Giant Full-Width Staggered Wordmark */}
+        <div className="relative z-50 w-full select-none text-[#F8F1E7]">
           <div className="grid grid-cols-6 gap-1 sm:gap-2 w-full items-start leading-[0.82]">
             {wordmarkLetters.map((item, idx) => (
               <motion.span
@@ -90,7 +86,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
             initial={reducedMotion ? false : { y: '180%' }}
             animate={{ y: '0%' }}
             transition={{ duration: 1.45, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-            className="font-extended font-extrabold text-xl sm:text-3xl lg:text-[42px] tracking-[-0.03em] text-white text-right leading-none"
+            className="font-extended font-extrabold text-xl sm:text-3xl lg:text-[42px] tracking-[-0.03em] text-[#F8F1E7] text-right leading-none"
           >
             SIGNAL &amp; SYSTEMS
           </motion.h2>
@@ -107,7 +103,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
               initial={reducedMotion ? false : { y: '180%' }}
               animate={{ y: '0%' }}
               transition={{ duration: 1.25, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
-              className="font-anton text-lg sm:text-xl leading-[0.95] text-white text-left hover:text-[#ff98a2] transition-colors"
+              className="font-anton text-lg sm:text-xl leading-[0.95] text-[#F8F1E7] text-left hover:text-[#5B0F18] transition-colors"
             >
               SCROLL
               <br />
@@ -115,7 +111,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
             </motion.button>
           </div>
 
-          <h1 className="sm:col-span-4 font-mono text-[11px] sm:text-xs uppercase tracking-wider leading-relaxed text-white/90">
+          <h1 className="sm:col-span-4 font-mono text-[11px] sm:text-xs uppercase tracking-wider leading-relaxed text-[#F8F1E7]/90">
             <span className="block overflow-hidden">
               <motion.span
                 initial={reducedMotion ? false : { y: '180%' }}
@@ -131,7 +127,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
                 initial={reducedMotion ? false : { y: '180%' }}
                 animate={{ y: '0%' }}
                 transition={{ duration: 1.3, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="block text-white/75 underline decoration-[#ff98a2]/60 underline-offset-4"
+                className="block text-[#F8F1E7]/75 underline decoration-[#5B0F18] decoration-2 underline-offset-4"
               >
                 BY AKSHAT AMBASTA · SAII PUNE
               </motion.span>
@@ -139,16 +135,16 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
           </h1>
         </div>
 
-        {/* Bottom-right: Two rounded-xl pink pill CTAs matching Lenis DOCUMENTATION / SHOWCASE */}
+        {/* Bottom-right: Two rounded-xl Burgundy Wine pill CTAs */}
         <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <motion.button
             onClick={() => scrollTo('systems')}
             initial={reducedMotion ? false : { y: '100%', opacity: 0.35 }}
             animate={{ y: '0%', opacity: 1 }}
             transition={{ duration: 1.35, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lenis-pill-btn group flex items-center gap-3 bg-[#ff98a2] text-black rounded-[12px] p-1.5 pr-4 transition-colors"
+            className="lenis-pill-btn group flex items-center gap-3 bg-[#5B0F18] text-[#F8F1E7] hover:text-[#0B0B0B] rounded-[12px] p-1.5 pr-4 border border-[#F8F1E7]/15 transition-colors"
           >
-            <span className="w-9 h-9 rounded-[8px] bg-black text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-95">
+            <span className="w-9 h-9 rounded-[8px] bg-[#0B0B0B] text-[#F8F1E7] flex items-center justify-center shrink-0 transition-transform group-hover:scale-95">
               <Layers className="w-4 h-4" />
             </span>
             <span className="font-mono text-[11px] font-bold tracking-wider uppercase flex-1 text-center">
@@ -161,9 +157,9 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({ reducedMotion = false 
             initial={reducedMotion ? false : { y: '100%', opacity: 0.35 }}
             animate={{ y: '0%', opacity: 1 }}
             transition={{ duration: 1.35, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="lenis-pill-btn group flex items-center gap-3 bg-[#ff98a2] text-black rounded-[12px] p-1.5 pr-4 transition-colors"
+            className="lenis-pill-btn group flex items-center gap-3 bg-[#5B0F18] text-[#F8F1E7] hover:text-[#0B0B0B] rounded-[12px] p-1.5 pr-4 border border-[#F8F1E7]/15 transition-colors"
           >
-            <span className="w-9 h-9 rounded-[8px] bg-black text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-95">
+            <span className="w-9 h-9 rounded-[8px] bg-[#0B0B0B] text-[#F8F1E7] flex items-center justify-center shrink-0 transition-transform group-hover:scale-95">
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </span>
             <span className="font-mono text-[11px] font-bold tracking-wider uppercase flex-1 text-center">

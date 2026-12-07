@@ -24,7 +24,7 @@ export const ZoomWipeSection: React.FC<ZoomWipeSectionProps> = ({
   const enterOpacity = useTransform(scrollYProgress, [0.05, 0.3, 0.58], [0.2, 0.85, 1]);
   const bottomLineY = useTransform(scrollYProgress, [0, 0.58], ['0%', '65%']);
 
-  // Phase 2: 0.56 -> 0.96 expands center-out #efefef wipe curtain
+  // Phase 2: 0.56 -> 0.96 expands center-out Soft Cream wipe curtain
   const wipeScaleX = useTransform(scrollYProgress, [0.56, 0.96], [0, 1]);
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
@@ -38,7 +38,7 @@ export const ZoomWipeSection: React.FC<ZoomWipeSectionProps> = ({
   return (
     <section
       ref={containerRef}
-      className="relative h-[480vh] z-10 text-white"
+      className="relative h-[480vh] z-10 text-[#F8F1E7]"
       aria-label="Enter System Transition"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
@@ -50,11 +50,13 @@ export const ZoomWipeSection: React.FC<ZoomWipeSectionProps> = ({
           {/* Top-left Headline */}
           <motion.h2
             style={reducedMotion ? undefined : { y: topLineY }}
-            className="font-anton text-[13vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-white will-change-transform"
+            className="font-anton text-[13vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-[#F8F1E7] will-change-transform"
           >
             SO I BUILD
             <br />
-            <span className="text-[#ff98a2]">REAL SYSTEMS</span>
+            <span className="inline-block bg-[#5B0F18] text-[#F8F1E7] px-3 py-1 mt-1">
+              REAL SYSTEMS
+            </span>
           </motion.h2>
 
           {/* Center Muted Extended Display ("ENTER AKSHAT") */}
@@ -62,7 +64,7 @@ export const ZoomWipeSection: React.FC<ZoomWipeSectionProps> = ({
             style={reducedMotion ? undefined : { opacity: enterOpacity }}
             className="self-center text-center pointer-events-none my-auto"
           >
-            <h2 className="font-extended font-extrabold text-2xl sm:text-4xl lg:text-[42px] leading-[0.95] text-white/30">
+            <h2 className="font-extended font-extrabold text-2xl sm:text-4xl lg:text-[42px] leading-[0.95] text-[#F8F1E7]/30">
               ENTER
               <br />
               AKSHAT
@@ -72,20 +74,20 @@ export const ZoomWipeSection: React.FC<ZoomWipeSectionProps> = ({
           {/* Bottom-right Headline */}
           <motion.h2
             style={reducedMotion ? undefined : { y: bottomLineY }}
-            className="font-anton text-[13vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-white self-end text-right will-change-transform"
+            className="font-anton text-[13vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-[#F8F1E7] self-end text-right will-change-transform"
           >
             END TO END
           </motion.h2>
         </motion.div>
 
-        {/* Phase 2 Center-Out Expanding Light Curtain (matches lenis.dev ::after scaleX) */}
+        {/* Phase 2 Center-Out Expanding Soft Cream Curtain */}
         <motion.div
           style={
             reducedMotion
               ? { scaleX: 1, opacity: 0 }
               : { scaleX: wipeScaleX, left: '50%', x: '-50%' }
           }
-          className="pointer-events-none absolute top-0 bottom-0 w-screen bg-[#efefef] origin-center will-change-transform z-20"
+          className="pointer-events-none absolute top-0 bottom-0 w-screen bg-[#F8F1E7] origin-center will-change-transform z-20"
           aria-hidden="true"
         />
       </div>

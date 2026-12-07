@@ -67,11 +67,11 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
   return (
     <section
       id="proof"
-      className="relative z-10 text-[#0b0b0b]"
+      className="relative z-10 text-[#0B0B0B]"
       aria-label="The Proof and Verified Milestones"
     >
-      {/* Top Gradient Bridge: solid #efefef fading to transparent so 3D particles peek behind */}
-      <div className="bg-gradient-to-b from-[#efefef] via-[#efefef]/95 to-transparent pt-20 pb-28 lg:pb-52 px-4 sm:px-8">
+      {/* Top Gradient Bridge: solid Soft Cream fading to transparent so 3D particles peek behind */}
+      <div className="bg-gradient-to-b from-[#F8F1E7] via-[#F8F1E7]/95 to-transparent pt-20 pb-28 lg:pb-52 px-4 sm:px-8">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8 lg:col-start-3 space-y-6">
             <motion.p
@@ -79,26 +79,26 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="text-2xl sm:text-4xl lg:text-[42px] font-light leading-[1.2] tracking-tight text-[#0b0b0b]"
+              className="text-2xl sm:text-4xl lg:text-[42px] font-light leading-[1.2] tracking-tight text-[#0B0B0B]"
             >
               Every system is tested against real physical constraints—from Atal Tinkering Lab robotics benches and KVS National Science Exhibitions to winning 1st Place at IEEE Maharashtra Section EIG 2026.
             </motion.p>
-            <p className="text-sm sm:text-base text-black/65 font-mono">
+            <p className="text-sm sm:text-base text-[#0B0B0B]/65 font-mono">
               Currently pursuing B.Sc. Artificial Intelligence at Symbiosis Centre for Applied AI (SAII), Pune.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Desktop Sticky Diagonal Frosted-Glass Card Deck (exact lenis.dev Section 5 cascade) */}
+      {/* Desktop Sticky Diagonal Frosted-Glass Card Deck */}
       <div ref={deckRef} className="hidden lg:block relative h-[520vh]">
         <div className="sticky top-0 h-screen w-full overflow-hidden pt-[72px] pb-8 px-8">
-          {/* Top-right Extended Heading (matches "LENIS BRINGS THE HEAT") */}
+          {/* Top-right Extended Heading */}
           <div className="absolute top-[84px] right-8 text-right z-20 pointer-events-none">
-            <p className="font-extended font-extrabold text-3xl xl:text-[44px] leading-[0.95] text-[#0b0b0b]">
+            <p className="font-extended font-extrabold text-3xl xl:text-[44px] leading-[0.95] text-[#0B0B0B]">
               AKSHAT BRINGS
               <br />
-              <span className="text-black/30">THE PROOF</span>
+              <span className="text-[#5B0F18]">THE PROOF</span>
             </p>
           </div>
 
@@ -107,7 +107,6 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
             {deckItems.map((card, i) => {
               const visible = i < activeCount;
               const ratio = i / (deckItems.length - 1);
-              // Exact diagonal top-left -> bottom-right spacing
               const topCalc = `calc((100vh - 360px - 96px) * ${ratio})`;
               const leftCalc = `calc((100vw - 380px - 80px) * ${ratio})`;
 
@@ -126,16 +125,16 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
                     left: leftCalc,
                     pointerEvents: visible ? 'auto' : 'none',
                   }}
-                  className="absolute w-[340px] xl:w-[370px] aspect-square bg-[#efefef]/80 backdrop-blur-[6px] border border-black/80 p-6 flex flex-col justify-between shadow-lg"
+                  className="absolute w-[340px] xl:w-[370px] aspect-square bg-[#F8F1E7]/85 backdrop-blur-[6px] border border-[#0B0B0B]/80 p-6 flex flex-col justify-between shadow-lg"
                 >
-                  <div className="font-anton text-[72px] xl:text-[88px] leading-[0.82] text-[#ff98a2]">
+                  <div className="font-anton text-[72px] xl:text-[88px] leading-[0.82] text-[#5B0F18]">
                     {card.num}
                   </div>
                   <div>
-                    <div className="font-extended font-extrabold text-base xl:text-lg leading-tight text-[#0b0b0b] mb-2">
+                    <div className="font-extended font-extrabold text-base xl:text-lg leading-tight text-[#0B0B0B] mb-2">
                       {card.title}
                     </div>
-                    <div className="font-mono text-[11px] text-black/65 leading-snug">
+                    <div className="font-mono text-[11px] text-[#0B0B0B]/70 leading-snug">
                       {card.sub}
                     </div>
                   </div>
@@ -149,21 +148,21 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
       {/* Mobile Stacked Cards Fallback */}
       <div className="lg:hidden px-4 sm:px-8 pb-20 space-y-4">
         <div className="mb-6">
-          <p className="font-extended font-extrabold text-2xl leading-[0.95] text-[#0b0b0b]">
-            AKSHAT BRINGS <span className="text-black/35">THE PROOF</span>
+          <p className="font-extended font-extrabold text-2xl leading-[0.95] text-[#0B0B0B]">
+            AKSHAT BRINGS <span className="text-[#5B0F18]">THE PROOF</span>
           </p>
         </div>
         {deckItems.map((card) => (
           <div
             key={card.num}
-            className="bg-[#efefef]/85 backdrop-blur-md border border-black/80 p-5 flex flex-col justify-between gap-6"
+            className="bg-[#F8F1E7]/85 backdrop-blur-md border border-[#0B0B0B]/80 p-5 flex flex-col justify-between gap-6"
           >
-            <div className="font-anton text-5xl leading-none text-[#ff98a2]">{card.num}</div>
+            <div className="font-anton text-5xl leading-none text-[#5B0F18]">{card.num}</div>
             <div>
-              <div className="font-extended font-extrabold text-base text-[#0b0b0b] mb-1">
+              <div className="font-extended font-extrabold text-base text-[#0B0B0B] mb-1">
                 {card.title}
               </div>
-              <div className="font-mono text-xs text-black/65">{card.sub}</div>
+              <div className="font-mono text-xs text-[#0B0B0B]/70">{card.sub}</div>
             </div>
           </div>
         ))}

@@ -479,7 +479,7 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
       <mesh ref={wireCoreRef}>
         <icosahedronGeometry args={[0.95, 1]} />
         <meshBasicMaterial
-          color={isLightTheme ? '#222222' : '#303030'}
+          color={isLightTheme ? '#0B0B0B' : '#303030'}
           wireframe
           transparent
           opacity={sceneState === 'systems' ? 0.08 : isLightTheme ? 0.22 : 0.28}
@@ -500,10 +500,10 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
         </bufferGeometry>
         <pointsMaterial
           size={0.026}
-          color={isLightTheme ? '#555555' : '#ffffff'}
+          color={isLightTheme ? '#3B0B12' : '#F8F1E7'}
           vertexColors
           transparent
-          opacity={isLightTheme ? 0.85 : 0.9}
+          opacity={isLightTheme ? 0.85 : 0.92}
           sizeAttenuation
         />
       </points>
@@ -511,7 +511,7 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
       {/* Connective Constellation Filaments */}
       <lineSegments ref={linesRef} geometry={lineGeo}>
         <lineBasicMaterial
-          color={isLightTheme ? '#222222' : '#ff98a2'}
+          color={isLightTheme ? '#5B0F18' : '#F8F1E7'}
           transparent
           opacity={0.18}
           depthWrite={false}

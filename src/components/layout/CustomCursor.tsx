@@ -66,12 +66,12 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
           y: cursorY,
           width: hovered ? 38 : 22,
           height: hovered ? 38 : 22,
-          backgroundColor: hovered ? 'rgba(255, 152, 162, 0.1)' : 'transparent',
+          backgroundColor: hovered ? 'rgba(91, 15, 24, 0.14)' : 'transparent',
           borderColor: hovered
-            ? '#ff98a2'
+            ? '#5B0F18'
             : isLightTheme
             ? 'rgba(11, 11, 11, 0.35)'
-            : 'rgba(255, 255, 255, 0.35)',
+            : 'rgba(248, 241, 231, 0.38)',
         }}
         transition={{ type: 'spring', damping: 25, stiffness: 350 }}
       />
@@ -84,7 +84,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
           y: cursorY,
           width: hovered ? 5 : 4,
           height: hovered ? 5 : 4,
-          backgroundColor: hovered ? '#ff98a2' : isLightTheme ? '#0b0b0b' : '#ffffff',
+          backgroundColor: hovered ? '#5B0F18' : isLightTheme ? '#0B0B0B' : '#F8F1E7',
         }}
       />
     </div>

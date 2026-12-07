@@ -48,7 +48,7 @@ export const WhySystemsSection: React.FC<WhySystemsSectionProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="font-anton text-[54px] sm:text-[76px] lg:text-[92px] leading-[0.88] text-white"
+            className="font-anton text-[54px] sm:text-[76px] lg:text-[92px] leading-[0.88] text-[#F8F1E7]"
           >
             HOW I
             <br />
@@ -58,10 +58,10 @@ export const WhySystemsSection: React.FC<WhySystemsSectionProps> = ({
           </motion.h2>
         </div>
 
-        {/* Right Scrolling Editorial Blocks (matches lenis.dev dr-gap-400 column) */}
+        {/* Right Scrolling Editorial Blocks */}
         <aside className="lg:col-span-5 lg:col-start-7 flex flex-col gap-24 lg:gap-64 lg:pt-56">
           <ScrollBlock reducedMotion={reducedMotion} travel={48}>
-            <p className="text-base sm:text-lg text-white/85 font-light leading-relaxed max-w-md">
+            <p className="text-base sm:text-lg text-[#F8F1E7]/85 font-light leading-relaxed max-w-md">
               Software shouldn&apos;t live isolated from physical reality. As a B.Sc. Artificial Intelligence student at SAII Pune, I build where code meets voltage, sensors, and human coordination.
             </p>
           </ScrollBlock>
@@ -75,12 +75,12 @@ export const WhySystemsSection: React.FC<WhySystemsSectionProps> = ({
             >
               <div
                 onMouseEnter={() => onSelectDomain?.(item.domainIndex)}
-                className="group"
+                className="group border-l-4 border-[#5B0F18] pl-5"
               >
-                <h3 className="font-extended font-extrabold text-xl sm:text-2xl lg:text-[26px] leading-[1.1] text-[#ff98a2] mb-4">
+                <h3 className="font-extended font-extrabold text-xl sm:text-2xl lg:text-[26px] leading-[1.1] text-[#F8F1E7] mb-3">
                   {item.title}
                 </h3>
-                <p className="text-sm sm:text-base text-white/80 font-light leading-relaxed">
+                <p className="text-sm sm:text-base text-[#F8F1E7]/75 font-light leading-relaxed">
                   {item.body}
                 </p>
               </div>
