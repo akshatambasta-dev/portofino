@@ -94,18 +94,20 @@ export const LenisFooter: React.FC = () => {
           >
             LINKEDIN
           </a>
-          <button
-            onClick={() => setContactOpen(true)}
+          <a
+            href={profile.socials.github.url || '#'}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hover:text-[#5B0F18] transition-colors uppercase"
           >
             GITHUB
-          </button>
-          <button
-            onClick={() => setContactOpen(true)}
+          </a>
+          <a
+            href={`mailto:${profile.socials.email.address}`}
             className="hover:text-[#5B0F18] transition-colors uppercase"
           >
             EMAIL
-          </button>
+          </a>
           <span className="text-[#0B0B0B]/55">SAII PUNE · {profile.coordinates}</span>
         </div>
 
@@ -167,41 +169,46 @@ export const LenisFooter: React.FC = () => {
                   <LinkedInIcon className="w-4 h-4 text-[#F8F1E7] shrink-0" />
                   <div className="min-w-0">
                     <div className="font-bold text-[#F8F1E7]">LINKEDIN</div>
-                    <div className="text-[10px] text-[#F8F1E7]/55 truncate">VERIFIED LIVE</div>
+                    <div className="text-[10px] text-[#F8F1E7]/65 truncate">akshat-ambasta</div>
                   </div>
                 </a>
 
-                <button
-                  onClick={() => copyToClipboard('[add GitHub URL]', 'github')}
-                  className="p-3.5 rounded-xl bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/15 hover:border-[#F8F1E7]/40 transition-colors flex items-center justify-between gap-2 text-left"
+                <a
+                  href={profile.socials.github.url || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3.5 rounded-xl bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/15 hover:border-[#5B0F18] transition-colors flex items-center gap-2.5"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <GitHubIcon className="w-4 h-4 text-[#F8F1E7]/60 shrink-0" />
-                    <div className="min-w-0">
-                      <div className="font-bold text-[#F8F1E7]">GITHUB</div>
-                      <div className="text-[10px] text-[#F8F1E7]/45 truncate">
-                        {copiedLink === 'github' ? 'COPIED' : profile.socials.github.placeholderText}
-                      </div>
-                    </div>
+                  <GitHubIcon className="w-4 h-4 text-[#F8F1E7] shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-bold text-[#F8F1E7]">GITHUB</div>
+                    <div className="text-[10px] text-[#F8F1E7]/65 truncate">akshatambasta-dev</div>
                   </div>
-                  <Copy className="w-3 h-3 text-[#F8F1E7]/40 shrink-0" />
-                </button>
+                </a>
 
-                <button
-                  onClick={() => copyToClipboard('[add email]', 'email')}
-                  className="p-3.5 rounded-xl bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/15 hover:border-[#F8F1E7]/40 transition-colors flex items-center justify-between gap-2 text-left"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <Mail className="w-4 h-4 text-[#F8F1E7]/60 shrink-0" />
+                <div className="p-3.5 rounded-xl bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/15 flex items-center justify-between gap-2">
+                  <a
+                    href={`mailto:${profile.socials.email.address}`}
+                    className="flex items-center gap-2.5 min-w-0 hover:underline"
+                  >
+                    <Mail className="w-4 h-4 text-[#F8F1E7] shrink-0" />
                     <div className="min-w-0">
                       <div className="font-bold text-[#F8F1E7]">EMAIL</div>
-                      <div className="text-[10px] text-[#F8F1E7]/45 truncate">
-                        {copiedLink === 'email' ? 'COPIED' : profile.socials.email.placeholderText}
+                      <div className="text-[10px] text-[#F8F1E7]/65 truncate">
+                        {profile.socials.email.address}
                       </div>
                     </div>
-                  </div>
-                  <Copy className="w-3 h-3 text-[#F8F1E7]/40 shrink-0" />
-                </button>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(profile.socials.email.address || '', 'email')}
+                    className="text-[10px] text-[#F8F1E7]/70 hover:text-[#F8F1E7] shrink-0 flex items-center gap-1"
+                    aria-label="Copy email address"
+                  >
+                    <Copy className="w-3 h-3" />
+                    <span>{copiedLink === 'email' ? 'COPIED' : ''}</span>
+                  </button>
+                </div>
               </div>
 
               {dispatchStatus === 'sent' ? (

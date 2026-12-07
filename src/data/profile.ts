@@ -63,16 +63,16 @@ export const profile: ProfileData = {
       verified: true
     },
     github: {
-      url: null,
-      placeholderText: "[add GitHub URL]",
+      url: "https://github.com/akshatambasta-dev",
+      placeholderText: "github.com/akshatambasta-dev",
       label: "GitHub Profile",
-      verified: false
+      verified: true
     },
     email: {
-      address: null,
-      placeholderText: "[add email]",
+      address: "akshatambast2007@gmail.com",
+      placeholderText: "akshatambast2007@gmail.com",
       label: "Contact Email",
-      verified: false
+      verified: true
     }
   },
   pillars: [
