@@ -13,7 +13,7 @@ export interface Pose {
 export const SHAPES = [
   { id: 'waves', label: 'Wave field', pose: { yaw: -0.3, pitch: 0.5, distance: 4.9 } },
   { id: 'sphere', label: 'Ringed sphere', pose: { yaw: 0.35, pitch: 0.32, distance: 4.8 } },
-  { id: 'knot', label: 'Torus knot', pose: { yaw: -0.25, pitch: 0.62, distance: 4.7 } },
+  { id: 'gyroid', label: 'Gyroid shell', pose: { yaw: -0.25, pitch: 0.42, distance: 4.8 } },
 ] as const satisfies readonly { id: string; label: string; pose: Pose }[];
 
 export const SHAPE_COUNT = SHAPES.length;

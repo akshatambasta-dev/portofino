@@ -93,7 +93,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({
             transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-wrap items-center justify-end gap-1.5 font-mono text-[10px]"
           >
-            {(['WAVE', 'SPHERE', 'KNOT'] as const).map((label, idx) => (
+            {(['WAVE', 'SPHERE', 'GYROID'] as const).map((label, idx) => (
               <button
                 key={label}
                 onClick={() => jumpShape(idx)}

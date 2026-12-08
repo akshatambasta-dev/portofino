@@ -158,25 +158,34 @@ SwarmPoint shapeSphere(vec4 seed, float extra, float t) {
   return SwarmPoint(rotateX(p, 0.42), col);
 }
 
-vec3 knotCurve(float phi) {
-  float r = 2.0 + cos(3.0 * phi);
-  return vec3(r * cos(2.0 * phi), sin(3.0 * phi) * 1.1, r * sin(2.0 * phi)) * 0.34;
-}
+// 2: Porous minimal-surface Gyroid Shell (2-step Newton projection onto g(p) = 0)
+SwarmPoint shapeGyroid(vec4 seed, float extra, float t) {
+  float phi = acos(1.0 - 2.0 * seed.y);
+  float theta = seed.x * TAU;
+  float r = 0.42 + 0.62 * pow(max(seed.z, 0.01), 0.38);
+  vec3 p = vec3(sin(phi) * cos(theta), cos(phi), sin(phi) * sin(theta)) * r;
 
-// 2: (2, 3) Torus knot (from swarm.wgsl)
-SwarmPoint shapeKnot(vec4 seed, float extra, float t) {
-  float along = fract(seed.x + t / LOOP);
-  float phi = along * TAU;
-  vec3 center = knotCurve(phi);
-  vec3 tangent = normalize(knotCurve(phi + 0.002) - knotCurve(phi - 0.002));
-  vec3 normal = normalize(cross(tangent, vec3(0.0, 1.0, 0.0)));
-  vec3 binormal = cross(tangent, normal);
-  float theta = seed.y * TAU;
-  float radius = (seed.z < 0.8) ? 0.13 : 0.13 * sqrt(extra);
-  vec3 pos = center + (normal * cos(theta) + binormal * sin(theta)) * radius;
-  float band = 0.5 + 0.5 * cos(TAU * (along * 2.0));
-  vec3 col = mix(vec3(0.48, 0.09, 0.16), vec3(0.98, 0.94, 0.90), band) * 1.15;
-  return SwarmPoint(pos, col);
+  float freq = 5.0;
+  for (int i = 0; i < 2; i++) {
+    vec3 sp = sin(p * freq);
+    vec3 cp = cos(p * freq);
+    float g = sp.x * cp.y + sp.y * cp.z + sp.z * cp.x;
+    vec3 grad = vec3(
+      cp.x * cp.y - sp.z * sp.x,
+      cp.y * cp.z - sp.x * sp.y,
+      cp.z * cp.x - sp.y * sp.z
+    ) * freq;
+    p -= grad * (g / max(dot(grad, grad), 1e-4));
+  }
+
+  float rad = length(p);
+  if (rad > 1.04) {
+    p *= 1.04 / rad;
+  }
+  p = rotateX(rotateY(p, loopPhase(t)), 0.24) * 0.98;
+  float ridge = clamp(0.5 + 0.5 * sin(rad * 6.0 + extra * 3.0), 0.0, 1.0);
+  vec3 col = mix(vec3(0.46, 0.08, 0.15), vec3(0.98, 0.94, 0.90), ridge) * 1.15;
+  return SwarmPoint(p, col);
 }
 
 // 3: Portfolio Thinking — 3-Hub Neural Network
@@ -258,7 +267,7 @@ SwarmPoint shapeChannel(vec4 seed, float extra, float t) {
 SwarmPoint shapeAt(int id, vec4 seed, float extra, float t) {
   if (id == 0) return shapeWaves(seed, extra, t);
   if (id == 1) return shapeSphere(seed, extra, t);
-  if (id == 2) return shapeKnot(seed, extra, t);
+  if (id == 2) return shapeGyroid(seed, extra, t);
   if (id == 3) return shapeThinking(seed, extra, t);
   if (id == 4) return shapeSystems(seed, extra, t);
   if (id == 5) return shapeExperiments(seed, extra, t);
