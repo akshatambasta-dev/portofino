@@ -62,10 +62,17 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
   reducedMotion = false,
 }) => {
   const deckRef = useRef<HTMLDivElement>(null);
+  const mobileDeckRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
+  const [mobileProgress, setMobileProgress] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: deckRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const { scrollYProgress: mobileScrollProgress } = useScroll({
+    target: mobileDeckRef,
     offset: ['start start', 'end end'],
   });
 
@@ -73,10 +80,18 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
     setProgress(latest);
   });
 
-  // Number of visible cards grows smoothly from 1 to 7 across scroll progress
+  useMotionValueEvent(mobileScrollProgress, 'change', (latest) => {
+    setMobileProgress(latest);
+  });
+
+  // Number of visible cards grows smoothly across scroll progress
   const activeCount = reducedMotion
     ? deckItems.length
     : Math.min(deckItems.length, Math.max(1, Math.floor(progress * deckItems.length) + 1));
+
+  const mobileActiveCount = reducedMotion
+    ? deckItems.length
+    : Math.min(deckItems.length, Math.max(1, Math.floor(mobileProgress * deckItems.length) + 1));
 
   return (
     <section
@@ -187,27 +202,99 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
         </div>
       </div>
 
-      {/* Mobile Stacked Cards Fallback */}
-      <div className="lg:hidden px-4 sm:px-8 pb-20 space-y-4">
-        <div className="mb-6">
-          <p className="font-extended font-extrabold text-2xl leading-[0.95] text-[#0B0B0B]">
-            CREDENTIALS <span className="text-[#5B0F18]">&amp; AWARDS</span>
-          </p>
-        </div>
-        {deckItems.map((card) => (
-          <div
-            key={card.num}
-            className="bg-[#F8F1E7]/85 backdrop-blur-md border border-[#0B0B0B]/80 p-5 flex flex-col justify-between gap-6"
-          >
-            <div className="font-anton text-5xl leading-none text-[#5B0F18]">{card.num}</div>
-            <div>
-              <div className="font-extended font-extrabold text-base text-[#0B0B0B] mb-1">
-                {card.title}
+      {/* Mobile Sticky Cascading Credential Deck */}
+      <div
+        ref={mobileDeckRef}
+        className={`lg:hidden relative ${reducedMotion ? 'px-4 sm:px-8 pb-20 space-y-4' : 'h-[280vh]'}`}
+      >
+        {reducedMotion ? (
+          <>
+            <div className="mb-6">
+              <p className="font-extended font-extrabold text-2xl leading-[0.95] text-[#0B0B0B]">
+                CREDENTIALS <span className="text-[#5B0F18]">&amp; AWARDS</span>
+              </p>
+            </div>
+            {deckItems.map((card) => (
+              <div
+                key={card.num}
+                className="bg-[#F8F1E7]/90 border border-[#0B0B0B]/80 p-5 flex flex-col justify-between gap-6"
+              >
+                <div className="font-anton text-5xl leading-none text-[#5B0F18]">{card.num}</div>
+                <div>
+                  <div className="font-extended font-extrabold text-base text-[#0B0B0B] mb-1">
+                    {card.title}
+                  </div>
+                  <div className="font-mono text-xs text-[#0B0B0B]/70">{card.sub}</div>
+                </div>
               </div>
-              <div className="font-mono text-xs text-[#0B0B0B]/70">{card.sub}</div>
+            ))}
+          </>
+        ) : (
+          <div className="sticky top-0 h-screen w-full overflow-hidden pt-[72px] pb-8 px-4 sm:px-8 flex flex-col justify-between">
+            <div className="flex items-end justify-between gap-4">
+              <p className="font-extended font-extrabold text-2xl sm:text-3xl leading-[0.95] text-[#0B0B0B]">
+                CREDENTIALS
+                <br />
+                <span className="text-[#5B0F18]">&amp; AWARDS</span>
+              </p>
+              <span className="font-mono text-xs font-bold text-[#0B0B0B]/75 tabular-nums">
+                {String(mobileActiveCount).padStart(2, '0')} / {String(deckItems.length).padStart(2, '0')}
+              </span>
+            </div>
+
+            <div className="relative flex-1 flex items-center justify-center my-4">
+              {deckItems.map((card, i) => {
+                const visible = i < mobileActiveCount;
+                const depth = Math.max(0, mobileActiveCount - 1 - i);
+                const offsetY = (i - (mobileActiveCount - 1) * 0.45) * 14;
+                const scale = visible ? Math.max(0.92, 1 - depth * 0.025) : 0.94;
+                const rotate = visible ? (i % 2 === 0 ? -0.9 : 0.9) * Math.min(depth, 2) : 0;
+
+                return (
+                  <motion.div
+                    key={card.num}
+                    initial={false}
+                    animate={{
+                      opacity: visible ? 1 : 0,
+                      y: visible ? offsetY : 120,
+                      scale,
+                      rotate,
+                    }}
+                    transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                    style={{
+                      zIndex: i + 1,
+                      pointerEvents: i === mobileActiveCount - 1 ? 'auto' : 'none',
+                    }}
+                    className="absolute w-full max-w-[330px] sm:max-w-[360px] min-h-[260px] bg-[#F8F1E7]/96 backdrop-blur-[4px] border border-[#0B0B0B]/85 p-5 sm:p-6 flex flex-col justify-between shadow-xl"
+                  >
+                    <div className="font-anton text-[64px] leading-[0.82] text-[#5B0F18]">
+                      {card.num}
+                    </div>
+                    <div>
+                      <div className="font-extended font-extrabold text-base sm:text-lg leading-tight text-[#0B0B0B] mb-2">
+                        {card.title}
+                      </div>
+                      <div className="font-mono text-[11px] text-[#0B0B0B]/75 leading-snug">
+                        {card.sub}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-center gap-1.5" aria-hidden="true">
+              {deckItems.map((card, i) => (
+                <span
+                  key={card.num}
+                  className={`h-1 transition-all duration-300 ${
+                    i < mobileActiveCount ? 'w-6 bg-[#5B0F18]' : 'w-2 bg-[#0B0B0B]/20'
+                  }`}
+                />
+              ))}
             </div>
           </div>
-        ))}
+        )}
       </div>
     </section>
   );

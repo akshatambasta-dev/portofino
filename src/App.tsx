@@ -83,7 +83,7 @@ const LenisBridge: React.FC<LenisBridgeProps> = ({
         zoomPassed = zoomFrac >= 0.84;
       }
 
-      const shouldBeLight = zoomPassed && convergence < 0.5;
+      const shouldBeLight = zoomPassed && convergence < 0.36;
       if (shouldBeLight !== lastLightRef.current) {
         lastLightRef.current = shouldBeLight;
         onLightThemeChange(shouldBeLight);
@@ -234,7 +234,7 @@ export const App: React.FC = () => {
         lerp: reducedMotion ? 1 : 0.085,
         duration: reducedMotion ? 0 : 1.35,
         smoothWheel: !reducedMotion,
-        syncTouch: !reducedMotion,
+        syncTouch: false,
       }}
     >
       <LenisBridge

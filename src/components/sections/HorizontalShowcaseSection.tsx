@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { projects } from '../../data/projects';
 import type { ProjectCaseStudy } from '../../data/projects';
@@ -130,6 +130,8 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
   onOpenCaseStudy,
 }) => {
   const trackContainerRef = useRef<HTMLDivElement>(null);
+  const trackRowRef = useRef<HTMLDivElement>(null);
+  const [xRange, setXRange] = useState<[number, number]>([48, -2200]);
   const lenis = useLenis();
 
   const orderedProjects = orderedIds
@@ -141,8 +143,26 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
     offset: ['start start', 'end end'],
   });
 
-  // Translates the horizontal showcase track from right-offset across all 5 cards + end CTA
-  const x = useTransform(scrollYProgress, [0, 1], ['12vw', '-220vw']);
+  useEffect(() => {
+    const updateBounds = () => {
+      const row = trackRowRef.current;
+      if (!row) return;
+      const vw = window.innerWidth;
+      const startX = vw < 1024 ? 0 : Math.round(vw * 0.12);
+      const endX = Math.min(startX, vw - row.scrollWidth - (vw < 1024 ? 16 : 48));
+      setXRange([startX, endX]);
+    };
+    updateBounds();
+    const ro = new ResizeObserver(updateBounds);
+    if (trackRowRef.current) ro.observe(trackRowRef.current);
+    window.addEventListener('resize', updateBounds, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateBounds);
+    };
+  }, []);
+
+  const x = useTransform(scrollYProgress, [0, 1], xRange);
 
   const scrollToProof = () => {
     const el = document.getElementById('proof');
@@ -206,25 +226,39 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
         </div>
       </div>
 
-      {/* Desktop Sticky Horizontal Showcase Track (exact lenis.dev horizontal scroll pattern) */}
-      <div ref={trackContainerRef} className="hidden lg:block relative h-[420vh]">
-        <div className="sticky top-0 h-screen flex items-center overflow-hidden pt-[56px]">
+      {/* Unified Sticky Horizontal Showcase Track (Mobile + Desktop) */}
+      <div
+        ref={trackContainerRef}
+        className={`relative ${reducedMotion ? 'py-12' : 'h-[320vh] lg:h-[420vh]'}`}
+      >
+        <div
+          className={
+            reducedMotion
+              ? 'flex flex-wrap gap-6 px-4 sm:px-8 max-w-[1440px] mx-auto'
+              : 'sticky top-0 h-screen flex items-center overflow-hidden pt-[56px]'
+          }
+        >
           <motion.div
+            ref={trackRowRef}
             style={reducedMotion ? undefined : { x }}
-            className="flex items-center gap-6 will-change-transform pl-[34vw]"
+            className={
+              reducedMotion
+                ? 'flex flex-col sm:flex-row flex-wrap gap-6'
+                : 'flex items-center gap-5 lg:gap-6 will-change-transform pl-4 lg:pl-[34vw]'
+            }
           >
             {orderedProjects.map((proj) => (
               <button
                 key={proj.id}
                 onClick={() => onOpenCaseStudy(proj)}
-                className="group shrink-0 w-[460px] text-left rounded-[10px]"
+                className="group shrink-0 w-[82vw] max-w-[360px] sm:w-[390px] lg:w-[460px] lg:max-w-none text-left rounded-[10px]"
               >
                 <div className="relative aspect-[4/3] w-full rounded-[10px] overflow-hidden border border-[#F8F1E7]/15 group-hover:border-[#5B0F18] transition-colors shadow-2xl bg-[#0B0B0B]">
                   <PreviewVisual project={proj} />
                   <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-[4px] bg-[#5B0F18] text-[#F8F1E7] font-mono text-[10px] font-bold uppercase tracking-wider border border-[#F8F1E7]/15">
                     {proj.statusType === 'award' ? '1st Place / Award' : proj.code}
                   </span>
-                  <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-[#0B0B0B]/85 border border-[#F8F1E7]/20 text-[#F8F1E7] font-mono text-[10px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                  <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-[#0B0B0B]/85 border border-[#F8F1E7]/20 text-[#F8F1E7] font-mono text-[10px] opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity flex items-center gap-1">
                     <span>VIEW DETAILS</span>
                     <ArrowUpRight className="w-3 h-3 text-[#F8F1E7]" />
                   </span>
@@ -242,8 +276,8 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
             ))}
 
             {/* Final CTA Slot at end of Horizontal Track */}
-            <div className="shrink-0 w-[420px] pl-10 pr-24 space-y-5">
-              <p className="font-extended font-bold text-2xl text-[#F8F1E7] leading-tight">
+            <div className="shrink-0 w-[82vw] max-w-[340px] lg:w-[420px] lg:max-w-none pl-4 lg:pl-10 pr-6 lg:pr-24 space-y-5">
+              <p className="font-extended font-bold text-xl lg:text-2xl text-[#F8F1E7] leading-tight">
                 Academic &amp; competition background
               </p>
               <button
@@ -263,29 +297,6 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
             </div>
           </motion.div>
         </div>
-      </div>
-
-      {/* Mobile Vertical Stack Fallback */}
-      <div className="lg:hidden px-4 sm:px-8 pb-20 space-y-8">
-        {orderedProjects.map((proj) => (
-          <button
-            key={proj.id}
-            onClick={() => onOpenCaseStudy(proj)}
-            className="block w-full text-left"
-          >
-            <div className="relative aspect-[4/3] w-full rounded-[10px] overflow-hidden border border-[#F8F1E7]/15">
-              <PreviewVisual project={proj} />
-              <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-[4px] bg-[#5B0F18] text-[#F8F1E7] font-mono text-[10px] font-bold uppercase">
-                {proj.code}
-              </span>
-            </div>
-            <div className="mt-2.5 flex items-baseline justify-between">
-              <div className="text-base font-medium text-[#F8F1E7]">{proj.title}</div>
-              <div className="text-xs font-mono text-[#F8F1E7]/55">{proj.year}</div>
-            </div>
-            <div className="text-xs font-mono text-[#F8F1E7]/55">{proj.category}</div>
-          </button>
-        ))}
       </div>
     </section>
   );

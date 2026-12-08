@@ -42,7 +42,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({
   return (
     <section
       id="intro"
-      className="relative min-h-screen w-full flex flex-col justify-between pt-[64px] pb-6 sm:pb-8 px-4 sm:px-8 max-w-[1440px] mx-auto z-10 overflow-hidden"
+      className="relative min-h-[100dvh] lg:min-h-screen w-full flex flex-col justify-between pt-[64px] pb-6 sm:pb-8 px-4 sm:px-8 max-w-[1440px] mx-auto z-10 overflow-hidden"
       aria-label="Hero Landing"
     >
       {/* Upper Wordmark & Extended Subheading */}
@@ -97,7 +97,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({
               <button
                 key={label}
                 onClick={() => jumpShape(idx)}
-                className={`px-2 py-0.5 rounded border transition-colors ${
+                className={`px-2.5 py-1.5 sm:py-0.5 rounded border transition-colors ${
                   activeShape === idx
                     ? 'bg-[#5B0F18] border-[#5B0F18] text-[#F8F1E7]'
                     : 'bg-[#0B0B0B]/70 border-[#F8F1E7]/20 text-[#F8F1E7]/65 hover:border-[#F8F1E7]/50 hover:text-[#F8F1E7]'

@@ -3,6 +3,7 @@ import {
   buildGlassSculptureFragmentShader,
   createWebGL2Quad,
   FULLSCREEN_VERTEX_SHADER,
+  getResponsiveGlassViewport,
   type WebGL2QuadContext,
 } from './glassShader';
 import { scrollStore } from '../../lib/scrollStore';
@@ -139,10 +140,7 @@ export const GlassSphereCanvas: React.FC<GlassSphereCanvasProps> = ({
         const uniforms = ctx.getUniforms();
         if (uniforms) {
           const { gl, program, vao } = ctx;
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const renderScale = 0.65;
-          const w = Math.max(1, Math.floor(canvas.clientWidth * dpr * renderScale));
-          const h = Math.max(1, Math.floor(canvas.clientHeight * dpr * renderScale));
+          const { width: w, height: h, radius } = getResponsiveGlassViewport(canvas);
           if (canvas.width !== w || canvas.height !== h) {
             canvas.width = w;
             canvas.height = h;
@@ -169,7 +167,6 @@ export const GlassSphereCanvas: React.FC<GlassSphereCanvasProps> = ({
           const morphVal = reducedMotion ? 1.0 : (2.0 + morphClockRef.current) % 3.0;
           const yaw = 0.45 + (reducedMotion ? 0 : sec * 0.28) + p.sx * 0.45;
           const pitch = 0.28 + p.sy * 0.22;
-          const radius = window.innerWidth < 768 ? 4.35 : 3.55;
 
           gl.viewport(0, 0, w, h);
           gl.clearColor(0, 0, 0, 0);

@@ -309,7 +309,7 @@ ${
   vec3 up = cross(right, forward);
   vec3 ray = normalize(screen.x * right + screen.y * up + 2.2 * forward);
 
-  float hit = marchSurface(camPos, ray, 1.0, 10.0, 72);
+  float hit = marchSurface(camPos, ray, 1.0, 14.0, 72);
   float floorHit = (ray.y < 0.0) ? (FLOOR_HEIGHT - camPos.y) / ray.y : -1.0;
   vec3 color = vec3(0.0);
   float outAlpha = 1.0;
@@ -392,6 +392,22 @@ ${
   fragColor = vec4(graded, outAlpha);
 }
 `;
+}
+
+export function getResponsiveGlassViewport(canvas: HTMLCanvasElement): {
+  width: number;
+  height: number;
+  radius: number;
+} {
+  const cw = Math.max(canvas.clientWidth, 1);
+  const ch = Math.max(canvas.clientHeight, 1);
+  const aspect = Math.max(cw / ch, 0.35);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const renderScale = cw < 768 ? 0.5 : 0.65;
+  const width = Math.max(1, Math.floor(cw * dpr * renderScale));
+  const height = Math.max(1, Math.floor(ch * dpr * renderScale));
+  const radius = aspect < 1 ? 3.55 / Math.pow(aspect, 0.72) : 3.55;
+  return { width, height, radius };
 }
 
 export function createWebGL2Quad(

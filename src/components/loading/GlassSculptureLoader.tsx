@@ -3,6 +3,7 @@ import {
   buildGlassSculptureFragmentShader,
   createWebGL2Quad,
   FULLSCREEN_VERTEX_SHADER,
+  getResponsiveGlassViewport,
 } from '../three/glassShader';
 
 interface GlassSculptureLoaderProps {
@@ -89,10 +90,7 @@ export const GlassSculptureLoader: React.FC<GlassSculptureLoaderProps> = ({
 
       if (ctx && uniforms && canvas) {
         const { gl, program, vao } = ctx;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const renderScale = 0.65;
-        const w = Math.max(1, Math.floor(canvas.clientWidth * dpr * renderScale));
-        const h = Math.max(1, Math.floor(canvas.clientHeight * dpr * renderScale));
+        const { width: w, height: h, radius } = getResponsiveGlassViewport(canvas);
         if (canvas.width !== w || canvas.height !== h) {
           canvas.width = w;
           canvas.height = h;
@@ -108,7 +106,6 @@ export const GlassSculptureLoader: React.FC<GlassSculptureLoaderProps> = ({
 
         const yaw = 0.45 + sec * 0.32 + smoothX * 0.45;
         const pitch = 0.28 + smoothY * 0.22;
-        const radius = window.innerWidth < 768 ? 4.35 : 3.55;
 
         gl.viewport(0, 0, w, h);
         gl.useProgram(program);

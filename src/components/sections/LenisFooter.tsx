@@ -49,12 +49,12 @@ export const LenisFooter: React.FC = () => {
   return (
     <footer
       id="channel"
-      className="relative min-h-screen w-full flex flex-col justify-between pt-20 pb-6 px-4 sm:px-8 max-w-[1440px] mx-auto z-10 text-[#F8F1E7]"
+      className="relative min-h-[100dvh] lg:min-h-screen w-full flex flex-col justify-between pt-20 pb-6 px-4 sm:px-8 max-w-[1440px] mx-auto z-10 text-[#F8F1E7]"
       aria-label="Contact and Footer"
     >
       {/* Top-left Giant Headline */}
-      <div className="pt-4">
-        <h2 className="font-anton text-[13vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-[#F8F1E7]">
+      <div className="pt-2 sm:pt-4">
+        <h2 className="font-anton text-[12.5vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-[#F8F1E7]">
           OPEN TO
           <br />
           <span className="inline-block bg-[#5B0F18] text-[#F8F1E7] px-3 py-1 mt-1">
@@ -64,7 +64,7 @@ export const LenisFooter: React.FC = () => {
       </div>
 
       {/* Middle-Right & Bottom-Left Closing Block */}
-      <div className="relative my-auto py-12 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+      <div className="relative my-auto py-6 sm:py-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-10">
         {/* Bottom-left CTA Pill */}
         <div className="order-2 lg:order-1">
           <button
@@ -82,7 +82,7 @@ export const LenisFooter: React.FC = () => {
 
         {/* Bottom-right Giant Display */}
         <div className="order-1 lg:order-2 text-left lg:text-right">
-          <h2 className="font-anton text-[12vw] sm:text-[10vw] lg:text-[118px] leading-[0.86] text-[#F8F1E7]">
+          <h2 className="font-anton text-[11.5vw] sm:text-[10vw] lg:text-[118px] leading-[0.86] text-[#F8F1E7]">
             INTERNSHIPS,
             <br />
             RESEARCH &amp; WORK

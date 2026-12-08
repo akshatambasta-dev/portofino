@@ -37,7 +37,7 @@ export const WhySystemsSection: React.FC<WhySystemsSectionProps> = ({
   return (
     <section
       id="thinking"
-      className="relative max-w-[1440px] mx-auto px-4 sm:px-8 pt-28 pb-40 lg:pb-80 z-10"
+      className="relative max-w-[1440px] mx-auto px-4 sm:px-8 pt-24 lg:pt-28 pb-24 lg:pb-80 z-10"
       aria-label="How I Think and Build"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
@@ -57,7 +57,7 @@ export const WhySystemsSection: React.FC<WhySystemsSectionProps> = ({
         </div>
 
         {/* Right Scrolling Editorial Blocks */}
-        <aside className="lg:col-span-5 lg:col-start-7 flex flex-col gap-24 lg:gap-64 lg:pt-56">
+        <aside className="lg:col-span-5 lg:col-start-7 flex flex-col gap-16 sm:gap-24 lg:gap-64 lg:pt-56">
           <ScrollBlock reducedMotion={reducedMotion} travel={48}>
             <p className="text-base sm:text-lg text-[#F8F1E7]/85 font-light leading-relaxed max-w-md">
               I focus on projects where software interacts with physical hardware—reading AC power sensors, automating irrigation loops, and structuring tabular data.

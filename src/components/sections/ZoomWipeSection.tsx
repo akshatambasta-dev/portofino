@@ -39,7 +39,7 @@ export const ZoomWipeSection: React.FC<ZoomWipeSectionProps> = ({
     <section
       id="zoom-wipe"
       ref={containerRef}
-      className="relative h-[480vh] z-10 text-[#F8F1E7]"
+      className="relative h-[340vh] lg:h-[480vh] z-10 text-[#F8F1E7]"
       aria-label="Enter System Transition"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
@@ -51,7 +51,7 @@ export const ZoomWipeSection: React.FC<ZoomWipeSectionProps> = ({
           {/* Top-left Headline */}
           <motion.h2
             style={reducedMotion ? undefined : { y: topLineY }}
-            className="font-anton text-[13vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-[#F8F1E7] will-change-transform"
+            className="font-anton text-[12vw] sm:text-[11vw] lg:text-[128px] leading-[0.86] text-[#F8F1E7] will-change-transform"
           >
             ENGINEERING
             <br />

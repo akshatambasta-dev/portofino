@@ -161,10 +161,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`text-left px-3 py-2 rounded border transition-colors ${
+                className={`min-h-[44px] text-left px-3.5 py-2.5 rounded border transition-colors ${
                   activeSection === item.id
                     ? 'border-[#5B0F18] bg-[#5B0F18] text-[#F8F1E7]'
-                    : 'border-current/15 opacity-80 hover:opacity-100'
+                    : 'border-current/15 opacity-85 hover:opacity-100'
                 }`}
               >
                 {item.label}
