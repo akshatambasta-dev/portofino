@@ -7,6 +7,9 @@ interface NavbarProps {
   onToggle2D: () => void;
   activeSection: string;
   isLightTheme: boolean;
+  isExplorePage?: boolean;
+  onNavigateExplore?: () => void;
+  onNavigateHomeSection?: (id: string) => void;
 }
 
 const leftNav = [
@@ -25,12 +28,19 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggle2D,
   activeSection,
   isLightTheme,
+  isExplorePage = false,
+  onNavigateExplore,
+  onNavigateHomeSection,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const lenis = useLenis();
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
+    if (isExplorePage && onNavigateHomeSection) {
+      onNavigateHomeSection(id);
+      return;
+    }
     const el = document.getElementById(id);
     if (!el) return;
     if (lenis) {
@@ -111,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               key={item.id}
               onClick={() => scrollToSection(item.id)}
               className={`uppercase transition-opacity hover:opacity-100 ${
-                activeSection === item.id
+                !isExplorePage && activeSection === item.id
                   ? isLightTheme
                     ? 'opacity-100 text-[#5B0F18] font-bold'
                     : 'opacity-100 text-[#F8F1E7] underline decoration-[#5B0F18] decoration-2 underline-offset-4'
@@ -121,6 +131,21 @@ export const Navbar: React.FC<NavbarProps> = ({
               {item.label}
             </button>
           ))}
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onNavigateExplore?.();
+            }}
+            className={`px-2.5 py-1 rounded border text-[10px] tracking-wider uppercase transition-colors ${
+              isExplorePage
+                ? 'bg-[#5B0F18] border-[#5B0F18] text-[#F8F1E7] font-bold'
+                : isLightTheme
+                  ? 'border-[#5B0F18]/40 text-[#5B0F18] hover:bg-[#5B0F18] hover:text-[#F8F1E7]'
+                  : 'border-[#5B0F18] bg-[#5B0F18]/25 text-[#F8F1E7] hover:bg-[#5B0F18]'
+            }`}
+          >
+            EXPLORE
+          </button>
           <button
             onClick={onToggle2D}
             title={force2D ? 'Switch to 3D Canvas' : 'Switch to 2D Schematic'}
@@ -162,7 +187,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
                 className={`min-h-[44px] text-left px-3.5 py-2.5 rounded border transition-colors ${
-                  activeSection === item.id
+                  !isExplorePage && activeSection === item.id
                     ? 'border-[#5B0F18] bg-[#5B0F18] text-[#F8F1E7]'
                     : 'border-current/15 opacity-85 hover:opacity-100'
                 }`}
@@ -170,6 +195,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {item.label}
               </button>
             ))}
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onNavigateExplore?.();
+              }}
+              className={`col-span-2 min-h-[44px] text-left px-3.5 py-2.5 rounded border transition-colors ${
+                isExplorePage
+                  ? 'border-[#5B0F18] bg-[#5B0F18] text-[#F8F1E7]'
+                  : 'border-[#5B0F18] bg-[#5B0F18]/20 text-current font-bold'
+              }`}
+            >
+              EXPLORE SAMPLE SITES ↗
+            </button>
           </div>
         </div>
       )}

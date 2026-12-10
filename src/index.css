@@ -120,3 +120,26 @@
 .lenis-pill-btn-light::after {
   background-color: #0B0B0B;
 }
+
+/* Demo 11 Floor Grid (tympanus ScrollAnimationsGrid index11 architecture) */
+.floor-grid-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 70% 65% at 50% 0%,
+    color-mix(in srgb, #8058b0 22%, transparent),
+    transparent
+  );
+}
+
+.floor-grid-webgl-active .floor-grid-media {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+.floor-grid-webgl-active .floor-grid-media > * {
+  opacity: 0;
+  pointer-events: none;
+}

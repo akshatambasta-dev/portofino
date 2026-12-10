@@ -5,7 +5,9 @@ import { useLenis } from 'lenis/react';
 import { profile } from '../../data/profile';
 import { LinkedInIcon, GitHubIcon } from '../icons/BrandIcons';
 
-export const LenisFooter: React.FC = () => {
+export const LenisFooter: React.FC<{ onOpenExplore?: () => void }> = ({
+  onOpenExplore,
+}) => {
   const [contactOpen, setContactOpen] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [dispatchStatus, setDispatchStatus] = useState<'idle' | 'transmitting' | 'sent'>('idle');
@@ -115,6 +117,15 @@ export const LenisFooter: React.FC = () => {
           >
             EMAIL
           </a>
+          {onOpenExplore && (
+            <button
+              type="button"
+              onClick={onOpenExplore}
+              className="hover:opacity-75 underline decoration-[#5B0F18] decoration-2 underline-offset-4 transition-opacity uppercase"
+            >
+              EXPLORE DEMOS ↗
+            </button>
+          )}
           <span className="text-[#F8F1E7]/55">SAII PUNE · {profile.coordinates}</span>
         </div>
 

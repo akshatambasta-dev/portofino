@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Layers } from 'lucide-react';
+import { ArrowUpRight, Compass, Layers } from 'lucide-react';
 import { useLenis } from 'lenis/react';
 
 interface HeroLandingProps {
   reducedMotion?: boolean;
   introReady?: boolean;
+  onOpenExplore?: () => void;
 }
 
 const wordmarkLetters = [
@@ -20,6 +21,7 @@ const wordmarkLetters = [
 export const HeroLanding: React.FC<HeroLandingProps> = ({
   reducedMotion = false,
   introReady = true,
+  onOpenExplore,
 }) => {
   const [activeShape, setActiveShape] = useState<number>(0);
   const lenis = useLenis();
@@ -152,34 +154,55 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({
           </h1>
         </div>
 
-        {/* Bottom-right: Two rounded-xl Burgundy Wine pill CTAs */}
-        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {/* Bottom-right: Rounded-xl Burgundy Wine pill CTAs */}
+        <div
+          className={`lg:col-span-6 grid grid-cols-1 gap-2.5 lg:gap-3 ${
+            onOpenExplore ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+          }`}
+        >
           <motion.button
             onClick={() => scrollTo('systems')}
             initial={reducedMotion ? false : { y: '100%', opacity: 0.35 }}
             animate={introReady ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0.35 }}
             transition={{ duration: 1.15, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lenis-pill-btn group flex items-center gap-3 bg-[#5B0F18] text-[#F8F1E7] hover:text-[#0B0B0B] rounded-[12px] p-1.5 pr-4 border border-[#F8F1E7]/15 transition-colors"
+            className="lenis-pill-btn group flex items-center gap-2.5 bg-[#5B0F18] text-[#F8F1E7] hover:text-[#0B0B0B] rounded-[12px] p-1.5 pr-3 border border-[#F8F1E7]/15 transition-colors"
           >
             <span className="w-9 h-9 rounded-[8px] bg-[#0B0B0B] text-[#F8F1E7] flex items-center justify-center shrink-0 transition-transform group-hover:scale-95">
               <Layers className="w-4 h-4" />
             </span>
-            <span className="font-mono text-[11px] font-bold tracking-wider uppercase flex-1 text-center">
+            <span className="font-mono text-[10.5px] xl:text-[11px] font-bold tracking-wider uppercase flex-1 text-center whitespace-nowrap">
               VIEW PROJECTS
             </span>
           </motion.button>
+
+          {onOpenExplore && (
+            <motion.button
+              onClick={onOpenExplore}
+              initial={reducedMotion ? false : { y: '100%', opacity: 0.35 }}
+              animate={introReady ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0.35 }}
+              transition={{ duration: 1.15, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="lenis-pill-btn group flex items-center gap-2.5 bg-[#5B0F18] text-[#F8F1E7] hover:text-[#0B0B0B] rounded-[12px] p-1.5 pr-3 border border-[#F8F1E7]/15 transition-colors"
+            >
+              <span className="w-9 h-9 rounded-[8px] bg-[#0B0B0B] text-[#F8F1E7] flex items-center justify-center shrink-0 transition-transform group-hover:scale-95">
+                <Compass className="w-4 h-4 group-hover:rotate-12 transition-transform" />
+              </span>
+              <span className="font-mono text-[10.5px] xl:text-[11px] font-bold tracking-wider uppercase flex-1 text-center whitespace-nowrap">
+                EXPLORE SITES
+              </span>
+            </motion.button>
+          )}
 
           <motion.button
             onClick={() => scrollTo('channel')}
             initial={reducedMotion ? false : { y: '100%', opacity: 0.35 }}
             animate={introReady ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0.35 }}
             transition={{ duration: 1.15, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="lenis-pill-btn group flex items-center gap-3 bg-[#5B0F18] text-[#F8F1E7] hover:text-[#0B0B0B] rounded-[12px] p-1.5 pr-4 border border-[#F8F1E7]/15 transition-colors"
+            className="lenis-pill-btn group flex items-center gap-2.5 bg-[#5B0F18] text-[#F8F1E7] hover:text-[#0B0B0B] rounded-[12px] p-1.5 pr-3 border border-[#F8F1E7]/15 transition-colors"
           >
             <span className="w-9 h-9 rounded-[8px] bg-[#0B0B0B] text-[#F8F1E7] flex items-center justify-center shrink-0 transition-transform group-hover:scale-95">
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </span>
-            <span className="font-mono text-[11px] font-bold tracking-wider uppercase flex-1 text-center">
+            <span className="font-mono text-[10.5px] xl:text-[11px] font-bold tracking-wider uppercase flex-1 text-center whitespace-nowrap">
               GET IN TOUCH
             </span>
           </motion.button>

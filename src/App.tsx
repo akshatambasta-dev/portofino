@@ -13,6 +13,7 @@ import { DiagonalDeckSection } from './components/sections/DiagonalDeckSection';
 import { GlassCoalescenceSection } from './components/sections/GlassCoalescenceSection';
 import { LenisFooter } from './components/sections/LenisFooter';
 import { ProjectModal } from './components/projects/ProjectModal';
+import { ExplorePage } from './components/explore/ExplorePage';
 import { projects } from './data/projects';
 import type { ProjectCaseStudy } from './data/projects';
 import { scrollStore } from './lib/scrollStore';
@@ -169,7 +170,12 @@ const LenisBridge: React.FC<LenisBridgeProps> = ({
 };
 
 export const App: React.FC = () => {
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [routePath, setRoutePath] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
+  const isExplorePage = routePath === '/explore' || routePath === '/explore/';
+
+  const [isLoading, setIsLoading] = useState<boolean>(() => !isExplorePage);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
   const [force2D, setForce2D] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>('intro');
@@ -189,14 +195,38 @@ export const App: React.FC = () => {
     }
   }, []);
 
-  // Sync modal state with ?project=<id> so Browser Back closes it and URLs are shareable
+  // Sync modal state & /explore route with browser Back/Forward
   useEffect(() => {
     const handlePopState = () => {
+      setRoutePath(window.location.pathname);
       const id = new URLSearchParams(window.location.search).get('project');
       setSelectedProject(id ? projects.find((p) => p.id === id) ?? null : null);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateToExplore = useCallback(() => {
+    setIsLoading(false);
+    setIsLightTheme(false);
+    setConvergenceActive(false);
+    window.history.pushState({}, '', '/explore');
+    setRoutePath('/explore');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const navigateToHomeSection = useCallback((sectionId?: string) => {
+    setIsLightTheme(false);
+    setConvergenceActive(false);
+    window.history.pushState({}, '', '/');
+    setRoutePath('/');
+    if (sectionId) {
+      window.setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   }, []);
 
   const handleLoadingComplete = useCallback(() => {
@@ -264,16 +294,18 @@ export const App: React.FC = () => {
           Skip to main content
         </a>
 
-        {/* Fixed WebGL Particle Core & Radial Glow Backdrop */}
-        <PersistentCanvas
-          sceneState={currentSceneState}
-          reducedMotion={reducedMotion}
-          force2D={force2D}
-          activeHubIndex={activeHubIndex}
-          isLightTheme={isLightTheme}
-          convergenceActive={convergenceActive}
-          deferSphereCompile={isLoading}
-        />
+        {/* Fixed WebGL Particle Core & Radial Glow Backdrop (home portfolio only) */}
+        {!isExplorePage && (
+          <PersistentCanvas
+            sceneState={currentSceneState}
+            reducedMotion={reducedMotion}
+            force2D={force2D}
+            activeHubIndex={activeHubIndex}
+            isLightTheme={isLightTheme}
+            convergenceActive={convergenceActive}
+            deferSphereCompile={isLoading}
+          />
+        )}
 
         {/* Custom Cursor */}
         <CustomCursor reducedMotion={reducedMotion} isLightTheme={isLightTheme} />
@@ -284,40 +316,58 @@ export const App: React.FC = () => {
           onToggle2D={() => setForce2D((prev) => !prev)}
           activeSection={activeSection}
           isLightTheme={isLightTheme}
+          isExplorePage={isExplorePage}
+          onNavigateExplore={navigateToExplore}
+          onNavigateHomeSection={navigateToHomeSection}
         />
 
-        {/* Lenis-Structured 6-Act Landing Page */}
-        <main id="main-content" tabIndex={-1} className="outline-none relative z-10">
-          {/* Act 01: Staggered AKSHAT Wordmark Hero */}
-          <HeroLanding reducedMotion={reducedMotion} introReady={!isLoading} />
+        {isExplorePage ? (
+          <main id="main-content" tabIndex={-1} className="outline-none relative z-10">
+            <ExplorePage
+              onBackToPortfolio={() => navigateToHomeSection()}
+              reducedMotion={reducedMotion}
+            />
+          </main>
+        ) : (
+          <>
+            {/* Lenis-Structured 6-Act Landing Page */}
+            <main id="main-content" tabIndex={-1} className="outline-none relative z-10">
+              {/* Act 01: Staggered AKSHAT Wordmark Hero */}
+              <HeroLanding
+                reducedMotion={reducedMotion}
+                introReady={!isLoading}
+                onOpenExplore={navigateToExplore}
+              />
 
-          {/* Act 02: Sticky Split Editorial ("HOW I THINK & BUILD?") */}
-          <WhySystemsSection
-            reducedMotion={reducedMotion}
-            onSelectDomain={setActiveHubIndex}
-          />
+              {/* Act 02: Sticky Split Editorial ("HOW I THINK & BUILD?") */}
+              <WhySystemsSection
+                reducedMotion={reducedMotion}
+                onSelectDomain={setActiveHubIndex}
+              />
 
-          {/* Act 03: Intro Grid + Pinned Horizontal Project Showcase Track */}
-          <HorizontalShowcaseSection
-            reducedMotion={reducedMotion}
-            onOpenCaseStudy={openProjectModal}
-          />
+              {/* Act 03: Intro Grid + Pinned Horizontal Project Showcase Track */}
+              <HorizontalShowcaseSection
+                reducedMotion={reducedMotion}
+                onOpenCaseStudy={openProjectModal}
+              />
 
-          {/* Act 04: Two-Phase Scale Zoom + Center-Out Theme Wipe */}
-          <ZoomWipeSection reducedMotion={reducedMotion} />
+              {/* Act 04: Two-Phase Scale Zoom + Center-Out Theme Wipe */}
+              <ZoomWipeSection reducedMotion={reducedMotion} />
 
-          {/* Act 05: Light Theme Editorial + 7-Card Diagonal Frosted Cascade */}
-          <DiagonalDeckSection reducedMotion={reducedMotion} />
+              {/* Act 05: Light Theme Editorial + 7-Card Diagonal Frosted Cascade */}
+              <DiagonalDeckSection reducedMotion={reducedMotion} />
 
-          {/* Act 05B: Scroll Convergence Bridge (Particles -> Liquid -> Glass + Cream -> Black Gradient) */}
-          <GlassCoalescenceSection
-            reducedMotion={reducedMotion}
-            isLightTheme={isLightTheme}
-          />
-        </main>
+              {/* Act 05B: Scroll Convergence Bridge (Particles -> Liquid -> Glass + Cream -> Black Gradient) */}
+              <GlassCoalescenceSection
+                reducedMotion={reducedMotion}
+                isLightTheme={isLightTheme}
+              />
+            </main>
 
-        {/* Act 06: Footer + Contact Modal */}
-        <LenisFooter />
+            {/* Act 06: Footer + Contact Modal */}
+            <LenisFooter onOpenExplore={navigateToExplore} />
+          </>
+        )}
 
         {/* Deep Case Study Inspection Modal */}
         <ProjectModal
