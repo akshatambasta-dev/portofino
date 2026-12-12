@@ -94,6 +94,20 @@ export const EXPLORE_SAMPLES: ExploreSample[] = [
     status: 'live',
   },
   {
+    slug: 'atelier-objects',
+    code: 'DEMO-04',
+    title: 'ATELIER OBJECTS',
+    industry: 'Retail',
+    tagline: 'Industrial Carry, Lighting & Studio Apparel',
+    description:
+      'Architectural lighting, carry, and apparel presented in a tactile, gallery-grade storefront.',
+    palette: ['#FFFFFF', '#F6F6F6', '#0C0C0C'],
+    stack: [],
+    demoUrl: '/explore/atelier-objects/',
+    previewImage: '/explore/atelier-objects/images/obj-lamp.jpg',
+    status: 'live',
+  },
+  {
     slug: 'elena-vance',
     code: 'DEMO-05',
     title: 'Elena Vance',
@@ -119,20 +133,6 @@ export const EXPLORE_SAMPLES: ExploreSample[] = [
     stack: [],
     demoUrl: '/explore/apex-detailing/',
     previewImage: '/explore/apex-detailing/images/apex-hero-porsche.jpg',
-    status: 'live',
-  },
-  {
-    slug: 'atelier-objects',
-    code: 'DEMO-04',
-    title: 'ATELIER OBJECTS',
-    industry: 'Retail',
-    tagline: 'Industrial Carry, Lighting & Studio Apparel',
-    description:
-      'Architectural lighting, carry, and apparel presented in a tactile, gallery-grade storefront.',
-    palette: ['#FFFFFF', '#F6F6F6', '#0C0C0C'],
-    stack: [],
-    demoUrl: '/explore/atelier-objects/',
-    previewImage: '/explore/atelier-objects/images/obj-lamp.jpg',
     status: 'live',
   },
 ];
