@@ -12,6 +12,10 @@ const SAMPLES = [
   'kissa-roastery',
   'cloud-cafe',
   'atelier-objects',
+  'elena-vance',
+  'signal-weekly',
+  'form-studio',
+  'apex-detailing',
 ];
 
 function copyDirSync(src, dest) {

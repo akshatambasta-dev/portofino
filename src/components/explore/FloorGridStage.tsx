@@ -156,6 +156,7 @@ interface TrackedItem {
   cardEl: HTMLElement;
   mediaEl: HTMLElement;
   captionEl: HTMLElement | null;
+  liveStageEl: HTMLElement | null;
   mesh: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
   texture: THREE.Texture | null;
   targetHover: number;
@@ -190,7 +191,7 @@ export const FloorGridStage: React.FC<FloorGridStageProps> = ({
     if (!canvas) return;
 
     // Respect reduced motion with Demo 11's GSAP fadeOnScroll fallback
-    if (reducedMotion) {
+      if (reducedMotion) {
       onWebglStateChange(false);
       const triggers: ScrollTrigger[] = [];
       const animations: gsap.core.Tween[] = [];
@@ -199,9 +200,13 @@ export const FloorGridStage: React.FC<FloorGridStageProps> = ({
         const cardEl = cardRefs.current.get(sample.slug);
         if (!cardEl) return;
         const captionEl = cardEl.querySelector<HTMLElement>('.floor-grid-caption');
+        const liveStageEl = cardEl.querySelector<HTMLElement>('.floor-grid-live-stage');
         if (captionEl) {
           captionEl.style.opacity = '1';
           captionEl.style.transform = 'none';
+        }
+        if (liveStageEl) {
+          liveStageEl.style.opacity = '1';
         }
         const tween = gsap.to(cardEl, {
           opacity: 0.15,
@@ -268,6 +273,7 @@ export const FloorGridStage: React.FC<FloorGridStageProps> = ({
       const mediaEl = cardEl.querySelector<HTMLElement>('.floor-grid-media');
       if (!mediaEl) return;
       const captionEl = cardEl.querySelector<HTMLElement>('.floor-grid-caption');
+      const liveStageEl = cardEl.querySelector<HTMLElement>('.floor-grid-live-stage');
 
       const placeholderTex = createQueuedCardTexture(sample);
       const material = new THREE.ShaderMaterial({
@@ -296,6 +302,7 @@ export const FloorGridStage: React.FC<FloorGridStageProps> = ({
         cardEl,
         mediaEl,
         captionEl,
+        liveStageEl,
         mesh,
         texture: placeholderTex,
         targetHover: 0,
@@ -416,6 +423,10 @@ export const FloorGridStage: React.FC<FloorGridStageProps> = ({
           );
           item.captionEl.style.opacity = standProgress.toFixed(3);
           item.captionEl.style.transform = `translate3d(0, ${((1 - standProgress) * 14).toFixed(1)}px, 0)`;
+
+          if (item.liveStageEl) {
+            item.liveStageEl.style.opacity = bottomEdgeY >= hingeY - 40 ? '1' : '0';
+          }
         }
       }
 

@@ -139,7 +139,7 @@
   border-color: transparent !important;
 }
 
-.floor-grid-webgl-active .floor-grid-media > * {
+.floor-grid-webgl-active .floor-grid-fallback {
   opacity: 0;
   pointer-events: none;
 }
