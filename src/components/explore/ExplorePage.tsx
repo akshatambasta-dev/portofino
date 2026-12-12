@@ -19,16 +19,16 @@ const FILTERS: ExploreCategory[] = [
   'Trades',
 ];
 
-// Sparse asymmetric 8-column floor placement (Demo 11 index11.html cadence, 3-col span for crisp live previews)
+// Sparse asymmetric 8-column floor placement (last three: 1-2 -> 2-3 -> 3-1 rhythm)
 const FLOOR_SLOT_CLASSES: string[] = [
   'lg:col-start-1 lg:col-span-3 lg:row-start-1',
   'lg:col-start-6 lg:col-span-3 lg:row-start-1',
   'lg:col-start-3 lg:col-span-3 lg:row-start-2',
   'lg:col-start-1 lg:col-span-3 lg:row-start-3',
   'lg:col-start-6 lg:col-span-3 lg:row-start-3',
-  'lg:col-start-4 lg:col-span-3 lg:row-start-4',
-  'lg:col-start-2 lg:col-span-3 lg:row-start-5',
-  'lg:col-start-5 lg:col-span-3 lg:row-start-6',
+  'lg:col-start-2 lg:col-span-3 lg:row-start-4',
+  'lg:col-start-5 lg:col-span-3 lg:row-start-5',
+  'lg:col-start-1 lg:col-span-3 lg:row-start-6',
 ];
 
 const LiveViewportThumb: React.FC<{ sample: ExploreSample; initialVisible: boolean }> = ({
