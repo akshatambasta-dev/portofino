@@ -19,16 +19,16 @@ const FILTERS: ExploreCategory[] = [
   'Trades',
 ];
 
-// Sparse asymmetric 8-column floor placement (Demo 11 index11.html cadence)
+// Sparse asymmetric 8-column floor placement (Demo 11 index11.html cadence, 3-col span for crisp live previews)
 const FLOOR_SLOT_CLASSES: string[] = [
-  'lg:col-start-1 lg:col-span-2 lg:row-start-1',
-  'lg:col-start-6 lg:col-span-2 lg:row-start-1',
-  'lg:col-start-3 lg:col-span-2 lg:row-start-2',
-  'lg:col-start-1 lg:col-span-2 lg:row-start-3',
-  'lg:col-start-7 lg:col-span-2 lg:row-start-3',
-  'lg:col-start-5 lg:col-span-2 lg:row-start-4',
-  'lg:col-start-2 lg:col-span-2 lg:row-start-5',
-  'lg:col-start-6 lg:col-span-2 lg:row-start-6',
+  'lg:col-start-1 lg:col-span-3 lg:row-start-1',
+  'lg:col-start-6 lg:col-span-3 lg:row-start-1',
+  'lg:col-start-3 lg:col-span-3 lg:row-start-2',
+  'lg:col-start-1 lg:col-span-3 lg:row-start-3',
+  'lg:col-start-6 lg:col-span-3 lg:row-start-3',
+  'lg:col-start-4 lg:col-span-3 lg:row-start-4',
+  'lg:col-start-2 lg:col-span-3 lg:row-start-5',
+  'lg:col-start-5 lg:col-span-3 lg:row-start-6',
 ];
 
 const LiveViewportThumb: React.FC<{ sample: ExploreSample; initialVisible: boolean }> = ({
@@ -245,18 +245,18 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
                     <button
                       type="button"
                       onClick={() => setPreviewSlug(sample.slug)}
-                      className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#F8F1E7]/85 hover:text-[#0B0B0B] hover:bg-[#F8F1E7] border border-[#F8F1E7]/20 px-2.5 py-1 rounded transition-colors"
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#F8F1E7]/90 hover:text-[#0B0B0B] hover:bg-[#F8F1E7] border border-[#F8F1E7]/25 px-3 py-1.5 rounded transition-colors"
                     >
-                      <Eye className="w-3 h-3" />
+                      <Eye className="w-3.5 h-3.5" />
                       <span>Preview</span>
                     </button>
 
                     <a
                       href={sample.demoUrl}
-                      className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#F8F1E7] bg-[#5B0F18] hover:bg-[#F8F1E7] hover:text-[#0B0B0B] px-2.5 py-1 rounded transition-colors"
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#F8F1E7] bg-[#5B0F18] hover:bg-[#F8F1E7] hover:text-[#0B0B0B] px-3 py-1.5 rounded transition-colors"
                     >
                       <span>Open</span>
-                      <ArrowUpRight className="w-3 h-3" />
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
