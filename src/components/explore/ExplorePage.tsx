@@ -19,6 +19,18 @@ const FILTERS: ExploreCategory[] = [
   'Trades',
 ];
 
+// Sparse asymmetric 8-column floor placement (Demo 11 index11.html cadence)
+const FLOOR_SLOT_CLASSES: string[] = [
+  'lg:col-start-1 lg:col-span-2 lg:row-start-1',
+  'lg:col-start-6 lg:col-span-2 lg:row-start-1',
+  'lg:col-start-3 lg:col-span-2 lg:row-start-2',
+  'lg:col-start-1 lg:col-span-2 lg:row-start-3',
+  'lg:col-start-7 lg:col-span-2 lg:row-start-3',
+  'lg:col-start-5 lg:col-span-2 lg:row-start-4',
+  'lg:col-start-2 lg:col-span-2 lg:row-start-5',
+  'lg:col-start-6 lg:col-span-2 lg:row-start-6',
+];
+
 const LiveViewportThumb: React.FC<{ sample: ExploreSample; initialVisible: boolean }> = ({
   sample,
   initialVisible,
@@ -131,7 +143,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
       />
 
       {/* Editorial Frame Header & Filters */}
-      <header className="relative z-10 max-w-[1040px] mx-auto px-4 sm:px-8 pb-8">
+      <header className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8 pb-8">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#F8F1E7]/12">
           <button
             type="button"
@@ -183,14 +195,17 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
         </div>
       </header>
 
-      {/* Ordered 2-Column Live Floor Grid */}
-      <div className="relative z-10 max-w-[1040px] mx-auto px-4 sm:px-8 pt-6 pb-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-14 sm:gap-y-16">
-          {filtered.map((sample: ExploreSample, idx: number) => (
+      {/* Sparse 8-Column Asymmetric Floor Grid (index11.html positioning) */}
+      <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8 pt-6 pb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-x-6 gap-y-12 lg:gap-x-[30px] lg:gap-y-16">
+          {filtered.map((sample: ExploreSample, idx: number) => {
+            const slotClass = FLOOR_SLOT_CLASSES[idx % FLOOR_SLOT_CLASSES.length];
+
+            return (
             <article
               key={sample.slug}
               ref={registerCardRef(sample.slug)}
-              className="floor-grid-item group"
+              className={`floor-grid-item group ${slotClass}`}
             >
               {/* 16:10 Live Viewport + WebGL Floor Plane */}
               <div
@@ -251,7 +266,8 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
                 </p>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
 
