@@ -38,7 +38,7 @@ export const LivePreviewModal: React.FC<LivePreviewModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[120] bg-black/85 backdrop-blur-sm flex flex-col p-3 sm:p-6"
+      className="fixed inset-0 z-[120] bg-black/85 backdrop-blur-sm flex flex-col p-2 sm:p-6 pt-[max(8px,env(safe-area-inset-top))] pb-[max(8px,env(safe-area-inset-bottom))]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="live-preview-title"
@@ -137,7 +137,7 @@ export const LivePreviewModal: React.FC<LivePreviewModalProps> = ({
         {/* Live Iframe Canvas */}
         <div className="flex-1 bg-[#08080A] flex items-center justify-center overflow-hidden p-2 sm:p-4">
           <div
-            className={`h-full bg-[#0B0B0B] border border-[#F8F1E7]/15 rounded-xl overflow-hidden transition-all duration-300 ${
+            className={`h-full bg-[#0B0B0B] border border-[#F8F1E7]/15 rounded-xl overflow-hidden transition-[width] duration-300 ${
               viewportMode === 'mobile' ? 'w-full max-w-[390px]' : 'w-full'
             }`}
           >

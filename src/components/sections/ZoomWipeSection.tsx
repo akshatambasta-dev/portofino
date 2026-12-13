@@ -39,10 +39,10 @@ export const ZoomWipeSection: React.FC<ZoomWipeSectionProps> = ({
     <section
       id="zoom-wipe"
       ref={containerRef}
-      className="relative h-[340vh] lg:h-[480vh] z-10 text-[#F8F1E7]"
+      className="relative h-[230svh] lg:h-[480vh] z-10 text-[#F8F1E7]"
       aria-label="Enter System Transition"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center">
         {/* Phase 1 Scaled Stage */}
         <motion.div
           style={reducedMotion ? undefined : { scale: stageScale }}

@@ -31,11 +31,11 @@ export const GlassCoalescenceSection: React.FC<GlassCoalescenceSectionProps> = (
       id="convergence"
       ref={sectionRef}
       className={`relative z-10 pointer-events-none ${
-        reducedMotion ? 'h-[110vh]' : 'h-[240vh] lg:h-[340vh]'
+        reducedMotion ? 'h-[110svh]' : 'h-[170svh] lg:h-[340vh]'
       }`}
       aria-label="Coalescence Transition"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden max-w-[1440px] mx-auto px-4 sm:px-8 pt-[78px] pb-8 flex flex-col justify-between">
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden max-w-[1440px] mx-auto px-4 sm:px-8 pt-[78px] pb-8 flex flex-col justify-between">
         <motion.div
           style={reducedMotion ? { opacity: 0.75 } : { opacity: captionOpacity }}
           className={`flex items-start justify-between gap-4 font-mono text-[11px] uppercase tracking-wider transition-colors duration-500 ${

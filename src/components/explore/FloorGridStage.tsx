@@ -241,13 +241,15 @@ export const FloorGridStage: React.FC<FloorGridStageProps> = ({
       return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isCompactViewport = window.innerWidth < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isCompactViewport ? 1.5 : 2);
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x000000, 0);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(FOV_DEG, 1, 1, 10000);
-    const sharedGeo = new THREE.PlaneGeometry(1, 1, SEGMENTS, SEGMENTS);
+    const segments = isCompactViewport ? 14 : SEGMENTS;
+    const sharedGeo = new THREE.PlaneGeometry(1, 1, segments, segments);
     const loader = new THREE.TextureLoader();
 
     const syncCamera = (w: number, h: number) => {

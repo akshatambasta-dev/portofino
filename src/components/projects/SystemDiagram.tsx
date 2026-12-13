@@ -49,7 +49,7 @@ export const SystemDiagram: React.FC<SystemDiagramProps> = ({ project }) => {
               aria-selected={isSelected}
               tabIndex={0}
               onClick={() => setActiveStep(index)}
-              className={`text-left p-2.5 rounded transition-all border text-xs font-mono flex flex-col justify-between h-20 ${
+              className={`text-left p-2.5 rounded transition-colors border text-xs font-mono flex flex-col justify-between h-20 ${
                 isSelected
                   ? 'bg-[#171717] border-[#888888] text-[#F0EEE8] shadow-sm'
                   : 'bg-[#111111] border-[#262626] text-[#A9A9A9] hover:border-[#404040] hover:text-[#F0EEE8]'
@@ -71,7 +71,7 @@ export const SystemDiagram: React.FC<SystemDiagramProps> = ({ project }) => {
       </div>
 
       {/* Detailed Inspection Box for selected layer */}
-      <div className="bg-[#111111] border border-[#262626] rounded p-4 text-xs sm:text-sm transition-all">
+      <div className="bg-[#111111] border border-[#262626] rounded p-4 text-xs sm:text-sm transition-colors">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 mb-2 border-b border-[#202020] font-mono text-xs">
           <div className="flex items-center gap-2 text-[#F0EEE8]">
             <span className="font-semibold text-[#888888]">STAGE 0{activeStep + 1}:</span>

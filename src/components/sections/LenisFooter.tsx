@@ -51,7 +51,7 @@ export const LenisFooter: React.FC<{ onOpenExplore?: () => void }> = ({
   return (
     <footer
       id="channel"
-      className="relative min-h-[100dvh] lg:min-h-screen w-full flex flex-col justify-between pt-20 pb-6 px-4 sm:px-8 max-w-[1440px] mx-auto z-10 text-[#F8F1E7]"
+      className="relative min-h-[100svh] lg:min-h-screen w-full flex flex-col justify-between pt-20 pb-[max(24px,env(safe-area-inset-bottom,24px))] px-4 sm:px-8 max-w-[1440px] mx-auto z-10 text-[#F8F1E7]"
       aria-label="Contact and Footer"
     >
       {/* Top-left Giant Headline */}

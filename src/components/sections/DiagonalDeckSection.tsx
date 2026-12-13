@@ -205,7 +205,7 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
       {/* Mobile Sticky Cascading Credential Deck */}
       <div
         ref={mobileDeckRef}
-        className={`lg:hidden relative ${reducedMotion ? 'px-4 sm:px-8 pb-20 space-y-4' : 'h-[280vh]'}`}
+        className={`lg:hidden relative ${reducedMotion ? 'px-4 sm:px-8 pb-20 space-y-4' : 'h-[210svh]'}`}
       >
         {reducedMotion ? (
           <>
@@ -230,7 +230,7 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
             ))}
           </>
         ) : (
-          <div className="sticky top-0 h-screen w-full overflow-hidden pt-[72px] pb-8 px-4 sm:px-8 flex flex-col justify-between">
+          <div className="sticky top-0 h-[100svh] w-full overflow-hidden pt-[72px] pb-8 px-4 sm:px-8 flex flex-col justify-between">
             <div className="flex items-end justify-between gap-4">
               <p className="font-extended font-extrabold text-2xl sm:text-3xl leading-[0.95] text-[#0B0B0B]">
                 CREDENTIALS
@@ -287,7 +287,7 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
               {deckItems.map((card, i) => (
                 <span
                   key={card.num}
-                  className={`h-1 transition-all duration-300 ${
+                  className={`h-1 transition-[width,background-color] duration-300 ${
                     i < mobileActiveCount ? 'w-6 bg-[#5B0F18]' : 'w-2 bg-[#0B0B0B]/20'
                   }`}
                 />

@@ -44,7 +44,7 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({
   return (
     <section
       id="intro"
-      className="relative min-h-[100dvh] lg:min-h-screen w-full flex flex-col justify-between pt-[64px] pb-6 sm:pb-8 px-4 sm:px-8 max-w-[1440px] mx-auto z-10 overflow-hidden"
+      className="relative min-h-[100svh] lg:min-h-screen w-full flex flex-col justify-between pt-[calc(64px+env(safe-area-inset-top,0px))] pb-[max(24px,env(safe-area-inset-bottom,24px))] sm:pb-8 px-4 sm:px-8 max-w-[1440px] mx-auto z-10 overflow-hidden"
       aria-label="Hero Landing"
     >
       {/* Upper Wordmark & Extended Subheading */}

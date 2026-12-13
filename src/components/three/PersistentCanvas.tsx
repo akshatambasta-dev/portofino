@@ -211,7 +211,11 @@ export const PersistentCanvas: React.FC<PersistentCanvasProps> = ({
         <Suspense fallback={null}>
           <Canvas
             camera={{ position: [0, 0, 5.8], fov: 45 }}
-            dpr={[1, 1.75]}
+            dpr={
+              typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+                ? [1, 1.35]
+                : [1, 1.75]
+            }
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
             className="w-full h-full pointer-events-none"
           >

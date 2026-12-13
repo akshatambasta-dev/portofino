@@ -229,13 +229,13 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
       {/* Unified Sticky Horizontal Showcase Track (Mobile + Desktop) */}
       <div
         ref={trackContainerRef}
-        className={`relative ${reducedMotion ? 'py-12' : 'h-[320vh] lg:h-[420vh]'}`}
+        className={`relative ${reducedMotion ? 'py-12' : 'h-[250svh] lg:h-[420vh]'}`}
       >
         <div
           className={
             reducedMotion
               ? 'flex flex-wrap gap-6 px-4 sm:px-8 max-w-[1440px] mx-auto'
-              : 'sticky top-0 h-screen flex items-center overflow-hidden pt-[56px]'
+              : 'sticky top-0 h-[100svh] flex items-center overflow-hidden pt-[56px]'
           }
         >
           <motion.div
@@ -258,7 +258,7 @@ export const HorizontalShowcaseSection: React.FC<HorizontalShowcaseSectionProps>
                   <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-[4px] bg-[#5B0F18] text-[#F8F1E7] font-mono text-[10px] font-bold uppercase tracking-wider border border-[#F8F1E7]/15">
                     {proj.statusType === 'award' ? '1st Place / Award' : proj.code}
                   </span>
-                  <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-[#0B0B0B]/85 border border-[#F8F1E7]/20 text-[#F8F1E7] font-mono text-[10px] opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded bg-[#0B0B0B]/85 border border-[#F8F1E7]/20 text-[#F8F1E7] font-mono text-[10px] opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity flex items-center gap-1">
                     <span>VIEW DETAILS</span>
                     <ArrowUpRight className="w-3 h-3 text-[#F8F1E7]" />
                   </span>

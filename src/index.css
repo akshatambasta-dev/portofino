@@ -39,12 +39,35 @@
     color: #0B0B0B;
   }
 
+  html {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
   body {
     background-color: #0B0B0B;
     color: var(--theme-secondary);
     font-family: var(--font-sans);
     line-height: 1.5;
     overflow-x: clip;
+    overscroll-behavior: none;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 
   :where(a, button, input, textarea, select, [tabindex]):focus-visible {
@@ -99,26 +122,33 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), color 220ms ease, background-color 220ms ease;
 }
 
-.lenis-pill-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: #F8F1E7;
-  transform: scaleY(0);
-  transform-origin: top center;
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: -1;
+.lenis-pill-btn:active {
+  transform: scale(0.97);
 }
 
-.lenis-pill-btn:hover::after {
-  transform: scaleY(1);
-  transform-origin: bottom center;
-}
+@media (hover: hover) and (pointer: fine) {
+  .lenis-pill-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #F8F1E7;
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: -1;
+  }
 
-.lenis-pill-btn-light::after {
-  background-color: #0B0B0B;
+  .lenis-pill-btn:hover::after {
+    transform: scaleY(1);
+    transform-origin: bottom center;
+  }
+
+  .lenis-pill-btn-light::after {
+    background-color: #0B0B0B;
+  }
 }
 
 /* Demo 11 Floor Grid (tympanus ScrollAnimationsGrid index11 architecture) */

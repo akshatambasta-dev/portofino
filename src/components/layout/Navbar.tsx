@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 h-[56px]">
+    <header className="fixed top-0 left-0 right-0 z-40 pt-[env(safe-area-inset-top,0px)] h-[calc(56px+env(safe-area-inset-top,0px))]">
       {/* Gradient-masked backdrop blur layer (exact lenis.dev header technique) */}
       <div
         className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[56px] backdrop-blur-[10px] transition-colors duration-500"
@@ -163,7 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex lg:hidden justify-end">
           <button
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="p-1.5 rounded border border-current/25"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded border border-current/25"
             aria-label="Toggle menu"
             aria-expanded={mobileMenuOpen}
           >
