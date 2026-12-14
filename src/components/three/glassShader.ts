@@ -179,11 +179,11 @@ vec3 sculptureNormal(vec3 p) {
 
 float marchSurface(vec3 origin, vec3 dir, float distSign, float limit, int stepLimit) {
   float travel = 0.0;
-  for (int i = 0; i < 72; i++) {
+  for (int i = 0; i < 56; i++) {
     if (i >= stepLimit) break;
     float d = sculptureDistance(origin + dir * travel) * distSign;
     if (d < HIT_EPSILON) return travel;
-    travel += d * 0.72;
+    travel += d * 0.78;
     if (travel > limit) break;
   }
   return -1.0;
@@ -236,9 +236,9 @@ vec3 traceGlass(vec3 origin, vec3 dir, float hitDist, float ior, float spread) {
   float throughput = 1.0;
   float internalDist = 0.0;
 
-  for (int bounce = 0; bounce < 3; bounce++) {
+  for (int bounce = 0; bounce < 2; bounce++) {
     vec3 start = pos + ray * 0.004;
-    float exitDist = marchSurface(start, ray, -1.0, 5.5, 44);
+    float exitDist = marchSurface(start, ray, -1.0, 5.5, 34);
     if (exitDist < 0.0) {
       vec3 rDir = normalize(ray + entryN * spread);
       vec3 bDir = normalize(ray - entryN * spread);
@@ -309,7 +309,7 @@ ${
   vec3 up = cross(right, forward);
   vec3 ray = normalize(screen.x * right + screen.y * up + 2.2 * forward);
 
-  float hit = marchSurface(camPos, ray, 1.0, 14.0, 72);
+  float hit = marchSurface(camPos, ray, 1.0, 14.0, 56);
   float floorHit = (ray.y < 0.0) ? (FLOOR_HEIGHT - camPos.y) / ray.y : -1.0;
   vec3 color = vec3(0.0);
   float outAlpha = 1.0;
@@ -346,7 +346,7 @@ ${
     : ''
 }
     vec3 reflRay = reflect(ray, vec3(0.0, 1.0, 0.0));
-    float reflHit = marchSurface(floorPt + vec3(0.0, 0.003, 0.0), reflRay, 1.0, 7.5, 36);
+    float reflHit = marchSurface(floorPt + vec3(0.0, 0.003, 0.0), reflRay, 1.0, 7.5, 24);
     vec3 floorCol = shadeFloor(floorPt, ray);
     if (reflHit > 0.0) {
       vec3 reflPt = floorPt + reflRay * reflHit;
@@ -402,8 +402,9 @@ export function getResponsiveGlassViewport(canvas: HTMLCanvasElement): {
   const cw = Math.max(canvas.clientWidth, 1);
   const ch = Math.max(canvas.clientHeight, 1);
   const aspect = Math.max(cw / ch, 0.35);
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const renderScale = cw < 768 ? 0.5 : 0.65;
+  const maxDpr = cw < 768 ? 1.25 : 1.5;
+  const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+  const renderScale = cw < 768 ? 0.45 : 0.54;
   const width = Math.max(1, Math.floor(cw * dpr * renderScale));
   const height = Math.max(1, Math.floor(ch * dpr * renderScale));
   const radius = aspect < 1 ? 3.55 / Math.pow(aspect, 0.72) : 3.55;

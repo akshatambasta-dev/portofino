@@ -15,6 +15,7 @@ interface PersistentCanvasProps {
   isLightTheme?: boolean;
   convergenceActive?: boolean;
   deferSphereCompile?: boolean;
+  paused?: boolean;
 }
 
 const CREAM_RGB: [number, number, number] = [248, 241, 231]; // #F8F1E7
@@ -140,6 +141,7 @@ export const PersistentCanvas: React.FC<PersistentCanvasProps> = ({
   isLightTheme = false,
   convergenceActive = false,
   deferSphereCompile = false,
+  paused = false,
 }) => {
   const [webGLSupported, setWebGLSupported] = useState(true);
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -210,6 +212,7 @@ export const PersistentCanvas: React.FC<PersistentCanvasProps> = ({
       <WebGLErrorBoundary fallback={<CanvasFallback reason="FALLBACK ACTIVE" />}>
         <Suspense fallback={null}>
           <Canvas
+            frameloop={paused ? 'demand' : 'always'}
             camera={{ position: [0, 0, 5.8], fov: 45 }}
             dpr={
               typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches

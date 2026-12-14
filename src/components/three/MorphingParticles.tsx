@@ -102,15 +102,19 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
 
   // Build InstancedBufferGeometry with exact R2 + hash seeds from swarm.wgsl
   const geometry = useMemo(() => {
+    const isCoarse =
+      typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+    const count = isCoarse ? 10240 : PARTICLE_COUNT;
+
     const geom = new THREE.InstancedBufferGeometry();
     const quad = new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]);
     geom.setAttribute('aQuad', new THREE.BufferAttribute(quad, 2));
     geom.setIndex([0, 1, 2, 2, 1, 3]);
 
-    const seeds = new Float32Array(PARTICLE_COUNT * 4);
-    const extras = new Float32Array(PARTICLE_COUNT);
+    const seeds = new Float32Array(count * 4);
+    const extras = new Float32Array(count);
 
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
+    for (let i = 0; i < count; i++) {
       const u = ((Math.imul(i, 3242174889) + 2147483648) >>> 8) / 16777216.0;
       const v = ((Math.imul(i, 2447445414) + 2147483648) >>> 8) / 16777216.0;
       const h = hashU32((Math.imul(i, 747796405) + 2891336453) >>> 0);
@@ -128,7 +132,7 @@ export const MorphingParticles: React.FC<MorphingParticlesProps> = ({
 
     geom.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seeds, 4));
     geom.setAttribute('aExtra', new THREE.InstancedBufferAttribute(extras, 1));
-    geom.instanceCount = PARTICLE_COUNT;
+    geom.instanceCount = count;
     geom.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 100);
     return geom;
   }, []);

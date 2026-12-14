@@ -1,22 +1,48 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef, useCallback } from 'react';
 import { ReactLenis, useLenis } from 'lenis/react';
-import { PersistentCanvas } from './components/three/PersistentCanvas';
 import type { SceneState } from './components/three/MorphingParticles';
 import { CustomCursor } from './components/layout/CustomCursor';
 import { Navbar } from './components/layout/Navbar';
 import { GlassSculptureLoader } from './components/loading/GlassSculptureLoader';
 import { HeroLanding } from './components/sections/HeroLanding';
-import { WhySystemsSection } from './components/sections/WhySystemsSection';
-import { HorizontalShowcaseSection } from './components/sections/HorizontalShowcaseSection';
-import { ZoomWipeSection } from './components/sections/ZoomWipeSection';
-import { DiagonalDeckSection } from './components/sections/DiagonalDeckSection';
-import { GlassCoalescenceSection } from './components/sections/GlassCoalescenceSection';
-import { LenisFooter } from './components/sections/LenisFooter';
-import { ProjectModal } from './components/projects/ProjectModal';
-import { ExplorePage } from './components/explore/ExplorePage';
 import { projects } from './data/projects';
 import type { ProjectCaseStudy } from './data/projects';
 import { scrollStore } from './lib/scrollStore';
+
+const loadPersistentCanvas = () => import('./components/three/PersistentCanvas');
+const LazyPersistentCanvas = lazy(() =>
+  loadPersistentCanvas().then((m) => ({ default: m.PersistentCanvas }))
+);
+const LazyWhySystemsSection = lazy(() =>
+  import('./components/sections/WhySystemsSection').then((m) => ({ default: m.WhySystemsSection }))
+);
+const LazyHorizontalShowcaseSection = lazy(() =>
+  import('./components/sections/HorizontalShowcaseSection').then((m) => ({
+    default: m.HorizontalShowcaseSection,
+  }))
+);
+const LazyZoomWipeSection = lazy(() =>
+  import('./components/sections/ZoomWipeSection').then((m) => ({ default: m.ZoomWipeSection }))
+);
+const LazyDiagonalDeckSection = lazy(() =>
+  import('./components/sections/DiagonalDeckSection').then((m) => ({
+    default: m.DiagonalDeckSection,
+  }))
+);
+const LazyGlassCoalescenceSection = lazy(() =>
+  import('./components/sections/GlassCoalescenceSection').then((m) => ({
+    default: m.GlassCoalescenceSection,
+  }))
+);
+const LazyLenisFooter = lazy(() =>
+  import('./components/sections/LenisFooter').then((m) => ({ default: m.LenisFooter }))
+);
+const LazyProjectModal = lazy(() =>
+  import('./components/projects/ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
+const LazyExplorePage = lazy(() =>
+  import('./components/explore/ExplorePage').then((m) => ({ default: m.ExplorePage }))
+);
 
 const SECTION_IDS = [
   'intro',
@@ -176,6 +202,9 @@ export const App: React.FC = () => {
   const isExplorePage = routePath === '/explore' || routePath === '/explore/';
 
   const [isLoading, setIsLoading] = useState<boolean>(() => !isExplorePage);
+  const [sceneMountReady, setSceneMountReady] = useState<boolean>(() => isExplorePage);
+  const [loaderExiting, setLoaderExiting] = useState<boolean>(false);
+  const [belowFoldReady, setBelowFoldReady] = useState<boolean>(() => isExplorePage);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
   const [force2D, setForce2D] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>('intro');
@@ -216,6 +245,8 @@ export const App: React.FC = () => {
   }, []);
 
   const navigateToHomeSection = useCallback((sectionId?: string) => {
+    setSceneMountReady(true);
+    setBelowFoldReady(true);
     setIsLightTheme(false);
     setConvergenceActive(false);
     window.history.pushState({}, '', '/');
@@ -229,8 +260,26 @@ export const App: React.FC = () => {
     }
   }, []);
 
+  const handleLoaderShaderReady = useCallback(() => {
+    // Prefetch heavy Three.js & below-fold chunks over network only after loader frame 1 paints
+    void loadPersistentCanvas();
+  }, []);
+
+  const handleLoaderWarmScene = useCallback(() => {
+    setSceneMountReady(true);
+    setBelowFoldReady(true);
+  }, []);
+
+  const handleLoaderExiting = useCallback(() => {
+    setLoaderExiting(true);
+    setSceneMountReady(true);
+    setBelowFoldReady(true);
+  }, []);
+
   const handleLoadingComplete = useCallback(() => {
     setIsLoading(false);
+    setSceneMountReady(true);
+    setBelowFoldReady(true);
   }, []);
 
   const openProjectModal = (project: ProjectCaseStudy) => {
@@ -277,6 +326,9 @@ export const App: React.FC = () => {
       {isLoading && (
         <GlassSculptureLoader
           reducedMotion={reducedMotion}
+          onShaderReady={handleLoaderShaderReady}
+          onWarmScene={handleLoaderWarmScene}
+          onExiting={handleLoaderExiting}
           onComplete={handleLoadingComplete}
         />
       )}
@@ -294,17 +346,20 @@ export const App: React.FC = () => {
           Skip to main content
         </a>
 
-        {/* Fixed WebGL Particle Core & Radial Glow Backdrop (home portfolio only) */}
-        {!isExplorePage && (
-          <PersistentCanvas
-            sceneState={currentSceneState}
-            reducedMotion={reducedMotion}
-            force2D={force2D}
-            activeHubIndex={activeHubIndex}
-            isLightTheme={isLightTheme}
-            convergenceActive={convergenceActive}
-            deferSphereCompile={isLoading}
-          />
+        {/* Fixed WebGL Particle Core & Radial Glow Backdrop (mounted cleanly once loader warms) */}
+        {!isExplorePage && sceneMountReady && (
+          <Suspense fallback={null}>
+            <LazyPersistentCanvas
+              sceneState={currentSceneState}
+              reducedMotion={reducedMotion}
+              force2D={force2D}
+              activeHubIndex={activeHubIndex}
+              isLightTheme={isLightTheme}
+              convergenceActive={convergenceActive}
+              deferSphereCompile={isLoading || activeSection === 'intro'}
+              paused={isLoading && !loaderExiting}
+            />
+          </Suspense>
         )}
 
         {/* Custom Cursor */}
@@ -323,10 +378,12 @@ export const App: React.FC = () => {
 
         {isExplorePage ? (
           <main id="main-content" tabIndex={-1} className="outline-none relative z-10">
-            <ExplorePage
-              onBackToPortfolio={() => navigateToHomeSection()}
-              reducedMotion={reducedMotion}
-            />
+            <Suspense fallback={<div className="min-h-screen bg-[#0B0B0B]" />}>
+              <LazyExplorePage
+                onBackToPortfolio={() => navigateToHomeSection()}
+                reducedMotion={reducedMotion}
+              />
+            </Suspense>
           </main>
         ) : (
           <>
@@ -339,41 +396,53 @@ export const App: React.FC = () => {
                 onOpenExplore={navigateToExplore}
               />
 
-              {/* Act 02: Sticky Split Editorial ("HOW I THINK & BUILD?") */}
-              <WhySystemsSection
-                reducedMotion={reducedMotion}
-                onSelectDomain={setActiveHubIndex}
-              />
+              {belowFoldReady && (
+                <Suspense fallback={null}>
+                  {/* Act 02: Sticky Split Editorial ("HOW I THINK & BUILD?") */}
+                  <LazyWhySystemsSection
+                    reducedMotion={reducedMotion}
+                    onSelectDomain={setActiveHubIndex}
+                  />
 
-              {/* Act 03: Intro Grid + Pinned Horizontal Project Showcase Track */}
-              <HorizontalShowcaseSection
-                reducedMotion={reducedMotion}
-                onOpenCaseStudy={openProjectModal}
-              />
+                  {/* Act 03: Intro Grid + Pinned Horizontal Project Showcase Track */}
+                  <LazyHorizontalShowcaseSection
+                    reducedMotion={reducedMotion}
+                    onOpenCaseStudy={openProjectModal}
+                  />
 
-              {/* Act 04: Two-Phase Scale Zoom + Center-Out Theme Wipe */}
-              <ZoomWipeSection reducedMotion={reducedMotion} />
+                  {/* Act 04: Two-Phase Scale Zoom + Center-Out Theme Wipe */}
+                  <LazyZoomWipeSection reducedMotion={reducedMotion} />
 
-              {/* Act 05: Light Theme Editorial + 7-Card Diagonal Frosted Cascade */}
-              <DiagonalDeckSection reducedMotion={reducedMotion} />
+                  {/* Act 05: Light Theme Editorial + 7-Card Diagonal Frosted Cascade */}
+                  <LazyDiagonalDeckSection reducedMotion={reducedMotion} />
 
-              {/* Act 05B: Scroll Convergence Bridge (Particles -> Liquid -> Glass + Cream -> Black Gradient) */}
-              <GlassCoalescenceSection
-                reducedMotion={reducedMotion}
-                isLightTheme={isLightTheme}
-              />
+                  {/* Act 05B: Scroll Convergence Bridge (Particles -> Liquid -> Glass + Cream -> Black Gradient) */}
+                  <LazyGlassCoalescenceSection
+                    reducedMotion={reducedMotion}
+                    isLightTheme={isLightTheme}
+                  />
+                </Suspense>
+              )}
             </main>
 
-            {/* Act 06: Footer + Contact Modal */}
-            <LenisFooter onOpenExplore={navigateToExplore} />
+            {belowFoldReady && (
+              <Suspense fallback={null}>
+                {/* Act 06: Footer + Contact Modal */}
+                <LazyLenisFooter onOpenExplore={navigateToExplore} />
+              </Suspense>
+            )}
           </>
         )}
 
         {/* Deep Case Study Inspection Modal */}
-        <ProjectModal
-          project={selectedProject}
-          onClose={closeProjectModal}
-        />
+        {selectedProject && (
+          <Suspense fallback={null}>
+            <LazyProjectModal
+              project={selectedProject}
+              onClose={closeProjectModal}
+            />
+          </Suspense>
+        )}
       </div>
     </ReactLenis>
   );
