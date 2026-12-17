@@ -89,9 +89,13 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
     ? deckItems.length
     : Math.min(deckItems.length, Math.max(1, Math.floor(progress * deckItems.length) + 1));
 
+  // Give each card an equal scroll band, with a brief dwell on the final card before unpinning
   const mobileActiveCount = reducedMotion
     ? deckItems.length
-    : Math.min(deckItems.length, Math.max(1, Math.floor(mobileProgress * deckItems.length) + 1));
+    : Math.min(
+        deckItems.length,
+        Math.max(1, Math.floor(Math.min(mobileProgress / 0.92, 0.9999) * deckItems.length) + 1)
+      );
 
   return (
     <section
@@ -205,7 +209,7 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
       {/* Mobile Sticky Cascading Credential Deck */}
       <div
         ref={mobileDeckRef}
-        className={`lg:hidden relative ${reducedMotion ? 'px-4 sm:px-8 pb-20 space-y-4' : 'h-[210svh]'}`}
+        className={`lg:hidden relative ${reducedMotion ? 'px-4 sm:px-8 pb-20 space-y-4' : 'h-[460svh]'}`}
       >
         {reducedMotion ? (
           <>
@@ -230,7 +234,7 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
             ))}
           </>
         ) : (
-          <div className="sticky top-0 h-[100svh] w-full overflow-hidden pt-[72px] pb-8 px-4 sm:px-8 flex flex-col justify-between">
+          <div className="sticky top-0 h-[100svh] w-full overflow-hidden pt-[calc(64px+env(safe-area-inset-top,0px)+12px)] pb-[max(24px,env(safe-area-inset-bottom,24px))] px-4 sm:px-8 flex flex-col justify-between">
             <div className="flex items-end justify-between gap-4">
               <p className="font-extended font-extrabold text-2xl sm:text-3xl leading-[0.95] text-[#0B0B0B]">
                 CREDENTIALS
@@ -246,21 +250,22 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
               {deckItems.map((card, i) => {
                 const visible = i < mobileActiveCount;
                 const depth = Math.max(0, mobileActiveCount - 1 - i);
-                const offsetY = (i - (mobileActiveCount - 1) * 0.45) * 14;
-                const scale = visible ? Math.max(0.92, 1 - depth * 0.025) : 0.94;
-                const rotate = visible ? (i % 2 === 0 ? -0.9 : 0.9) * Math.min(depth, 2) : 0;
+                const offsetY = (i - (mobileActiveCount - 1) * 0.5) * 14;
+                const scale = visible ? Math.max(0.9, 1 - depth * 0.03) : 0.94;
+                const rotate = visible ? (i % 2 === 0 ? -0.8 : 0.8) * Math.min(depth, 2) : 0;
+                const opacity = !visible ? 0 : depth === 0 ? 1 : Math.max(0.32, 1 - depth * 0.25);
 
                 return (
                   <motion.div
                     key={card.num}
                     initial={false}
                     animate={{
-                      opacity: visible ? 1 : 0,
-                      y: visible ? offsetY : 120,
+                      opacity,
+                      y: visible ? offsetY : 140,
                       scale,
                       rotate,
                     }}
-                    transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                     style={{
                       zIndex: i + 1,
                       pointerEvents: i === mobileActiveCount - 1 ? 'auto' : 'none',
