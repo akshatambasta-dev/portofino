@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Mail, Send, CheckCircle2, Copy, X } from 'lucide-react';
+import { Mail, MessageCircle, Send, CheckCircle2, Copy, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLenis } from 'lenis/react';
 import { profile } from '../../data/profile';
@@ -10,7 +10,8 @@ export const LenisFooter: React.FC<{ onOpenExplore?: () => void }> = ({
 }) => {
   const [contactOpen, setContactOpen] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
-  const [dispatchStatus, setDispatchStatus] = useState<'idle' | 'transmitting' | 'sent'>('idle');
+  const [dispatchStatus, setDispatchStatus] = useState<'idle' | 'transmitting' | 'sent' | 'error'>('idle');
+  const [statusNotice, setStatusNotice] = useState<string>('');
   const [copiedLink, setCopiedLink] = useState<string | null>(null);
   const lenis = useLenis();
 
@@ -23,15 +24,72 @@ export const LenisFooter: React.FC<{ onOpenExplore?: () => void }> = ({
     }
   }, [contactOpen, lenis]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const name = formState.name.trim();
+    const email = formState.email.trim();
+    const message = formState.message.trim();
+    if (!name || !email || !message) return;
+
     setDispatchStatus('transmitting');
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formState.name.trim()}`);
-    const body = encodeURIComponent(
-      `Name / Organization: ${formState.name.trim()}\nReply Email: ${formState.email.trim()}\n\n${formState.message.trim()}`
-    );
+    setStatusNotice('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message }),
+      });
+
+      if (res.ok) {
+        setStatusNotice(`Your message has been delivered via SMTP to ${profile.socials.email.address}.`);
+        setDispatchStatus('sent');
+        setFormState({ name: '', email: '', message: '' });
+        return;
+      }
+    } catch {
+      // Static preview or host without /api/contact falls through to FormSubmit / mailto
+    }
+
+    try {
+      const fallbackRes = await fetch(`https://formsubmit.co/ajax/${profile.socials.email.address}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `Portfolio Inquiry from ${name}`,
+        }),
+      });
+
+      if (fallbackRes.ok) {
+        setStatusNotice(`Your inquiry has been dispatched to ${profile.socials.email.address}.`);
+        setDispatchStatus('sent');
+        setFormState({ name: '', email: '', message: '' });
+        return;
+      }
+    } catch {
+      // Offline / blocked network falls back cleanly to default email client
+    }
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(`Name / Organization: ${name}\nReply Email: ${email}\n\n${message}`);
     window.location.href = `mailto:${profile.socials.email.address}?subject=${subject}&body=${body}`;
-    setTimeout(() => setDispatchStatus('sent'), 450);
+    setStatusNotice(`Your email app should open pre-filled to ${profile.socials.email.address}.`);
+    setDispatchStatus('sent');
+  };
+
+  const openWhatsApp = () => {
+    const name = formState.name.trim();
+    const message = formState.message.trim();
+    const text = message
+      ? `Hi Akshat${name ? `, I'm ${name}` : ''}. ${message}`
+      : `Hi Akshat, I saw your portfolio and would like to connect.`;
+    window.open(`${profile.socials.whatsapp.url}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   const copyToClipboard = (text: string, type: string) => {
@@ -117,6 +175,14 @@ export const LenisFooter: React.FC<{ onOpenExplore?: () => void }> = ({
           >
             EMAIL
           </a>
+          <a
+            href={profile.socials.whatsapp.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:opacity-75 underline decoration-[#5B0F18] decoration-2 underline-offset-4 transition-opacity uppercase"
+          >
+            WHATSAPP
+          </a>
           {onOpenExplore && (
             <button
               type="button"
@@ -177,7 +243,7 @@ export const LenisFooter: React.FC<{ onOpenExplore?: () => void }> = ({
               </div>
 
               {/* Social / Channel Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 font-mono text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 font-mono text-xs">
                 <a
                   href={profile.socials.linkedin.url}
                   target="_blank"
@@ -227,16 +293,42 @@ export const LenisFooter: React.FC<{ onOpenExplore?: () => void }> = ({
                     <span>{copiedLink === 'email' ? 'COPIED' : ''}</span>
                   </button>
                 </div>
+
+                <div className="p-3.5 rounded-xl bg-[#F8F1E7]/[0.04] border border-[#F8F1E7]/15 flex items-center justify-between gap-2">
+                  <a
+                    href={profile.socials.whatsapp.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2.5 min-w-0 hover:underline"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
+                    <div className="min-w-0">
+                      <div className="font-bold text-[#F8F1E7]">WHATSAPP</div>
+                      <div className="text-[10px] text-[#F8F1E7]/65 truncate">
+                        {profile.socials.whatsapp.display}
+                      </div>
+                    </div>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(profile.socials.whatsapp.display, 'whatsapp')}
+                    className="text-[10px] text-[#F8F1E7]/70 hover:text-[#F8F1E7] shrink-0 flex items-center gap-1"
+                    aria-label="Copy WhatsApp number"
+                  >
+                    <Copy className="w-3 h-3" />
+                    <span>{copiedLink === 'whatsapp' ? 'COPIED' : ''}</span>
+                  </button>
+                </div>
               </div>
 
               {dispatchStatus === 'sent' ? (
                 <div className="py-10 text-center space-y-3">
                   <CheckCircle2 className="w-10 h-10 text-[#5B0F18] mx-auto" />
                   <h3 className="font-extended font-bold text-lg text-[#F8F1E7]">
-                    EMAIL CLIENT OPENED
+                    INQUIRY SENT
                   </h3>
                   <p className="text-xs text-[#F8F1E7]/70 max-w-sm mx-auto">
-                    Your default email app should open with your message pre-filled to {profile.socials.email.address}. You can also copy the email address or connect via LinkedIn above.
+                    {statusNotice || `Delivered to ${profile.socials.email.address}. You can also message directly on WhatsApp (${profile.socials.whatsapp.display}).`}
                   </p>
                   <button
                     onClick={() => setDispatchStatus('idle')}
@@ -296,14 +388,24 @@ export const LenisFooter: React.FC<{ onOpenExplore?: () => void }> = ({
                       className="w-full bg-[#0B0B0B] border border-[#F8F1E7]/20 focus:border-[#5B0F18] rounded-lg p-3 text-base text-[#F8F1E7] placeholder:text-[#F8F1E7]/35 outline-none resize-none font-sans"
                     />
                   </div>
-                  <button
-                    type="submit"
-                    disabled={dispatchStatus === 'transmitting'}
-                    className="w-full py-3.5 rounded-xl bg-[#5B0F18] hover:bg-[#F8F1E7] text-[#F8F1E7] hover:text-[#0B0B0B] font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>{dispatchStatus === 'transmitting' ? 'OPENING EMAIL...' : 'OPEN IN EMAIL'}</span>
-                  </button>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                      type="submit"
+                      disabled={dispatchStatus === 'transmitting'}
+                      className="w-full py-3.5 rounded-xl bg-[#5B0F18] hover:bg-[#F8F1E7] text-[#F8F1E7] hover:text-[#0B0B0B] font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>{dispatchStatus === 'transmitting' ? 'SENDING...' : 'SEND EMAIL'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={openWhatsApp}
+                      className="w-full py-3.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366] text-[#F8F1E7] hover:text-[#0B0B0B] border border-[#25D366]/45 font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>WHATSAPP CHAT</span>
+                    </button>
+                  </div>
                 </form>
               )}
             </motion.div>

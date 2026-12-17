@@ -29,6 +29,12 @@ export interface ProfileData {
       label: string;
       verified: boolean;
     };
+    whatsapp: {
+      number: string;
+      display: string;
+      url: string;
+      label: string;
+    };
   };
   pillars: {
     code: string;
@@ -73,6 +79,12 @@ export const profile: ProfileData = {
       placeholderText: "akshatambast2007@gmail.com",
       label: "Contact Email",
       verified: true
+    },
+    whatsapp: {
+      number: "918817334513",
+      display: "+91 8817334513",
+      url: "https://wa.me/918817334513",
+      label: "WhatsApp"
     }
   },
   pillars: [

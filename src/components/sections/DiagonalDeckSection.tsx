@@ -182,7 +182,7 @@ export const DiagonalDeckSection: React.FC<DiagonalDeckSectionProps> = ({
                     left: leftCalc,
                     pointerEvents: visible ? 'auto' : 'none',
                   }}
-                  className="absolute w-[340px] xl:w-[370px] aspect-square bg-[#F8F1E7]/96 backdrop-blur-[4px] border border-[#0B0B0B]/85 p-6 flex flex-col justify-between shadow-lg hover:z-30 focus:z-30 transition-shadow"
+                  className="absolute w-[340px] xl:w-[370px] aspect-square bg-[#F8F1E7]/96 backdrop-blur-[4px] border border-[#0B0B0B]/85 p-6 flex flex-col justify-between shadow-lg transition-shadow"
                 >
                   <div className="font-anton text-[72px] xl:text-[88px] leading-[0.82] text-[#5B0F18]">
                     {card.num}
